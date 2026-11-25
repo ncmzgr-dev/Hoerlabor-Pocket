@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hörlabor Pocket – Unit-Tests</title>
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body style="padding:16px;max-width:720px;margin:0 auto;">
+  <h1 class="section-title">Hörlabor Pocket – Unit-Tests</h1>
+  <div id="summary" class="card">Tests laufen …</div>
+  <div id="results" class="stack"></div>
+
+  <script type="module">
+    import { runAllTests } from './tests.js';
+
+    const results = await runAllTests();
+    const passed = results.filter((r) => r.ok).length;
+    const failed = results.length - passed;
+
+    const sum = document.getElementById('summary');
+    sum.innerHTML = `<strong>${passed} / ${results.length} Tests bestanden</strong>${failed ? ` · <span style="color:var(--err)">${failed} fehlgeschlagen</span>` : ' ✓'}`;
+    sum.dataset.passed = String(passed);
+    sum.dataset.failed = String(failed);
+
+    document.getElementById('results').innerHTML = results.map((r) => `
+      <div class="card" style="border-color:${r.ok ? 'var(--ok)' : 'var(--err)'};margin:0;">
+        <div class="row-between">
+          <strong>${r.ok ? '✓' : '✕'} ${r.name}</strong>
+          <span class="muted tiny">${r.ms} ms</span>
+        </div>
+        <div class="muted small" style="margin-top:4px;">${r.detail}</div>
+      </div>
+    `).join('');
+
+    window.__TEST_RESULTS__ = { passed, failed, total: results.length, results };
+  </script>
+</body>
+</html>

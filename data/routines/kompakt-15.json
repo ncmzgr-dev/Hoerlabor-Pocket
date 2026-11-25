@@ -1,0 +1,43 @@
+{
+  "id": "kompakt-15",
+  "name": "15 Min kompakt",
+  "description": "Schnelles Einsingen vor dem Üben oder Karaoke-Abend.",
+  "steps": [
+    {
+      "name": "Atem & Magengrubenanker",
+      "durationSec": 120,
+      "instruction": "Ruhig in die Flanken atmen, beim Ausatmen auf sanftem „sss“ den Magengrubenanker spüren.",
+      "breathing": { "inSec": 4, "holdSec": 2, "outSec": 6 }
+    },
+    {
+      "name": "SOVT / Strohhalm-Blubbern",
+      "durationSec": 180,
+      "instruction": "Locker durch den Strohhalm auf gleitenden Sirenen von C3 bis G4 blubbern.",
+      "droneNote": "E3"
+    },
+    {
+      "name": "Lippenroller (Sirenen)",
+      "durationSec": 180,
+      "instruction": "Lippen locker flattern lassen und weich durch den Übergang bis A4 gleiten.",
+      "droneNote": "G3"
+    },
+    {
+      "name": "Summen auf „ng“",
+      "durationSec": 180,
+      "instruction": "Wie am Ende von „sing“ auf Quintläufen nach vorn summen, Kiefer bleibt locker.",
+      "droneNote": "C4"
+    },
+    {
+      "name": "Verstärktes Falsett (Sirenen)",
+      "durationSec": 120,
+      "instruction": "Mit leichtem Cry/Twang weich von G4 bis C5 gleiten – löst Enge sofort.",
+      "droneNote": "G4"
+    },
+    {
+      "name": "Vokal-Fokus (A4–C5)",
+      "durationSec": 120,
+      "instruction": "Kurze Wörter auf „nay“ und „gug“ im Fokusbereich anspielen, ohne Druck.",
+      "droneNote": "A4"
+    }
+  ]
+}

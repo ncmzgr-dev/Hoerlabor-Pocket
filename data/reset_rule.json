@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "name": "Standard Karaoke-Abend",
+  "yellow_heavy_streak": 2,
+  "red_heavy_streak": 3,
+  "yellow_sing_minutes": 20,
+  "red_sing_minutes": 30,
+  "suggestion_yellow": "Achtung: Als Nächstes lieber einen leichten Song oder kurzes Summen einbauen.",
+  "suggestion_red": "Reset-Song: verstärktes Falsett oder leichter Song + 2 Min Reset-Routine"
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="Hörlabor Pocket – Mobiles Gesangslabor für Warmup, Karaoke-Abend, Messung, Vokal-Map und KI-Feedback.">
+  <title>Hörlabor Pocket</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span id="mic-dot" class="brand-dot" aria-hidden="true"></span>
+      <span>Hörlabor</span>
+    </div>
+    <div class="person-switch" role="group" aria-label="Person wechseln">
+      <button class="person-btn" data-person="nico" type="button">Nico</button>
+      <button class="person-btn" data-person="thomas" type="button">Thomas</button>
+    </div>
+    <button id="btn-settings" class="icon-btn" type="button" aria-label="Einstellungen" title="Einstellungen">⚙</button>
+  </header>
+
+  <div id="status-banner" class="banner hidden" role="status">
+    <span id="status-banner-text"></span>
+    <button id="status-banner-action" class="btn btn-sm btn-gold" type="button"></button>
+  </div>
+
+  <main id="app-main" class="app-main" aria-live="polite">
+    <div class="card">Lade Hörlabor Pocket …</div>
+  </main>
+
+  <nav id="app-nav" class="app-nav" aria-label="Module"></nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./core/main.js"></script>
+</body>
+</html>

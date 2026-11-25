@@ -1,0 +1,49 @@
+{
+  "id": "voll-30",
+  "name": "30 Min voll",
+  "description": "Kompletter Trainings-Slot mit Technik, Fokusbereich und Transfer.",
+  "steps": [
+    {
+      "name": "Ankommen & Atmung",
+      "durationSec": 180,
+      "instruction": "Schultern lösen, ruhig 4-2-8 atmen und den Magengrubenanker wach machen.",
+      "breathing": { "inSec": 4, "holdSec": 2, "outSec": 8 }
+    },
+    {
+      "name": "SOVT / Strohhalm",
+      "durationSec": 240,
+      "instruction": "Gleichmäßiger Luftstrom durch den Strohhalm, erst tiefe Wellen, dann Sirenen bis C5.",
+      "droneNote": "E3"
+    },
+    {
+      "name": "Lippenroller & Zungentriller",
+      "durationSec": 240,
+      "instruction": "Fünf-Ton-Läufe aufwärts, ohne vor dem Passaggio lauter zu drücken.",
+      "droneNote": "A3"
+    },
+    {
+      "name": "Verstärktes Falsett & Flip",
+      "durationSec": 300,
+      "instruction": "Sirenen G4–D5, danach weiche Flips D4↔G4 zwischen Brust und Falsett.",
+      "droneNote": "G4"
+    },
+    {
+      "name": "Ring & Twang („nay / nyah“)",
+      "durationSec": 300,
+      "instruction": "Schlanken Twang nach vorn holen, im Ring-Meter die eigene Baseline anpeilen.",
+      "droneNote": "E4"
+    },
+    {
+      "name": "Vokal-Map Fokus (G4–C5)",
+      "durationSec": 360,
+      "instruction": "Zwei Problemvokale in der Vokal-Map gegen deinen Gold-Take singen.",
+      "droneNote": "A4"
+    },
+    {
+      "name": "Song-Phrase + Abrunden",
+      "durationSec": 180,
+      "instruction": "Eine schwierige Refrain-Stelle 3× locker singen, dazwischen kurz abwärts summen.",
+      "droneNote": "G4"
+    }
+  ]
+}

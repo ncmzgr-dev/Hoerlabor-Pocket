@@ -1,0 +1,31 @@
+{
+  "id": "reset-2",
+  "name": "Reset 2 Min",
+  "description": "Schnell-Reset zwischen schweren Songs am Karaoke-Abend.",
+  "steps": [
+    {
+      "name": "SOVT / Strohhalm-Blubbern",
+      "durationSec": 45,
+      "instruction": "45 s ganz locker durch den Strohhalm blubbern – Luftdruck runter, Kehle weit.",
+      "droneNote": "E3"
+    },
+    {
+      "name": "Lippenroller",
+      "durationSec": 25,
+      "instruction": "Drei lockere Abwärts-Sirenen auf Lippenroller, kein Druck im Hals.",
+      "droneNote": "G3"
+    },
+    {
+      "name": "Summen auf Drone",
+      "durationSec": 25,
+      "instruction": "Auf weichem „m“ direkt auf den Drone summen, Vibration an den Lippen spüren.",
+      "droneNote": "C4"
+    },
+    {
+      "name": "Verstärktes Falsett (Sirenen)",
+      "durationSec": 25,
+      "instruction": "Zwei weiche Sirenen im verstärkten Falsett (G4–C5) – löst Festigkeit zuverlässig.",
+      "droneNote": "G4"
+    }
+  ]
+}

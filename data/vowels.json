@@ -1,0 +1,23 @@
+[
+  { "id": "i", "ipa": "i", "group": "mono", "word": "see", "deWord": "Biene", "x": 0.04, "y": 0.06, "note": "Kiefer nicht klemmen. Hoch darf sich das i etwas öffnen." },
+  { "id": "I", "ipa": "ɪ", "group": "mono", "word": "sit", "deWord": "Mitte", "x": 0.20, "y": 0.20, "note": "Bleibt locker und kurz wie in „Mitte“, wird nicht zu i." },
+  { "id": "E", "ipa": "ɛ", "group": "mono", "word": "bed", "deWord": "Bett", "x": 0.26, "y": 0.60, "note": "Bleibt von æ unterscheidbar: bed und bad klingen verschieden." },
+  { "id": "ae", "ipa": "æ", "group": "mono", "word": "cat", "deWord": "≈ Bär", "x": 0.30, "y": 0.82, "note": "Deutsche Falle: wird schnell zu ɛ. Zunge flach und vorn lassen." },
+  { "id": "A", "ipa": "ɑ", "group": "mono", "word": "father", "deWord": "≈ Vater", "x": 0.92, "y": 0.94, "note": "Bleibt offen und amerikanisch, nicht zu einem runden o." },
+  { "id": "O", "ipa": "ɔ", "group": "mono", "word": "law", "deWord": "Sonne", "x": 0.92, "y": 0.62, "note": "Lippen nur leicht runden, sonst wird es zu o." },
+  { "id": "U", "ipa": "ʊ", "group": "mono", "word": "book", "deWord": "Mutter", "x": 0.78, "y": 0.20, "note": "Kurz und entspannt, nicht zum langen u werden lassen." },
+  { "id": "u", "ipa": "u", "group": "mono", "word": "you", "deWord": "Buch", "x": 0.94, "y": 0.06, "note": "Lippen nicht zuspitzen. Hoch öffnet sich das u Richtung ʊ." },
+  { "id": "V", "ipa": "ʌ", "group": "mono", "word": "love", "deWord": "≈ Kamm", "x": 0.72, "y": 0.62, "note": "Deutsche Falle: wird schnell zu a. Kürzer und zentraler halten." },
+  { "id": "Er", "ipa": "ɝ", "group": "mono", "word": "her", "deWord": "engl. her", "x": 0.62, "y": 0.40, "note": "Deutsche Falle: klingt wie ö. Hoch die R-Färbung zurücknehmen." },
+  { "id": "schwa", "ipa": "ə", "group": "mono", "word": "about", "deWord": "bitte (-e)", "x": 0.44, "y": 0.50, "note": "Neutraler, entspannter Zentralvokal – ideal zum Lösen." },
+  { "id": "eI", "ipa": "eɪ", "group": "diph", "word": "say", "deWord": "≈ Beet", "x": 0.14, "y": 0.36, "hold": "e", "glide": "ɪ", "note": "Zielvokal e halten, Gleitlaut ɪ erst ganz am Ende." },
+  { "id": "oU", "ipa": "oʊ", "group": "diph", "word": "go", "deWord": "≈ Boot", "x": 0.92, "y": 0.36, "hold": "o", "glide": "ʊ", "note": "Zielvokal o halten, Gleitlaut ʊ erst ganz am Ende." },
+  { "id": "aI", "ipa": "aɪ", "group": "diph", "word": "my", "deWord": "Mai", "x": 0.40, "y": 0.92, "hold": "a", "glide": "ɪ", "note": "Zielvokal a halten, Gleitlaut ɪ erst ganz am Ende." },
+  { "id": "aU", "ipa": "aʊ", "group": "diph", "word": "now", "deWord": "Haus", "x": 0.56, "y": 0.92, "hold": "a", "glide": "ʊ", "note": "Zielvokal a halten, Gleitlaut ʊ erst ganz am Ende." },
+  { "id": "OI", "ipa": "ɔɪ", "group": "diph", "word": "boy", "deWord": "Heu", "x": 0.80, "y": 0.72, "hold": "ɔ", "glide": "ɪ", "note": "Zielvokal ɔ halten, Gleitlaut ɪ erst ganz am Ende." },
+  { "id": "Ir", "ipa": "ɪr", "group": "r", "word": "here", "deWord": "≈ Bier", "x": 0.28, "y": 0.28, "hold": "ɪ", "glide": "r", "note": "Zielvokal ɪ halten, das R erst am Ende kurz antippen." },
+  { "id": "Er2", "ipa": "ɛr", "group": "r", "word": "there", "deWord": "≈ Bär", "x": 0.36, "y": 0.64, "hold": "ɛ", "glide": "r", "note": "Zielvokal ɛ halten, das R erst am Ende kurz antippen." },
+  { "id": "Ar", "ipa": "ɑr", "group": "r", "word": "heart", "deWord": "≈ Bart", "x": 0.82, "y": 0.90, "hold": "ɑ", "glide": "r", "note": "Zielvokal ɑ halten, das R erst am Ende kurz antippen." },
+  { "id": "Or", "ipa": "ɔr", "group": "r", "word": "more", "deWord": "≈ Ohr", "x": 0.84, "y": 0.52, "hold": "ɔ", "glide": "r", "note": "Zielvokal ɔ halten, das R erst am Ende kurz antippen." },
+  { "id": "aIr", "ipa": "aɪr", "group": "r", "word": "fire", "deWord": "≈ Feier", "x": 0.48, "y": 0.82, "hold": "a", "glide": "r", "note": "Zielvokal a halten, Gleitlaut und R erst ganz am Ende." }
+]

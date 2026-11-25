@@ -1,0 +1,31 @@
+{
+  "id": "cooldown-5",
+  "name": "Cooldown 5 Min",
+  "description": "Stimme nach dem Singen oder Karaoke-Abend sanft herunterfahren.",
+  "steps": [
+    {
+      "name": "Ausatmen & Lösen",
+      "durationSec": 60,
+      "instruction": "Langsam ausatmen, Kiefer hängen lassen, Nacken sanft kreisen.",
+      "breathing": { "inSec": 4, "holdSec": 1, "outSec": 7 }
+    },
+    {
+      "name": "Sanfte Abwärts-Sirenen auf „u“",
+      "durationSec": 90,
+      "instruction": "Leise im weichen Falsett starten und ganz ohne Druck nach unten gleiten.",
+      "droneNote": "A4"
+    },
+    {
+      "name": "Leises Summen in Sprechlage",
+      "durationSec": 90,
+      "instruction": "Weiches „m“ abwärts bis in die bequeme tiefe Sprechlage summen.",
+      "droneNote": "D3"
+    },
+    {
+      "name": "Strohhalm / Wasser trinken",
+      "durationSec": 60,
+      "instruction": "Noch 30 s leise blubbern, danach einen großen Schluck stilles Wasser trinken.",
+      "droneNote": "C3"
+    }
+  ]
+}

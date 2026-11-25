@@ -1,0 +1,51 @@
+[
+  {
+    "cardType": "Primer",
+    "title": "Verstärktes Falsett (30 s)",
+    "cue": "Vor dem Song 3 leise Sirenen G4–C5 im verstärkten Falsett – macht den Hals sofort frei.",
+    "droneNote": "G4",
+    "routineStep": "Reset 2 Min · Verstärktes Falsett"
+  },
+  {
+    "cardType": "Primer",
+    "title": "Cry-Einsatz auf „uh“",
+    "cue": "Leicht weinerlicher Cry-Ansatz auf E4, Kehle bleibt tief und entspannt.",
+    "droneNote": "E4",
+    "routineStep": "15 Min kompakt · Summen auf ng"
+  },
+  {
+    "cardType": "Anker",
+    "title": "Magengrubenanker",
+    "cue": "Vor hohen Tönen Magengrube stabil gegenhalten – Luftstrom führen statt im Hals drücken.",
+    "droneNote": "A4",
+    "routineStep": "15 Min kompakt · Atem & Magengrubenanker"
+  },
+  {
+    "cardType": "Anker",
+    "title": "Schmaler Twang nach vorn",
+    "cue": "Leichter Enten-/Hexen-Twang im Gesicht (2.8–3.4 kHz Ring), Kiefer bleibt locker.",
+    "droneNote": "G4",
+    "routineStep": ""
+  },
+  {
+    "cardType": "Anker",
+    "title": "Neutral-Reset im Vers",
+    "cue": "Strophen bewusst leicht und im Neutral-Modus singen, Kraft erst im Refrain dosieren.",
+    "droneNote": "E4",
+    "routineStep": ""
+  },
+  {
+    "cardType": "Challenge",
+    "title": "Hoher Refrain ohne Lautstärke-Sprung",
+    "cue": "Den höchsten Ton im Refrain exakt so leise und schmal singen wie den Ton davor.",
+    "droneNote": "B4",
+    "routineStep": ""
+  },
+  {
+    "cardType": "Challenge",
+    "title": "Diphthong-Disziplin",
+    "cue": "Bei „say / go / my / now“ den ersten Vokal 90 % halten, Gleitlaut erst am letzten Augenblick.",
+    "droneNote": "A4",
+    "routineStep": ""
+  }
+]

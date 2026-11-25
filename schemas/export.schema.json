@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hoerlabor-pocket.local/schemas/export.schema.json",
+  "title": "Hörlabor Pocket Session Export",
+  "description": "Stable ZIP export schema for session.json inside export_<person>_<date>.zip",
+  "type": "object",
+  "required": ["app", "version", "person", "created", "items"],
+  "properties": {
+    "app": {
+      "type": "string",
+      "const": "hoerlabor-pocket"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "person": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "settings_snapshot": {
+      "type": "object",
+      "description": "Non-secret measurement settings (never includes API keys)",
+      "properties": {
+        "ring_band_hz": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "calibration_offset_db": { "type": "number" },
+        "reference_note": { "type": "string" },
+        "ring_baseline_db": { "type": "number" }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "module", "timestamp", "values", "files"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": [
+              "evening_log",
+              "ampel_event",
+              "day_check",
+              "gold_take",
+              "falsett_run",
+              "quick_check",
+              "weekly_analysis",
+              "card",
+              "routine",
+              "reset_rule"
+            ]
+          },
+          "module": {
+            "type": "string",
+            "enum": ["M-A", "M-B", "M-C", "M-D", "M-E", "M-F", "M-G", "M-H", "M-I", "core"]
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "values": {
+            "type": "object"
+          },
+          "files": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "ai_feedback": {
+            "type": ["object", "null"]
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,11 @@
+# Never commit keys, personal data, exports, or local test artifacts
+.env
+.env.*
+*api_key*
+*.wav
+*.mp3
+*.ogg
+*.zip
+node_modules/
+.DS_Store
+Thumbs.db
