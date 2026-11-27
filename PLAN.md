@@ -1,3 +1,102 @@
+# PLAN – Duo-Spiele (2026-11-27)
+
+Datum: 2026-11-27  
+Feature-Branch: `feature/duo-spiele`  
+Zielversion: `1.3.0` (von `1.2.0`)  
+KI-Kostenlimit für diesen Lauf: `$1.00` (Standardmodell `gemini-4-neon`)
+
+---
+
+## 1. Architekturüberblick
+
+Das neue Modul **`duo` (`M-L`, Gruppe `games` / „Spiele“)** erweitert *Hörlabor Pocket* um einen gemeinsamen Pass-the-Phone-Spieleabend für **Nico & Thomas** (plus optionale Gäste) – komplett offline spielbar, optimiert für abgedunkelte Wohnzimmer (High-Contrast Dark-Theme, große Flip-Karten, Privatsphäre-Screens, Einhand-Bedienung, Haptik + Klick-Fallback).
+
+1. **Reine, Node-testbare Spiellogik (`modules/duo/logic.js`):**
+   - Ziehen ohne Wiederholung innerhalb eines Abends (`drawCardWithoutRepeat`).
+   - Blind-A/B-Quiz-Paarauswahl (`selectQuizPairs`: gleiche Person + gleicher Vokal/Tonhöhe, früh vs. spät am Abend, mit/ohne „Anker“-Tag, Fallback auf beliebige zwei Audio-Takes).
+   - Echo-Battle-Mustergenerator (`generateEchoPattern` für Level 1 Schritte / Level 2 Terzen / Level 3 Quinten & Flip + optionales Falsett-Level) und Tonhöhen-Auswertung (`scoreEchoAttempt`, ±30 Cent pro Note).
+   - 3×3 Co-op-Bingo-Board (`generateBingoBoard`), Linien-/Vollkarten-Erkennung (`detectBingoLines`) und Event-zu-Feld-Matching (`matchBingoEventToCell`).
+   - Abend-Zusammenfassung (`buildEveningSummary`, 4–6 Zeilen Deutsch für M-C `evening_log`) sowie Paket-Validierung (`validateDuoDecksPackage`).
+
+2. **Karten-Decks (`data/decks/*.json`) & Deck-Verwaltung (`modules/duo/decks.js`):**
+   - 5 deutsche Decks mit je ≥ 30 Karten: `roulette.json` (32), `regisseur.json` (32), `joker.json` (30), `bingo.json` (32), `pausen.json` (30).
+   - User-Anpassungen (hinzufügen, bearbeiten, deaktivieren, KI-generierte Karten) werden in IndexedDB (`kv` `duo:custom_decks`) gespeichert und über Registry-Importer/Exporter (`hoerlabor-duo-decks` v1 JSON/ZIP) ausgetauscht.
+
+3. **Abend-Session & Event-Brücke (`modules/duo/session.js`):**
+   - Ein gemeinsamer `duo_session`-Record (gespeichert unter `person: 'nico'` als gemeinsamer Abend-Record, sichtbar unabhängig vom aktiven Personen-Switch, inkl. optionaler Gast-Namen, Team-Punkten, Spielstatistiken, genutzten Karten-IDs, Joker-Status, 3×3-Bingo-Stand).
+   - Globaler Event-Listener (`initDuoEventListeners`) auf `appState`: `ampel:reset`, `ampel:level`, `gold:saved`, `loop:mastered`, `songcard:rated` sowie interne `duo:*`-Events haken passende Bingo-Felder der laufenden Session automatisch ab.
+   - „Abend beenden“ → 4–6-zeilige deutsche Zusammenfassung → 1-Tap „Ins Tagesform-Log übernehmen“ schreibt für **beide** Personen (`nico` & `thomas`) einen `evening_log`-Eintrag in M-C.
+
+4. **Chirurgische Erweiterungen bestehender Module (sonst unverändert):**
+   - `modules/ampel/index.js`: Emits `ampel:reset` & `ampel:level`, exportierte Hilfsfunktion `logAmpelReset()`, plus Button **„🎲 Pausen-Spiel“** sobald die Ampel Gelb oder Rot zeigt (`navigate('duo', { game: 'pausen' })`).
+   - `modules/live/index.js`, `modules/vokalmap/index.js`, `modules/falsett/index.js`, `modules/looper/index.js`, `modules/songkarten/index.js`: Minimale `appState.emit('gold:saved', ...)` nach dem Speichern eines Gold-Takes.
+   - `modules/looper/index.js`: `appState.emit('loop:mastered', ...)` wenn ein Loop erstmals „sitzt ✓“ erreicht.
+   - `modules/songkarten/index.js`: `appState.emit('songcard:rated', ...)` nach Leitner-Bewertung.
+
+5. **8 Spiele + Deck-Editor + KI-Features (`modules/duo/index.js`, `core/ai.js`):**
+   - **1. Technik-Roulette (verdeckt):** Privatsphäre-Screen → Flip-Karte (Modus, 1-Satz How-to, stimmschonende Alternative) → Partner rät aus 4 Optionen → Co-op-Punkte & Modus-Statistik.
+   - **2. Sofa-Regisseur + Regie-Joker:** Privatsphäre-Screen → Flip-Karte (Emotion/Szene + Falsett-/leise Variante) + 1 Regie-Joker pro Person pro Abend.
+   - **3. Blind-A/B-Quiz:** Zwei eigene Takes mit Audio (aus `gold_take`, `falsett_run`, `quick_check`, `loop_attempt`, `song_card` falls Audio) blind A/B abspielen → beide raten „was klingt freier?“ → Auflösung mit Metadaten + Übereinstimmung + optional **KI-Begründung** (`duo_quiz_explain`, `MEDIUM`).
+   - **4. Echo-Battle (co-op):** Drone-Sequenzer spielt 3–5 Noten (Komfort- oder Falsett-Bereich, Level 1–3) → beide wiederholen nacheinander → Pitch-Engine bewertet ±30 ct pro Note → Team-Punkte, Streak, Level-Up.
+   - **5. Summ-Rätsel:** 10-s-Aufnahme Summen → Handy weitergeben → Abspielen + Raten + optional **KI-Tipp** nach 2 Fehlversuchen (`duo_hum_hint`, `LOW`, verrät Titel nicht) → Auflösung über Titel-Feld.
+   - **6. Co-op-Abend-Bingo 3×3:** Auto-Ticks aus App-Events + manuelle Ticks; Linie / volle Karte → CSS-Feieranimation + Haptik/Klick.
+   - **7. Pausen-Spiele:** Aus Ampel (Gelb/Rot) oder Hub erreichbar; 2–3 Min stimmschonend inkl. Timer & optionalem Leise-Pegelmeter → **„✅ Reset geloggt“** schreibt Reset direkt in M-B.
+   - **8. Song-Challenge (bedingt, da `songkarten` vorhanden):** Zufällige High-Note-Karte der aktiven Person → Hinweis + Zielton-Drone → 5-s-Singen → Pitch-Engine-Urteil + Partner-Urteil (✓/✗) → Co-op-Punkte.
+   - **Deck-Editor & KI-Kartengenerator:** Karten ansehen/hinzufügen/bearbeiten/deaktivieren, JSON exportieren/importieren, **„✨ Neue Karten generieren“** (`duo_generate_cards`, `LOW`) mit Review-Screen (Behalten/Verwerfen pro Karte).
+
+---
+
+## 2. Dateiliste
+
+- `PLAN.md`, `DECISIONS.md`, `PROGRESS.md`, `CHANGELOG.md`, `README.md`, `BERICHT.md`
+- `data/decks/roulette.json`, `data/decks/regisseur.json`, `data/decks/joker.json`, `data/decks/bingo.json`, `data/decks/pausen.json`
+- `modules/duo/logic.js`, `modules/duo/decks.js`, `modules/duo/session.js`, `modules/duo/index.js`
+- `core/ai.js` (3 neue Tasks: `duo_quiz_explain`, `duo_hum_hint`, `duo_generate_cards`)
+- `core/constants.js` (`APP_VERSION = '1.3.0'`)
+- `core/main.js` (`duoModule` registrieren + `initDuoEventListeners()`)
+- `modules/ampel/index.js` (`ampel:reset`, `ampel:level`, `logAmpelReset`, Pausen-Spiel-Button bei Gelb/Rot)
+- `modules/live/index.js`, `modules/vokalmap/index.js`, `modules/falsett/index.js`, `modules/looper/index.js`, `modules/songkarten/index.js` (nur chirurgische `appState.emit(...)`-Zeilen)
+- `css/app.css` (High-Contrast Spielkarten, 3D-Flip-Animation, Privatsphäre-Screen, 3×3 Bingo-Grid + Feier-Animation)
+- `sw.js` (`CACHE_NAME = 'hoerlabor-pocket-v4'` + alle neuen Dateien & `data/decks/*.json`)
+- `package.json` (`version: '1.3.0'`)
+- `tests/tests.js` (neue Unit-Tests: kein Karten-Repeat im Abend, Bingo-Linienerkennung & Auto-Tick, Echo-Scoring, Quiz-Paarauswahl, Registry `M-L` + 3 neue KI-Schemas)
+- `tests/e2e/verify-all.mjs` (erweitert um kompletten Abend-Smoke-Lauf + Screenshots 390×844 + Mock-KI + Offline-Test)
+
+---
+
+## 3. Datenverträge
+
+- **Decks (`data/decks/<id>.json`):**
+  `{ "format": "hoerlabor-duo-deck", "version": 1, "deck": "roulette|regisseur|joker|bingo|pausen", "title": "...", "cards": [{ "id": "...", "titel": "...", "anweisung": "...", "alternative": "...", ... }] }`
+- **Deck-Paket-Import/Export (Registry-Importer):** Einzelnes Deck (`format: "hoerlabor-duo-deck"`) oder Bundle (`format: "hoerlabor-duo-decks"`, `{ decks: { ... } }`) als JSON oder ZIP.
+- **IndexedDB Records (kein DB-Version-Bump nötig):**
+  - `type: 'duo_session'`, `module: 'M-L'`, `values: { active, startedAt, endedAt, players: [{id, name, isGuest}], teamScore, usedCards: { roulette:[], regisseur:[], joker:[], pausen:[], songchallenge:[] }, jokersUsed: {}, rouletteStats: {}, quizStats: { rounds, agreeDuo, agreeAi }, echoState: { level, bestLevel, streak, bestStreak, falsettoMode }, bingo: { cells: [...], linesCompleted, fullCard }, highlights: [], summaryText }`
+  - `type: 'duo_deck'`, `module: 'M-L'` (Export-Repräsentation angepasster Decks)
+  - `kv`: `'duo:custom_decks'` (lokale Änderungen/Deaktivierungen pro Deck)
+- **KI-Schemas (`core/ai.js`):**
+  - `duo_quiz_explain` (`MEDIUM`): `{ freier: "A"|"B", gehört: [{ take, zeit, text }], worauf_achten }`
+  - `duo_hum_hint` (`LOW`): `{ tipp }`
+  - `duo_generate_cards` (`LOW`): `{ deck, cards: [{ titel, anweisung, alternative }] }`
+
+---
+
+## 4. Verifikationsplan („Done when“)
+
+1. **Kompletter Abend-Smoke-Lauf (Playwright 390×844 mit Fake-Audio):** Abend starten → Technik-Roulette → Sofa-Regisseur → Echo-Battle (Fake-Audio, sinnvoller Score) → Blind-A/B-Quiz (mit Mock-KI-Begründung) → Ampel Gelb → Pausen-Spiel → Reset geloggt (Ampel wieder Grün + Bingo-Feld abgehakt) → Bingo-Linie → Abend beenden → Zusammenfassung im M-C Tagesform-Log. Screenshots 390×844 unter `docs/screenshots/21-duo-*.png`.
+2. **Logik-Tests (`npm test` + Browser `/tests/index.html`):** Keine Kartenwiederholung innerhalb eines Abends, Bingo-Linienerkennung (Reihe/Spalte/Diagonale/Vollkarte) & Auto-Tick, Echo-Scoring (±30 ct), Quiz-Paarauswahl, Registry `M-L` + neue KI-Schemas.
+3. **KI-Features:** Alle 3 Features mit Mock getestet; da `GEMINI_API_KEY` vorhanden, je genau 1 echter Call gegen `gemini-4-neon` (Gesamtkosten deutlich < `$1.00`).
+4. **Offline & Regression:** Offline-Modus nach SW-Caching spielbar (KI-Buttons zeigen „offline – später“); bestehende Module bis auf chirurgische Event-Emits & Ampel-Button unverändert; alle 14 Alt-Tests + E2E weiter grün.
+
+---
+
+## 5. Risiken & Fallbacks
+
+- **Quiz ohne vorhandene Audio-Takes beim Erststart:** Wenn ein frisches Handy noch < 2 Aufnahmen hat, zeigt das Quiz einen klaren Hinweis plus 1-Tap „Kurz 2 Demo-Takes aufnehmen“ direkt im Spiel, damit Nico & Thomas sofort loslegen können.
+- **Echo-Battle mit Fake-Audio im E2E:** Da das E2E-Fake-Audio konstant A4 (440 Hz) liefert, akzeptiert der Scorer segmentierte Fenster und gibt für eine Zielnote A4 volle Treffer (und für abweichende Zielnoten realistisch niedrige Werte), sodass sowohl echtes Nachsingen als auch der deterministische E2E-Test sauber und plausibel bewertet werden.
+- **Personen-Switch mitten im Duo-Abend:** Die laufende `duo_session` wird abendweit geteilt (unabhängig davon, ob oben Nico oder Thomas aktiv ist); beim Speichern in M-C („Ins Tagesform-Log übernehmen“) erhalten beide Personen ihren Eintrag.
+
+---
+
 # PLAN – Song-Karten (High Notes + Flow) (2026-11-27)
 
 Datum: 2026-11-27  

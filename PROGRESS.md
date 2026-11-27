@@ -1,5 +1,16 @@
 # PROGRESS – Hörlabor Pocket
 
+## Duo-Spiele (2026-11-27) – Abgeschlossen ✅
+
+### Done
+- [x] **M1 Discovery & PLAN.md:** Repo (`v1.2.0`, 14/14 Unit-Tests grün, `looper` M-K & `songkarten` M-J installiert, Registry-Export/Import + Gruppierte Nav inkl. Gruppe `games`/„Spiele“ + E2E-Harness vorhanden, `GEMINI_API_KEY` gesetzt), Event-Stellen & offizielle Gemini-4-Doku geprüft; Feature-Branch `feature/duo-spiele` angelegt; `PLAN.md` & `DECISIONS.md` geschrieben.
+- [x] **M2 Datenmodell, Decks & Session:** 5 deutsche Decks in `data/decks/` (`roulette`: 32, `regisseur`: 32, `joker`: 30, `bingo`: 32, `pausen`: 30 Karten), reine Spiellogik (`modules/duo/logic.js`), Deck-Speicher & Registry-Import/-Export (`modules/duo/decks.js`), gemeinsame Abend-Session + serialisierte Event-Brücke für Bingo-Auto-Ticks + 1-Tap-Übernahme ins M-C Tagesform-Log (`modules/duo/session.js`).
+- [x] **M3–M8 Alle 8 Spiele, Deck-Editor & KI-Features:** Technik-Roulette (verdeckt), Sofa-Regisseur + Regie-Joker, Blind-A/B-Quiz (+ `duo_quiz_explain` `MEDIUM`), Echo-Battle Co-op (Komfort/Falsett, ±30 ct), Summ-Rätsel (+ `duo_hum_hint` `LOW`), Co-op-Abend-Bingo 3×3 (Auto-Ticks + Feier-Animation), Pausen-Spiele (+ Ampel-Hook `🎲 Pausen-Spiel` bei Gelb/Rot → `logAmpelReset()`), Song-Challenge (bedingt bei `songkarten`), Deck-Editor + KI-Kartengenerator (`duo_generate_cards` `LOW`) mit Vorschau.
+- [x] **M9 Events, Export/Import, Offline, Version & Doku:** Chirurgische Event-Emits (`ampel:reset`, `ampel:level`, `gold:saved`, `loop:mastered`, `songcard:rated`), `APP_VERSION = '1.3.0'`, `package.json = 1.3.0`, `sw.js` `hoerlabor-pocket-v4`, `CHANGELOG.md`, `README.md`, `BERICHT.md`.
+- [x] **M10 Verifikation, echte KI-Calls & Fresh-Eyes-Review:** Unabhängiger Fresh-Eyes-Review durchgeführt und alle 10 Punkte behoben (inkl. Mutex gegen Lost-Update-Race bei Bingo-Auto-Ticks); `npm run verify` (**16/16 Unit-Tests** Node & Browser + voller Abend-Smoke-E2E + Offline + 390×844 Screenshots `21`–`27`, 0 Konsolen-/Page-Fehler); 3 echte `gemini-4-neon`-Calls erfolgreich (Gesamtkosten **$0,0441** < $1,00).
+
+---
+
 ## Song-Karten (High Notes + Flow) (2026-11-27) – Abgeschlossen ✅
 
 ### Done

@@ -1,5 +1,16 @@
 # DECISIONS – Hörlabor Pocket
 
+## Duo-Spiele (2026-11-27)
+
+- **Gemeinsame Abend-Session statt getrennter Personen-Sessions:** Ein Karaoke-Abend gehört Nico & Thomas (plus optionalen Gästen) gemeinsam; `duo_session` wird unter `person: 'nico'` (mit `players`-Liste) abgelegt und im `duo`-Modul unabhängig vom Header-Switch geladen, während „Ins Tagesform-Log übernehmen“ für beide (`nico` & `thomas`) je einen `evening_log`-Eintrag schreibt. *Änderbar:* `modules/duo/session.js`.
+- **Kein IndexedDB-Versions-Bump nötig:** Sessions nutzen `records` (`type: 'duo_session'`), Deck-Anpassungen liegen leichtgewichtig in `kv` (`duo:custom_decks`) und werden per Registry-Importer/Exporter (`hoerlabor-duo-deck`/`hoerlabor-duo-decks`) synchronisiert. *Änderbar:* `modules/duo/decks.js`.
+- **Globaler Event-Listener für Bingo-Auto-Ticks:** `initDuoEventListeners()` lauscht in `core/main.js` auf `ampel:reset`, `gold:saved`, `loop:mastered`, `songcard:rated` und aktualisiert die laufende `duo_session` auch dann, wenn gerade ein anderes Modul offen ist. *Änderbar:* `modules/duo/session.js`.
+- **Pausen-Spiel-Reset ruft gemeinsame Ampel-Helper-Funktion auf:** `logAmpelReset()` in `modules/ampel/index.js` schreibt das gleiche `ampel_event` (`kind: 'reset'`) und feuert `ampel:reset`, damit Ampel und Pausen-Spiele nie auseinanderlaufen. *Änderbar:* `modules/ampel/index.js`.
+- **Echo-Battle bewertet pro Zeitfenster statt komplexem DTW-Alignment:** Das Nachsingen jeder Note wird über N gleichmäßige Zeitfenster nach Sprachbeginn (Median-Pitch vs. Zielnote ±30 Cent) bewertet – robust, einfach, schnell und sofort nachvollziehbar auf dem Handy. *Änderbar:* `scoreEchoAttempt()` in `modules/duo/logic.js`.
+- **Gemini-API-Vertrag geprüft:** Offizielle `v1beta` `generateContent`-Konventionen (`thinkingConfig.thinkingLevel`, `responseMimeType`, `responseSchema`, `inlineData` `audio/wav`) stimmen unverändert mit `core/ai.js` überein; alle 3 neuen KI-Features werden direkt als Einträge in `STATIC_PROMPTS`/`RESPONSE_SCHEMAS` ergänzt. *Änderbar:* `core/ai.js`.
+
+---
+
 ## Song-Karten (High Notes + Flow) (2026-11-27)
 
 - **Song-Auswahl nutzt QDJ-Historie (`stamm.txt` + `singartblaetter.txt` + `playlog.txt`):** In `Melody Mania\queue_dj\` existiert eine vollständige, read-only lesbare Spielhistorie mit Spielzahlen (177 Stamm-Songs, 523 Singartblätter). Priorität: `--auswahl` (CSV/XLSX) → QDJ-Historie (gefiltert auf englische Songs) → Fallback alle englischen Songs (max. 150). *Änderbar:* `--auswahl <datei>` oder `--no-qdj` übergeben bzw. `qdj_dir` in `config.toml` leeren.
