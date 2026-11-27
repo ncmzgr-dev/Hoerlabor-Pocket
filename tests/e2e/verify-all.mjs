@@ -160,6 +160,98 @@ function createSyntheticLoopZip(outPath) {
   return outPath;
 }
 
+function createSyntheticSongcardsZip(outPath, { tipText = 'Schmal im Twang bleiben.' } = {}) {
+  const sr = 16000;
+  const len = Math.round(2.5 * sr);
+  const pcm = new Float32Array(len);
+  for (let i = 0; i < len; i++) {
+    pcm[i] = 0.2 * Math.sin((2 * Math.PI * 440 * i) / sr);
+  }
+  const wav = new Uint8Array(encodeWAV16(pcm, sr));
+  const manifest = {
+    format: 'hoerlabor-songcards',
+    version: 1,
+    created: new Date().toISOString(),
+    songs: [
+      {
+        song_id: 'e2e_bonjovi_life',
+        artist: 'Bon Jovi',
+        title: "It's My Life",
+        mode: 'Twang',
+        oktave_pruefen: false,
+        transpose: 0,
+        cards: [
+          {
+            id: 'e2e_sc_life_h1',
+            type: 'high',
+            person: 'beide',
+            word: 'life',
+            line: "It's my life, it's now or never",
+            start_s: 12.4,
+            dur_s: 0.72,
+            midi: 69,
+            note: 'A4',
+            hints: {
+              held_vowel_ipa: 'aɪ',
+              vokal_id: 'aI',
+              halte_vokal_hinweis: 'Offenes „ah“ /a/ halten, Kiefer locker.',
+              diphthong_split: '90 % „ah“ → am Ende kurzes „i“.',
+              konsonant_hinweis: 'End-„f“ weich erst beim Loslassen.',
+              tipp: tipText,
+            },
+            audio: 'audio/e2e_sc_life_h1.wav',
+          },
+          {
+            id: 'e2e_sc_life_h2',
+            type: 'high',
+            person: 'nico',
+            word: 'never',
+            line: "It's now or never",
+            start_s: 14.0,
+            dur_s: 0.65,
+            midi: 72,
+            note: 'C5',
+            hints: {
+              held_vowel_ipa: 'ɛ',
+              vokal_id: 'E',
+              halte_vokal_hinweis: 'Offenes „eh“ wie Bett halten.',
+              diphthong_split: '',
+              konsonant_hinweis: 'Weiches „v“ ohne Druck.',
+              tipp: 'Magengrubenanker vor dem Sprung.',
+            },
+            audio: 'audio/e2e_sc_life_h2.wav',
+          },
+          {
+            id: 'e2e_sc_life_f1',
+            type: 'flow',
+            person: 'beide',
+            word: '',
+            line: "It's my life it's now or never I ain't gonna live forever",
+            start_s: 12.0,
+            dur_s: 3.1,
+            midi: 0,
+            note: '',
+            hints: {
+              atemzeichen: "It's my life | it's now or never | I ain't gonna live forever",
+              silben_gruppen: "It's my LIFE · it's NOW or ne-ver · I ain't gon-na LIVE for-e-ver",
+              aussprache: ["ain't → ehnt", 'gonna → gan-na'],
+              tipp: 'Konsonanten klein halten und auf dem Puls bleiben.',
+            },
+            audio: '',
+          },
+        ],
+      },
+    ],
+  };
+  const zip = zipSync({
+    'cards.json': strToU8(JSON.stringify(manifest, null, 2)),
+    'audio/e2e_sc_life_h1.wav': wav,
+    'audio/e2e_sc_life_h2.wav': wav,
+  });
+  fs.writeFileSync(outPath, zip);
+  return outPath;
+}
+
 function createLegacyBackupZip(outPath) {
   const manifest = {
     app: 'hoerlabor-pocket',
@@ -187,6 +279,12 @@ async function main() {
   fs.mkdirSync(SHOTS_DIR, { recursive: true });
   const { a4Path } = ensureFixtures(TMP_DIR);
   const synthLoopZip = createSyntheticLoopZip(path.join(TMP_DIR, 'synth_loops.zip'));
+  const synthCardsZipV1 = createSyntheticSongcardsZip(path.join(TMP_DIR, 'synth_songcards_v1.zip'), {
+    tipText: 'Schmal im Twang bleiben.',
+  });
+  const synthCardsZipV2 = createSyntheticSongcardsZip(path.join(TMP_DIR, 'synth_songcards_v2.zip'), {
+    tipText: 'Aktualisierter Tipp nach Re-Import.',
+  });
   const legacyZip = createLegacyBackupZip(path.join(TMP_DIR, 'legacy_backup.zip'));
 
   const { server, url } = await startStaticServer(ROOT);
@@ -340,6 +438,86 @@ async function main() {
     assert((await page.locator('#toast').innerText()).includes('Gold-Take'), 'Gold-Take toast missing');
     console.log('[E2E] Looper record + high score + Gold-Take link: PASS');
 
+    // 7b. Song-Karten M-J: import -> training -> sing (5s A4 fake take) -> getroffen ✓ -> Gold in vokalmap -> A5 link -> re-import keeps progress
+    await page.evaluate(() => window.__HOERLABOR__.navigate('songkarten'));
+    await page.waitForTimeout(300);
+    await page.setInputFiles('#sc-import-file', synthCardsZipV1);
+    await page.waitForTimeout(500);
+    const scInitText = await page.locator('#app-main').innerText();
+    assert(scInitText.includes('life') && scInitText.includes('A4'), `Song-Karten card not rendered:\n${scInitText}`);
+    await page.screenshot({ path: path.join(SHOTS_DIR, '16-songkarten-training.png') });
+
+    // Play snippet, then record ~1.8s (stop manually for fast deterministic E2E) on A4 card -> "getroffen ✓"
+    await page.locator('#btn-sc-snippet').click();
+    await page.waitForTimeout(250);
+    await page.locator('#btn-sc-sing').click();
+    await page.waitForTimeout(1600);
+    await page.locator('#btn-sc-sing').click();
+    await page.waitForTimeout(450);
+    const scScoredText = await page.locator('#app-main').innerText();
+    assert(scScoredText.includes('getroffen ✓'), `Song-Karten A4 take did not report getroffen:\n${scScoredText}`);
+    await page.screenshot({ path: path.join(SHOTS_DIR, '17-songkarten-scored.png') });
+
+    // Save Gold-Take & A5 Challenge card
+    await page.locator('#btn-sc-gold').click();
+    await page.waitForTimeout(350);
+    assert((await page.locator('#toast').innerText()).includes('Gold-Take'), 'Song-Karten Gold-Take toast missing');
+    await page.locator('#btn-sc-a5-link').click();
+    await page.waitForTimeout(350);
+    assert((await page.locator('#toast').innerText()).includes('A5-Challenge-Karte'), 'A5 link toast missing');
+
+    // Rate "life" as "Sitzt" (advances to "never" @ C5), verify "never" gives "zu tief" on A4 fake audio
+    await page.locator('#btn-sc-rate-sitzt').click();
+    await page.waitForTimeout(350);
+    assert((await page.locator('#sc-card-word').innerText()).toLowerCase() === 'never', 'Did not advance to next due card');
+    await page.locator('#btn-sc-sing').click();
+    await page.waitForTimeout(1400);
+    await page.locator('#btn-sc-sing').click();
+    await page.waitForTimeout(400);
+    const scLowText = await page.locator('#app-main').innerText();
+    assert(scLowText.includes('zu tief'), `A4 take on C5 card should say zu tief:\n${scLowText}`);
+
+    // Re-import v2 ZIP -> verify "Sitzt: 1" progress preserved AND updated hint text applied!
+    await page.setInputFiles('#sc-import-file', synthCardsZipV2);
+    await page.waitForTimeout(500);
+    const scAfterReimport = await page.locator('#app-main').innerText();
+    assert(scAfterReimport.includes('Sitzt: 1'), `Re-import lost Sitzt progress:\n${scAfterReimport}`);
+
+    // Verify Songs, Vokale & Vor dem Song views + screenshots
+    await page.locator('[data-sctab="songs"]').click();
+    await page.waitForTimeout(250);
+    await page.locator('[data-open-song="e2e_bonjovi_life"]').click();
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: path.join(SHOTS_DIR, '18-songkarten-songs.png') });
+
+    // Click "life" card from song detail -> verify updated v2 hint text is present!
+    await page.locator('[data-practice-card="e2e_sc_life_h1"]').click();
+    await page.waitForTimeout(250);
+    assert((await page.locator('#app-main').innerText()).includes('Aktualisierter Tipp nach Re-Import.'), 'Re-import did not update card hints');
+
+    await page.locator('[data-sctab="vokale"]').click();
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: path.join(SHOTS_DIR, '19-songkarten-vokale.png') });
+
+    await page.locator('[data-sctab="vor_dem_song"]').click();
+    await page.waitForTimeout(250);
+    const flowViewText = await page.locator('#app-main').innerText();
+    assert(flowViewText.includes('gonna') && flowViewText.includes('Bildschirm an'), 'Vor dem Song view missing flow hints');
+    await page.screenshot({ path: path.join(SHOTS_DIR, '20-songkarten-flow.png') });
+
+    // Verify Gold-Take from Song-Karten shows up in Vokal-Map (aI @ A4)
+    await page.evaluate(() => window.__HOERLABOR__.navigate('vokalmap', { vowelId: 'aI', pitchNote: 'A4' }));
+    await page.waitForTimeout(350);
+    const vmapText = await page.locator('#app-main').innerText();
+    assert(vmapText.includes('Song-Karte: life'), `Song-Karten Gold-Take not visible in vokalmap:\n${vmapText}`);
+
+    // Verify A5 Challenge card shows up in karten (M-G)
+    await page.evaluate(() => window.__HOERLABOR__.navigate('karten'));
+    await page.waitForTimeout(350);
+    const kartenText = await page.locator('#app-main').innerText();
+    assert(kartenText.includes("life (A4) – It's My Life"), `A5 Challenge card from Song-Karten not visible in karten:\n${kartenText}`);
+    console.log('[E2E] Song-Karten (import, sing/hit/low, Gold->Vokalmap, A5->Karten, re-import progress, 4 views): PASS');
+
     // 8. Person switch Nico -> Thomas -> Nico
     await page.locator('.person-btn[data-person="thomas"]').click();
     await page.waitForTimeout(200);
@@ -364,8 +542,12 @@ async function main() {
     await page.locator('#btn-looper-play').click();
     await page.waitForTimeout(500);
     await page.locator('#btn-looper-play').click();
+    // Offline Song-Karten check too
+    await page.goto(`${url}/#songkarten`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#sc-active-card', { timeout: 10000 });
+    assert((await page.locator('#app-main').innerText()).includes("It's My Life"), 'Imported Song-Karten not available offline');
     await context.setOffline(false);
-    console.log('[E2E] Offline SW reload + Looper playback: PASS');
+    console.log('[E2E] Offline SW reload + Looper & Song-Karten playback: PASS');
 
     assert(consoleErrors.length === 0, `Console errors: ${consoleErrors.join(' | ')}`);
     assert(pageErrors.length === 0, `Page errors: ${pageErrors.join(' | ')}`);

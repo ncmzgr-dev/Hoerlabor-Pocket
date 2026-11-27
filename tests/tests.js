@@ -27,6 +27,12 @@ import { evaluateResetRule } from '../modules/ampel/index.js';
 import { evaluateDayCheck } from '../modules/check/index.js';
 import { scoreLoopAttempt, isLoopMastered } from '../modules/looper/scoring.js';
 import { detectLatencyClicksMs, computeRingCalibrationOffset } from '../modules/diagnose/logic.js';
+import {
+  computeNextLeitnerState,
+  selectDueCards,
+  evaluateHighNoteAttempt,
+  validateSongcardsPackage,
+} from '../modules/songkarten/logic.js';
 
 function assert(cond, msg) {
   if (!cond) throw new Error(msg || 'Assertion failed');
@@ -388,6 +394,72 @@ export async function runAllTests() {
     }), 'Valides looper_tip Schema abgelehnt');
     assert(!validateStructuredResponse('looper_tip', { gehört: [{}], deutung: 'x', cue: 'y', uebung: 'z' }), 'Defektes gehört-Item akzeptiert');
     return 'Registry M-K/loop valide, looper_tip Schema OK';
+  });
+
+  // 14. Song-Karten (M-J): Leitner-light due order, pitch target evaluation, Registry M-J & song_card_feedback schema
+  await test('Song-Karten (M-J): Leitner-Reihenfolge, Pitch-Bewertung & KI-Schema', () => {
+    assert(validateSongcardsPackage({ format: 'hoerlabor-songcards', version: 1, songs: [] }), 'Valides Song-Karten-Paket abgelehnt');
+    assert(!validateSongcardsPackage({ format: 'other', version: 1, songs: [] }), 'Falsches Format akzeptiert');
+
+    const cards = [
+      { id: 'sc_nico_c1', values: { cardId: 'c1', cardType: 'high', mode: 'Twang', songId: 's1', hints: { vokal_id: 'aI' } } },
+      { id: 'sc_nico_c2', values: { cardId: 'c2', cardType: 'high', mode: 'Twang', songId: 's1', hints: { vokal_id: 'eI' } } },
+      { id: 'sc_nico_c3', values: { cardId: 'c3', cardType: 'high', mode: 'Cry', songId: 's2', hints: { vokal_id: 'aI' } } },
+    ];
+    const pWackelt = computeNextLeitnerState({ cardId: 'c2' }, 'wackelt', 1);
+    const pSitzt = computeNextLeitnerState({ cardId: 'c3' }, 'sitzt', 1);
+    assert(pWackelt.box === 'wackelt' && pSitzt.box === 'sitzt' && pSitzt.nextDueSession === 6, 'Leitner-Box/Intervall falsch');
+
+    const progMap = new Map([
+      ['c2', { values: pWackelt }],
+      ['c3', { values: pSitzt }],
+    ]);
+    // Session 2: wackelt (c2) first, then neu (c1); sitzt (c3, due session 6) not due yet
+    const s2 = selectDueCards(cards, progMap, 2);
+    assert(s2.due.length === 2 && s2.due[0].values.cardId === 'c2' && s2.due[1].values.cardId === 'c1', 'Session-2-Reihenfolge falsch');
+    // Session 6: c3 becomes due again!
+    const s6 = selectDueCards(cards, progMap, 6);
+    assert(s6.due.length === 3 && s6.due[2].values.cardId === 'c3', 'Sitzt-Karte nach 5 Sessions nicht fällig');
+
+    // Pitch evaluation vs A4 (MIDI 69 = 440 Hz)
+    const hit = evaluateHighNoteAttempt({ medianPitchHz: 442, targetMidi: 69, ringRatioDb: -15, ringBaselineDb: -18 });
+    const low = evaluateHighNoteAttempt({ medianPitchHz: 415, targetMidi: 69, ringRatioDb: -20, ringBaselineDb: -18 });
+    const high = evaluateHighNoteAttempt({ medianPitchHz: 466, targetMidi: 69 });
+    assert(hit.verdict === 'hit' && hit.ringDeltaDb === 3, `Hit falsch: ${JSON.stringify(hit)}`);
+    assert(low.verdict === 'low' && high.verdict === 'high', 'Zu tief / zu hoch falsch');
+
+    // Registry M-J export + song_card_feedback AI schema
+    registry.register({
+      id: 'songkarten',
+      code: 'M-J',
+      title: 'Song-Karten',
+      exportTypes: ['song_card', 'song_card_progress'],
+    });
+    const expChk = validateExportManifest({
+      app: APP_ID,
+      version: APP_VERSION,
+      person: 'nico',
+      created: new Date().toISOString(),
+      items: [
+        { id: 'scp_nico_c1', type: 'song_card_progress', module: 'M-J', timestamp: new Date().toISOString(), values: { box: 'sitzt' }, files: [] },
+      ],
+    });
+    assert(expChk.valid, `M-J Export abgelehnt: ${expChk.errors.join(', ')}`);
+
+    const aiBody = buildGeminiRequestBody({
+      taskType: 'song_card_feedback',
+      variableText: '{"word":"life"}',
+      thinkingLevel: 'MEDIUM',
+    });
+    assert(aiBody.contents[0].parts[0].text === STATIC_PROMPTS.song_card_feedback, 'song_card_feedback Prompt nicht statisch vorn');
+    assert(validateStructuredResponse('song_card_feedback', {
+      getroffen: true,
+      vokal_ok: true,
+      gehört: '0:01–0:03 stabil auf A4',
+      cue: 'Weiter so im schmalen Twang.',
+    }), 'Valides song_card_feedback Schema abgelehnt');
+    assert(!validateStructuredResponse('song_card_feedback', { getroffen: 'yes', vokal_ok: true, gehört: 'x', cue: 'y' }), 'Falscher Typ akzeptiert');
+    return `Leitner OK (S2: ${s2.due.length}, S6: ${s6.due.length}), Pitch ${hit.label}/${low.label}/${high.label}, M-J & AI-Schema OK`;
   });
 
   return results;
