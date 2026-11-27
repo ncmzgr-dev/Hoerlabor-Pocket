@@ -13,6 +13,10 @@ Mobiles Gesangslabor als installierbare Web-App (PWA) für kurze Übe-Slots (10�
 - **🃏 Karten (M-G):** A5-Referenzkarten (*Primer / Anker / Challenge*) pro Person, zufällig oder nach Typ ziehbar, mit Drone- & Gold-Take-Verknüpfung.
 - **🩺 Check (M-H):** Geführter 60-s-Tagesform-Check (Sirene, 5 s Referenzton, kurze Phrase) mit Baseline-Vergleich (Grün/Gelb/Rot) und JSON-Export für Oracle.
 - **✨ KI-Check (M-I):** 10-s-Schnellcheck mit Spektrum-Snapshot, Kennwerten und strukturiertem Gemini-4-Feedback.
+- **🔁 Looper (M-K):** Problemstellen-Looper für schwierige Songzeilen aus UltraStar/Melody Mania (70–100 % Tempo ohne Tonhöhenänderung via WSOLA, Mix↔Vocal-Guide, Karaoke-Silben & Piano-Roll, Aufnahme + Scoring + Gold-Link in die Vokal-Map + optionaler KI-Tipp).
+- **🔧 Diagnose & Kalibrierung:** Live-Systemstatus (Mikro-Filter, Latenz, Speicher, Version, KI-Kosten), 5-Klick-Round-Trip-Latenztest und geführter Ring-Kalibrier-Assistent gegen den Desktop Warmup Trainer.
+
+Über die untere Leiste erreichst du deine **5 angepinnten Favoriten** sowie über **⋯ Mehr** alle Module nach Gruppen (*Abend, Messen, Archiv, Song-Training, Spiele, System*) – dort lassen sich Favoriten mit ★ jederzeit umstellen.
 
 ---
 
@@ -37,31 +41,42 @@ Der API-Key wird **ausschließlich lokal auf dem jeweiligen Handy** in IndexedDB
 
 ---
 
-## 3. Handy-Kalibrierung gegen den Desktop Warmup Trainer
+## 3. Diagnose, Latenztest & Handy-Kalibrierung
 
-Jedes Handy-Mikrofon hat einen leicht anderen Frequenzgang im Bereich 2,8–3,4 kHz. So gleichst du den Ring-Wert einmalig an den Desktop-Warmup-Trainer an:
+Unter **⚙ Einstellungen → 🔧 Diagnose & Kalibrierung** (oder **⋯ Mehr → System → Diagnose**) findest du alle Geräte-Checks an einem Ort:
 
-1. Desktop **Warmup Trainer** am Mini-PC starten und **Hörlabor Pocket → Live** auf dem Handy öffnen (Mikro starten, idealerweise Mikro-Check grün).
-2. Beide Mikrofone etwa im gleichen Abstand (ca. 30–40 cm) positionieren.
-3. Einen gleichmäßigen, gehaltenen Vokal (z. B. „ä“ oder „a“ auf E4) für 4–5 Sekunden gleichzeitig in beide Geräte singen.
-4. Beide angezeigten Ring-Ratio-Werte (dB) vergleichen:
-   - Beispiel: Desktop zeigt **−14,0 dB**, Handy zeigt **−17,5 dB** → Differenz = **+3,5 dB**.
-5. In **⚙ Einstellungen → Audio & Kalibrierung** den Wert **`+3.5`** als **Kalibrier-Offset (dB)** eintragen und speichern.
+- **Systemstatus & „Diagnose kopieren“:** Zeigt Mikro-Filter (Echo/Rauschen/AGC), Sample-Rate, AudioContext-Latenz, persistenten Speicher, Service-Worker/Version, AI-Key-Status (ohne Key-Anzeige) und heutige KI-Kosten.
+- **5-Klick-Round-Trip-Latenztest:** Spielt 5 kurze Klicks ab, misst deren Verzögerung über das Mikrofon und speichert den Median pro Gerät (`device:latencyMs`). Der **Problemstellen-Looper** gleicht diesen Wert bei Aufnahmen automatisch aus.
+- **Ring-Kalibrier-Assistent (gegen Desktop Warmup Trainer):**
+  1. Desktop **Warmup Trainer** am Mini-PC starten und Handy im gleichen Abstand (ca. 30–40 cm) halten.
+  2. Im Assistenten **„🎙 5 s auf Referenzton messen“** tippen und einen gleichmäßigen Vokal („ä“ oder „a“) halten.
+  3. Den angezeigten Desktop-Ring-Wert (dB) eintragen → der Assistent berechnet `Offset = Desktop − Handy` und speichert ihn direkt (jederzeit mit **„Zurücksetzen (0 dB)“** löschbar).
 
-*Tipp für den Drone:* Kabelkopfhörer oder Handylautsprecher nutzen – Bluetooth-Kopfhörer erzeugen 150–250 ms Verzögerung.
+*Tipp für Drone & Looper:* Kabelkopfhörer oder Handylautsprecher nutzen – Bluetooth-Kopfhörer erzeugen 150–250 ms Verzögerung.
 
 ---
 
-## 4. Export nach Google Drive & Backup
+## 4. Problemstellen-Looper & Paket-Import (PC ↔ Handy)
+
+1. Am Mini-PC im Ordner `Hoerlabor-PC\` **`looper_packen.cmd`** per Doppelklick starten → öffnet die lokale Web-UI unter `http://127.0.0.1:8766` (stoppt nach 30 Min Leerlauf automatisch).
+2. Person wählen (**Nico** / **Thomas** / **Beide**), Song suchen, Problemzeilen auswählen (oder Shortcuts **„Alle Zeilen ≥ G4/F#4“** / **„Alle Flow-Zeilen“**) und **„Paket bauen“** klicken.
+3. Das ZIP (`hoerlabor-loops` v1) landet unter `Hoerlabor-PC\out\looper_<datum>.zip` und wird in den konfigurierten Google-Drive-Sync-Ordner kopiert.
+4. Auf dem Handy in **🔁 Looper → „📦 Paket importieren“** oder **⚙ Einstellungen → „Paket / JSON importieren“** das ZIP auswählen. Danach funktioniert der Looper komplett **offline**.
+5. Im Player lässt sich das Tempo in **5-%-Schritten (70–100 %)** pitch-treu absenken, Mix & Vocal-Guide mischen, ein Durchgang mit Kopfhörern aufnehmen & bewerten (inkl. **„Oktave egal“** für Falsett-Übungen) und jede gehaltene Silbe direkt als **⭐ Gold-Take** in die **Vokal-Map** übernehmen.
+
+---
+
+## 5. Export nach Google Drive & Backup
 
 1. **⚙ Einstellungen → Speicher & Datensicherung → „ZIP exportieren“**.
 2. Auf Android öffnet sich automatisch das Teilen-Menü (**Web Share API**): dort direkt **Google Drive** (z. B. deinen Synchronisations-Ordner) auswählen. Falls Teilen nicht verfügbar ist, wird die Datei `export_<person>_<datum>.zip` normal heruntergeladen.
-3. Inhalt des ZIPs: `session.json` (Schema dokumentiert in [schemas/export.schema.json](./schemas/export.schema.json)) plus alle WAV-Aufnahmen im Unterordner `audio/`. **API-Keys werden niemals exportiert.**
+3. Inhalt des ZIPs: `session.json` (Schema dokumentiert in [schemas/export.schema.json](./schemas/export.schema.json)) plus alle Audio-Aufnahmen im Unterordner `audio/`. **API-Keys werden niemals exportiert.**
 4. Nach 14 Tagen ohne Export erinnert ein dezentes Banner oben in der App an die Sicherung.
+5. **Universeller Import:** Über **„Paket / JSON importieren“** lassen sich sowohl Loop-Pakete (ZIP/JSON) als auch ältere Session-Backups (ZIP/JSON), Routinen, Reset-Regeln, A5-Karten und Vokal-Maps einspielen.
 
 ---
 
-## 5. Lokal entwickeln & Tests ausführen
+## 6. Lokal entwickeln & Tests ausführen
 
 Kein Build-Step, kein Framework. Einfach einen lokalen HTTP-Server im Repo-Ordner starten:
 
@@ -71,7 +86,8 @@ python -m http.server 8080
 
 - App öffnen: `http://localhost:8080/`
 - Browser-Unit-Tests öffnen: `http://localhost:8080/tests/index.html`
-- Headless-Unit-Tests (Node): `node tests/run-node-tests.mjs`
+- Headless-Unit-Tests (Node): `npm test` (bzw. `node tests/run-node-tests.mjs`)
+- Komplett-Verifikation (Unit-Tests + Playwright-E2E + Mobile-Screenshots 390×844): `npm run verify`
 
 ## Verwendete Drittanbieter-Bibliotheken
 

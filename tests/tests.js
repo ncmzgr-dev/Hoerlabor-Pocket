@@ -10,6 +10,8 @@ import {
   decodeWAV16,
   analyzeAudioClip,
 } from '../core/audio/dsp.js';
+import { wsolaStretch } from '../core/audio/stretch.js';
+import { registry } from '../core/registry.js';
 import {
   buildExportZipBytes,
   readExportZipBytes,
@@ -23,6 +25,8 @@ import {
 } from '../core/ai.js';
 import { evaluateResetRule } from '../modules/ampel/index.js';
 import { evaluateDayCheck } from '../modules/check/index.js';
+import { scoreLoopAttempt, isLoopMastered } from '../modules/looper/scoring.js';
+import { detectLatencyClicksMs, computeRingCalibrationOffset } from '../modules/diagnose/logic.js';
 
 function assert(cond, msg) {
   if (!cond) throw new Error(msg || 'Assertion failed');
@@ -259,6 +263,131 @@ export async function runAllTests() {
     });
     assert(Math.abs(costH.costUsd - 0.009) < 1e-6, `Hydrogen-Kosten falsch: ${costH.costUsd}`);
     return `Payload OK, Neon=$${costNeon.costUsd}, Hydrogen=$${costH.costUsd}`;
+  });
+
+  // 10. WSOLA time-stretch at 75% preserves pitch (440 Hz stays ~440 Hz, smooth waveform)
+  await test('WSOLA 75 % Tempo: 440 Hz bleibt ~440 Hz ohne Klicks', () => {
+    const sr = 48000;
+    const orig = makeSine(440, sr, Math.round(1.0 * sr), 0.6);
+    const stretched = wsolaStretch(orig, 0.75, sr);
+    const ratio = stretched.length / orig.length;
+    assert(Math.abs(ratio - (1 / 0.75)) < 0.05, `Dauer-Verhältnis falsch: ${ratio.toFixed(3)}`);
+
+    const mid = Math.floor(stretched.length * 0.4);
+    const pitch = detectPitchYIN(stretched.subarray(mid, mid + 2048), sr, 0.15);
+    const errCents = Math.abs(centsBetween(pitch.hz, 440));
+    assert(errCents < 15, `Pitch nach WSOLA verrutscht: ${pitch.hz.toFixed(2)} Hz (${errCents.toFixed(1)} ct)`);
+
+    // Check smoothness (no hard clicks) across interior
+    let maxStep = 0;
+    for (let i = 2048; i < stretched.length - 2048; i++) {
+      maxStep = Math.max(maxStep, Math.abs(stretched[i] - stretched[i - 1]));
+    }
+    assert(maxStep < 0.12, `Klick-Sprung im WSOLA-Signal entdeckt: maxStep=${maxStep.toFixed(4)}`);
+    return `Dauer ×${ratio.toFixed(2)}, Pitch ${pitch.hz.toFixed(1)} Hz (${errCents.toFixed(1)} ct), maxStep=${maxStep.toFixed(3)}`;
+  });
+
+  // 11. Looper scoring: matching take high, detuned low, latency compensated, "Oktave egal"
+  await test('Looper-Scoring: Treffer, Verstimmt, Latenz-Ausgleich & Oktave egal', () => {
+    const sr = 16000;
+    const syllables = [
+      { text: 'One', start_s: 0.5, dur_s: 0.45, midi: 67, golden: false, word_start: true },  // G4 = 392 Hz
+      { text: 'two', start_s: 1.0, dur_s: 0.45, midi: 69, golden: false, word_start: true },  // A4 = 440 Hz
+      { text: 'three', start_s: 1.5, dur_s: 0.45, midi: 71, golden: true, word_start: true }, // B4 = 493.88 Hz
+      { text: 'four', start_s: 2.0, dur_s: 0.45, midi: 72, golden: false, word_start: true }, // C5 = 523.25 Hz
+    ];
+    const synthTake = (midiShift, delayMs = 110) => {
+      const len = Math.round(3.2 * sr);
+      const pcm = new Float32Array(len);
+      const delayS = delayMs / 1000;
+      for (const s of syllables) {
+        const hz = 440 * Math.pow(2, (s.midi + midiShift - 69) / 12);
+        const i0 = Math.round((s.start_s + delayS) * sr);
+        const i1 = Math.min(len, Math.round((s.start_s + s.dur_s + delayS) * sr));
+        for (let i = i0; i < i1; i++) {
+          pcm[i] = 0.5 * Math.sin((2 * Math.PI * hz * (i - i0)) / sr);
+        }
+      }
+      return pcm;
+    };
+
+    const good = scoreLoopAttempt({ pcm: synthTake(0, 110), sampleRate: sr, syllables, tempo: 1.0, latencyMs: 110 });
+    assert(good.hitPct === 100, `Passender Take ergab nur ${good.hitPct}%`);
+    assert(Math.abs(good.meanOffsetMs) <= 35, `Latenz-kompensiertes Timing zu groß: ${good.meanOffsetMs} ms`);
+
+    const detuned = scoreLoopAttempt({ pcm: synthTake(2, 110), sampleRate: sr, syllables, tempo: 1.0, latencyMs: 110 });
+    assert(detuned.hitPct <= 25, `Verstimmter Take (+200 ct) ergab ${detuned.hitPct}%`);
+
+    const octUpStrict = scoreLoopAttempt({ pcm: synthTake(12, 110), sampleRate: sr, syllables, tempo: 1.0, latencyMs: 110, octaveAgnostic: false });
+    const octUpFree = scoreLoopAttempt({ pcm: synthTake(12, 110), sampleRate: sr, syllables, tempo: 1.0, latencyMs: 110, octaveAgnostic: true });
+    assert(octUpStrict.hitPct === 0 && octUpFree.hitPct === 100, `Oktave-egal fehlgeschlagen: strict=${octUpStrict.hitPct}%, free=${octUpFree.hitPct}%`);
+    assert(isLoopMastered([{ values: { hitPct: 85, tempoPct: 95 } }]) === true, 'isLoopMastered false');
+    assert(isLoopMastered([{ values: { hitPct: 70, tempoPct: 80 } }]) === false, 'isLoopMastered false positive');
+    return `Good=${good.hitPct}% (${good.meanOffsetMs}ms), Detuned=${detuned.hitPct}%, OktaveEgal=${octUpFree.hitPct}%`;
+  });
+
+  // 12. Diagnose 5-click latency detector & ring calibration offset
+  await test('Diagnose: 5-Klick-Latenztest (~120 ms) & Ring-Kalibrier-Offset', () => {
+    const sr = 48000;
+    const clickTimesSec = [0.4, 1.0, 1.6, 2.2, 2.8];
+    const trueDelayMs = 120;
+    const pcm = new Float32Array(Math.round(3.6 * sr));
+    // Subtle background noise
+    for (let i = 0; i < pcm.length; i++) pcm[i] = 0.002 * Math.sin(i * 0.03);
+    // Inject 5 sharp high-frequency bursts at t + 120 ms
+    for (const tc of clickTimesSec) {
+      const start = Math.round((tc + trueDelayMs / 1000) * sr);
+      const dur = Math.round(0.012 * sr);
+      for (let j = 0; j < dur && start + j < pcm.length; j++) {
+        const env = Math.exp(-j / (0.004 * sr));
+        pcm[start + j] += 0.55 * env * Math.sin((2 * Math.PI * 2400 * j) / sr);
+      }
+    }
+    const res = detectLatencyClicksMs({ pcm, sampleRate: sr, clickTimesSec });
+    assert(res.detectedCount === 5 && res.reliable, `Nur ${res.detectedCount}/5 Klicks erkannt`);
+    assert(Math.abs(res.medianMs - trueDelayMs) <= 8, `Median-Latenz ${res.medianMs} ms (erwartet ~120 ms)`);
+
+    const off = computeRingCalibrationOffset(-14.0, -17.5);
+    assert(off === 3.5, `Kalibrier-Offset falsch: ${off}`);
+    return `5/5 Klicks, Median=${res.medianMs} ms, Offset=+${off} dB`;
+  });
+
+  // 13. Registry-driven export validation + looper_tip AI schema
+  await test('Registry Export-Erweiterung (M-K / loop) & looper_tip KI-Schema', () => {
+    registry.register({
+      id: 'looper',
+      code: 'M-K',
+      title: 'Looper',
+      exportTypes: ['loop', 'loop_attempt'],
+    });
+    const manifest = {
+      app: APP_ID,
+      version: APP_VERSION,
+      person: 'nico',
+      created: new Date().toISOString(),
+      items: [
+        { id: 'old1', type: 'quick_check', module: 'M-I', timestamp: new Date().toISOString(), values: {}, files: [] },
+        { id: 'lp1', type: 'loop', module: 'M-K', timestamp: new Date().toISOString(), values: { title: 'Test' }, files: ['audio/lp1.ogg'] },
+        { id: 'att1', type: 'loop_attempt', module: 'M-K', timestamp: new Date().toISOString(), values: { hitPct: 90 }, files: [] },
+      ],
+    };
+    const chk = validateExportManifest(manifest);
+    assert(chk.valid, `Erweitertes Manifest abgelehnt: ${chk.errors.join(', ')}`);
+
+    const body = buildGeminiRequestBody({
+      taskType: 'looper_tip',
+      variableText: '{"zeile":"test"}',
+      thinkingLevel: 'MEDIUM',
+    });
+    assert(body.contents[0].parts[0].text === STATIC_PROMPTS.looper_tip, 'looper_tip Prompt nicht statisch vorn');
+    assert(validateStructuredResponse('looper_tip', {
+      gehört: [{ zeit: '0:01', text: 'Sauberer Einsatz' }],
+      deutung: 'Guter Anker',
+      cue: 'Schmal bleiben',
+      uebung: '80 % Tempo',
+    }), 'Valides looper_tip Schema abgelehnt');
+    assert(!validateStructuredResponse('looper_tip', { gehört: [{}], deutung: 'x', cue: 'y', uebung: 'z' }), 'Defektes gehört-Item akzeptiert');
+    return 'Registry M-K/loop valide, looper_tip Schema OK';
   });
 
   return results;

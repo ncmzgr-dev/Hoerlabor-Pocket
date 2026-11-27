@@ -1,23 +1,16 @@
 # PROGRESS – Hörlabor Pocket
 
-## Stufe 3: Problemstellen-Looper + Ausbau (2026-11-27) – In Arbeit
+## Stufe 3: Problemstellen-Looper + Ausbau (2026-11-27) – Abgeschlossen ✅
 
 ### Done
-- [x] **M1 Discovery & PLAN.md:** Repo inspiziert (`1.0.0`, 9/9 Unit-Tests, `feature/stufe3-looper` angelegt), Melody-Mania-Songordner (`Best of Rotation`, `#Songordner Mania`, `Neu Erstellt`, `songs`, `#UltrastarTXT\Input`) & vorhandene Vocal-Stems (`Generated\Songs\*.vocals.ogg`) sowie Google Drive (`G:\Meine Ablage`) entdeckt; `PLAN.md` und `DECISIONS.md` erstellt.
-
-### In Progress
-- [ ] **E2E-Harness (idempotent):** `package.json`, `tests/e2e/verify-all.mjs`, Fixture-WAV-Generator einrichten und gegen unveränderte App prüfen.
-
-### Next
-- [ ] **M2–M3:** `Hoerlabor-PC` (`.venv`, UltraStar-Parser, Audio/Opus-Cutter, Gemini-Client, Web-UI/CLI-Packer, pytest, Paket aus 2–3 echten Songs)
-- [ ] **M4:** Registry-basierter Export/Import (JSON + ZIP) + gruppierte Navigation (5 Tabs + „Mehr“-Sheet)
-- [ ] **M5–M6:** WSOLA (`core/audio/stretch.js`), Looper M-K (Player, Karaoke, Aufnahme, Latenz-Kompensation, Scoring, Fortschritt, Gold-Link)
-- [ ] **M7:** Diagnose & Kalibrier-Assistent (Status, 5-Klick-Latenztest, Ring-Kalibrierung, Kopieren)
-- [ ] **M8–M10:** KI-Tipps (`looper_tip` + PC Flow-Tipp), Offline/PWA/Version `1.1.0`/Doku, Fresh-Eyes-Review & Abschlussverifikation.
-
-### Pitfalls gefunden
-- Python 3.12 nicht vorhanden → Python 3.11.9 verwendet (`tomllib` nativ dabei).
-- Melody Mania speichert generierte Stems zentral unter `%USERPROFILE%\AppData\LocalLow\melodymania\Melody Mania\Generated\Songs\` statt im Song-Ordner (`SaveVocalsAndInstrumentalAudioInFolderOfSong: false`).
+- [x] **M1 Discovery & PLAN.md:** Repo (`1.0.0`), Melody-Mania-Songordner (571 Songs), Vocal-Stems (`Generated\Songs\*.vocals.ogg`) & Google Drive (`G:\Meine Ablage`) entdeckt; `PLAN.md` & `DECISIONS.md` geschrieben; Branch `feature/stufe3-looper` angelegt.
+- [x] **E2E-Harness (idempotent):** `package.json`, `tests/e2e/verify-all.mjs` & Fixture-Generator angelegt, gegen unveränderte App grün verifiziert und committet.
+- [x] **M2–M3 PC-Packer (`C:\Users\Nico-\Documents\Hoerlabor-PC\`):** Python-3.11-`.venv` (`imageio-ffmpeg` inkl. `libopus`, `soundfile`, `numpy`, `pytest`), UltraStar-Parser (Duett, `#RELATIVE`, Dezimalkomma, cp1252, Melisma, Oktav-Check), Opus/OGG-Cutter + Stem-Erkennung + Melody-Mania-Guard, Gemini-Flow-Tipps (`LOW`), lokale Web-UI (`looper_packen.cmd`, Port 8766, 30-Min-Idle) & CSV-Batch. `pytest` **8/8 grün**; Paket aus 3 echten Songs (mit & ohne Stem) + 1 realer Flow-Tipp ($0,0137) + Web-UI-API verifiziert.
+- [x] **M4 Registry Export/Import & Navigation:** Dynamische Registry (`exportTypes`, `importers`), universeller JSON+ZIP-Importer (Alt-Backups v1.0.0 kompatibel), `schemas/export.schema.json` erweitert; 5 anpinnbare Haupttabs + „Mehr“-Bottom-Sheet nach Gruppen.
+- [x] **M5–M6 WSOLA & Problemstellen-Looper (M-K):** `core/audio/stretch.js` (75 %: 440,0 Hz / 0,1 ct, klickfrei), Dual-Buffer-Sync (Mix + Guide), A–B-Handles, Einzähler, Karaoke-Silben + Piano-Roll + Live-Pitch, Aufnahme + Latenz-Ausgleich + Scoring + „Oktave egal“, Fortschritt + „sitzt ✓“, Gold-Take-Link in `vokalmap`, Migration `custom:loop_packages`.
+- [x] **M7 Diagnose & Kalibrier-Assistent:** Systemstatus + „Diagnose kopieren“, 5-Klick-Round-Trip-Latenztest (`device:latencyMs`), Ring-Kalibrier-Assistent gegen Desktop Warmup Trainer.
+- [x] **M8–M9 KI-Tipps, PWA, Version & Doku:** `looper_tip` (`MEDIUM`, 1 realer Gemini-4-Neon-Call $0,0245, Gesamtkosten $0,0382), `.nojekyll`, `APP_VERSION = 1.1.0`, `sw.js` `hoerlabor-pocket-v2`, `CHANGELOG.md`, `README.md`, `BERICHT.md`.
+- [x] **M10 Fresh-Eyes-Review & Abschlussverifikation:** Review- & Screenshot-Fixes eingearbeitet (Aufnahme-Abbruch/WakeLock, +20-ms-Latenztest-Offset, Unmount-Guards, Tab-Pinning, PC-ZIP-Zeitstempel, Stem-Längen-Guard, Tempo-Grid & Karaoke-Spacing), danach `npm run verify` (13/13 Unit-Tests + E2E + Offline) und `pytest` (8/8) grün.
 
 ---
 

@@ -1,6 +1,6 @@
 // Cache-first Service Worker for app shell; network-only for Gemini API calls.
 
-const CACHE_NAME = 'hoerlabor-pocket-v1';
+const CACHE_NAME = 'hoerlabor-pocket-v2';
 
 const APP_SHELL = [
   './',
@@ -29,6 +29,7 @@ const APP_SHELL = [
   './core/ai.js',
   './core/ui.js',
   './core/audio/dsp.js',
+  './core/audio/stretch.js',
   './core/audio/worklet.js',
   './core/audio/engine.js',
   './core/audio/drone.js',
@@ -41,6 +42,10 @@ const APP_SHELL = [
   './modules/karten/index.js',
   './modules/check/index.js',
   './modules/schnellcheck/index.js',
+  './modules/looper/index.js',
+  './modules/looper/scoring.js',
+  './modules/diagnose/index.js',
+  './modules/diagnose/logic.js',
   './modules/settings/index.js',
 ];
 
