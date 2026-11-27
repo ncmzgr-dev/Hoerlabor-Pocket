@@ -1,7 +1,7 @@
 // Central constants, musical note helpers, and defaults for Hoerlabor Pocket.
 
 export const APP_ID = 'hoerlabor-pocket';
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.1.0';
 
 // Single central constant for the singer's-formant ring band (matches desktop Warmup Trainer).
 export const DEFAULT_RING_BAND = [2800, 3400];

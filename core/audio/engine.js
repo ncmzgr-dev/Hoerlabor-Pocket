@@ -380,10 +380,19 @@ class AudioEngine {
     return {
       sampleRate: this.sampleRate,
       durationSec: pcm.length / this.sampleRate,
+      pcm,
       wavBlob: new Blob([wav48Buf], { type: 'audio/wav' }),
       wav16Blob: new Blob([wav16Buf], { type: 'audio/wav' }),
       wav16Buffer: wav16Buf,
       metrics,
+    };
+  }
+
+  getLatencyInfo() {
+    if (!this.ctx) return { baseLatencyMs: null, outputLatencyMs: null };
+    return {
+      baseLatencyMs: typeof this.ctx.baseLatency === 'number' ? Math.round(this.ctx.baseLatency * 1000 * 10) / 10 : null,
+      outputLatencyMs: typeof this.ctx.outputLatency === 'number' ? Math.round(this.ctx.outputLatency * 1000 * 10) / 10 : null,
     };
   }
 }

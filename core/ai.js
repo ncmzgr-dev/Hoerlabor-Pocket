@@ -68,6 +68,25 @@ Beispiel:
   "vorschlag_regel": "Gelb nach 2 schweren Songs oder 18 Min, Rot nach 3 schweren oder 25 Min.",
   "ein_satz_fazit": "Frühe Falsett-Resets halten deine Stimme den ganzen Abend zuverlässig frisch."
 }`,
+
+  looper_tip: `Du bist ein pragmatischer Gesangscoach für zwei Hobby-Tenöre (Nico und Thomas, Vokabular: Twang/Cry/Neutral, verstärktes Falsett, Magengrubenanker).
+Du hörst einen kurzen Übe-Versuch einer einzelnen Songzeile aus dem Problemstellen-Looper und bekommst zusätzlich Zielsilben, Zielnoten und die gemessenen Score-Werte als JSON.
+Regeln:
+1. Trenne strikt zwischen dem, was du im Audio hörst (` + "`gehört`" + ` mit Zeitstempeln, z. B. "0:02"), und deiner Interpretation (` + "`deutung`" + `).
+2. Erfinde niemals Messwerte. Übergebene Score-/Timing-Werte darfst du einordnen; widerspricht dein Höreindruck den Zahlen, benenne das ausdrücklich.
+3. Kurz, alltagstauglich, konkret auf Deutsch, keine Schulnoten, kein medizinisches Gerede.
+4. Antworte ausschließlich im vorgegebenen JSON-Schema.
+
+Beispiel:
+{
+  "gehört": [
+    {"zeit": "0:01", "text": "Sauberer Einstieg auf der ersten Silbe, guter Sitz."},
+    {"zeit": "0:03", "text": "Auf der hohen Silbe (A4) rutscht der Vokal etwas breit und wird minimal tief."}
+  ],
+  "deutung": "Vor dem Sprung auf A4 fehlt kurz der Magengrubenanker, dadurch zieht die Kehle leicht hoch.",
+  "cue": "Eine Silbe vor dem Hochton schmalen Twang vorn behalten und den Bauchanker halten.",
+  "uebung": "Zeile 2× bei 80 % Tempo im verstärkten Falsett singen, dann auf 90 % wieder in den Vollklang."
+}`,
 };
 
 export const RESPONSE_SCHEMAS = {
@@ -103,6 +122,26 @@ export const RESPONSE_SCHEMAS = {
     },
     required: ['muster', 'was_traegt', 'was_belastet', 'vorschlag_regel', 'ein_satz_fazit'],
   },
+  looper_tip: {
+    type: 'OBJECT',
+    properties: {
+      gehört: {
+        type: 'ARRAY',
+        items: {
+          type: 'OBJECT',
+          properties: {
+            zeit: { type: 'STRING' },
+            text: { type: 'STRING' },
+          },
+          required: ['zeit', 'text'],
+        },
+      },
+      deutung: { type: 'STRING' },
+      cue: { type: 'STRING' },
+      uebung: { type: 'STRING' },
+    },
+    required: ['gehört', 'deutung', 'cue', 'uebung'],
+  },
 };
 
 export function validateStructuredResponse(taskType, obj) {
@@ -114,7 +153,17 @@ export function validateStructuredResponse(taskType, obj) {
     const prop = schema.properties[reqKey];
     if (prop.type === 'STRING' && typeof obj[reqKey] !== 'string') return false;
     if (prop.type === 'BOOLEAN' && typeof obj[reqKey] !== 'boolean') return false;
-    if (prop.type === 'ARRAY' && !Array.isArray(obj[reqKey])) return false;
+    if (prop.type === 'ARRAY') {
+      if (!Array.isArray(obj[reqKey])) return false;
+      if (prop.items?.type === 'OBJECT' && Array.isArray(prop.items.required)) {
+        for (const item of obj[reqKey]) {
+          if (!item || typeof item !== 'object') return false;
+          for (const ik of prop.items.required) {
+            if (!(ik in item)) return false;
+          }
+        }
+      }
+    }
   }
   return true;
 }

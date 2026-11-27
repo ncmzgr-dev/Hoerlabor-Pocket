@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hoerlabor-pocket.local/schemas/export.schema.json",
   "title": "Hörlabor Pocket Session Export",
-  "description": "Stable ZIP export schema for session.json inside export_<person>_<date>.zip",
+  "description": "Stable, registry-extensible ZIP export schema for session.json inside export_<person>_<date>.zip (backward-compatible with v1.0.0)",
   "type": "object",
   "required": ["app", "version", "person", "created", "items"],
   "properties": {
@@ -46,22 +46,13 @@
           "id": { "type": "string" },
           "type": {
             "type": "string",
-            "enum": [
-              "evening_log",
-              "ampel_event",
-              "day_check",
-              "gold_take",
-              "falsett_run",
-              "quick_check",
-              "weekly_analysis",
-              "card",
-              "routine",
-              "reset_rule"
-            ]
+            "description": "Core or module-registered record type (e.g. evening_log, gold_take, loop, loop_attempt)",
+            "pattern": "^[a-z][a-z0-9_]{1,40}$"
           },
           "module": {
             "type": "string",
-            "enum": ["M-A", "M-B", "M-C", "M-D", "M-E", "M-F", "M-G", "M-H", "M-I", "core"]
+            "description": "Core or registered module code (e.g. core, M-A..M-Z)",
+            "pattern": "^(core|M-[A-Z])$"
           },
           "timestamp": {
             "type": "string",
