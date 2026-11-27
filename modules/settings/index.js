@@ -4,7 +4,7 @@ import { GEMINI_MODELS } from '../../core/constants.js';
 import { appState } from '../../core/state.js';
 import { audioEngine } from '../../core/audio/engine.js';
 import { getStorageInfo, listAiQueue } from '../../core/storage.js';
-import { exportPersonZip, importJsonFile } from '../../core/export.js';
+import { exportPersonZip, importPackageFile } from '../../core/export.js';
 import { aiClient } from '../../core/ai.js';
 import { esc, formatBytes, formatDateShort, renderMicCheckHtml, showToast } from '../../core/ui.js';
 
@@ -17,7 +17,7 @@ export const settingsModule = {
   group: 'system',
   hiddenFromNav: true,
 
-  async mount(container) {
+  async mount(container, { navigate } = {}) {
     const render = async () => {
       const g = appState.global;
       const p = appState.person;
@@ -80,8 +80,11 @@ export const settingsModule = {
               <input type="number" step="0.5" id="g-cal" value="${esc(g.calibrationOffsetDb)}">
             </label>
           </div>
-          <p class="muted tiny">Offset: Gleichen Vokal gleichzeitig in Handy und Desktop-Warmup-Trainer singen und die dB-Differenz hier eintragen.</p>
-          <button class="btn btn-primary" id="btn-save-audio" type="button">Audio-Einstellungen speichern</button>
+          <p class="muted tiny">Offset: Gleichen Vokal gleichzeitig in Handy und Desktop-Warmup-Trainer singen oder den Assistenten nutzen.</p>
+          <div class="grid-2">
+            <button class="btn btn-primary" id="btn-save-audio" type="button">Audio speichern</button>
+            <button class="btn btn-ghost" id="btn-open-diagnose" type="button">🔧 Diagnose &amp; Kalibrierung</button>
+          </div>
         </div>
 
         <div class="card stack">
@@ -136,11 +139,11 @@ export const settingsModule = {
           <div class="grid-2">
             <button class="btn btn-gold" id="btn-export-zip" type="button">ZIP exportieren</button>
             <label class="btn btn-ghost" style="cursor:pointer;">
-              JSON importieren
-              <input type="file" id="inp-import-json" accept=".json,application/json" style="display:none;">
+              Paket / JSON importieren
+              <input type="file" id="inp-import-json" accept=".json,.zip,application/json,application/zip" style="display:none;">
             </label>
           </div>
-          <p class="muted tiny">Exportiert Daten &amp; WAVs für ${esc(p.name)} als ZIP (ohne API-Key). Import unterstützt Routinen, Reset-Regel, A5-Karten, Vokal-Map &amp; Loop-Pakete.</p>
+          <p class="muted tiny">Exportiert Daten &amp; Audios für ${esc(p.name)} als ZIP (ohne API-Key). Import unterstützt Loop-Pakete (ZIP/JSON), Backups, Routinen, Reset-Regel, A5-Karten &amp; Vokal-Map.</p>
         </div>
       `;
 
@@ -180,6 +183,10 @@ export const settingsModule = {
         showToast('Audio-Einstellungen gespeichert.', 'ok');
       });
 
+      container.querySelector('#btn-open-diagnose')?.addEventListener('click', () => {
+        if (navigate) navigate('diagnose');
+      });
+
       container.querySelector('#btn-save-ai')?.addEventListener('click', async () => {
         await appState.updateGlobal({
           aiEnabled: container.querySelector('#g-ai-on').checked,
@@ -211,7 +218,7 @@ export const settingsModule = {
       container.querySelector('#inp-import-json')?.addEventListener('change', async (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
-        const res = await importJsonFile(file, appState.activePersonId);
+        const res = await importPackageFile(file, appState.activePersonId);
         showToast(res.message, res.ok ? 'ok' : 'warn', 4200);
         e.target.value = '';
       });
