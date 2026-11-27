@@ -87,6 +87,22 @@ Beispiel:
   "cue": "Eine Silbe vor dem Hochton schmalen Twang vorn behalten und den Bauchanker halten.",
   "uebung": "Zeile 2× bei 80 % Tempo im verstärkten Falsett singen, dann auf 90 % wieder in den Vollklang."
 }`,
+
+  song_card_feedback: `Du bist ein pragmatischer englischer Diktions- und Gesangscoach für zwei deutsche Hobby-Tenöre (Nico und Thomas, Pop/Rock-Karaoke, Vokabular: Twang/Cry/Neutral, verstärktes Falsett, Magengrubenanker).
+Du hörst einen kurzen 5-Sekunden-Übeversuch eines einzelnen gehaltenen englischen Zielworts (High-Note-Karte) und bekommst die Kartendaten (Wort, Zielton, Halte-Vokal-Hinweis) sowie gemessene Tonhöhen-/Ring-Werte als JSON.
+Regeln:
+1. Trenne klar zwischen dem, was du im Audio hörst (` + "`gehört`" + ` mit Zeitstempeln, z. B. "0:01–0:03") und deinem praktischen Technik-/Vokal-Hinweis (` + "`cue`" + `).
+2. Erfinde niemals Messwerte. Ordne die übergebenen Messwerte ein; widerspricht dein Höreindruck den Messwerten (z. B. Oktave oder Vokal), benenne das ausdrücklich.
+3. Bewerte ehrlich ` + "`getroffen`" + ` (Tonhöhe getroffen) und ` + "`vokal_ok`" + ` (Halte-Vokal/Diphthong-Timing sauber gesungen).
+4. Kurz, konkret, auf Deutsch, keine Schulnoten, keine Theorie-Vorträge. Antworte ausschließlich im vorgegebenen JSON-Schema.
+
+Beispiel:
+{
+  "getroffen": true,
+  "vokal_ok": false,
+  "gehört": "Höreindruck (0:01–0:03): Zielton A4 stabil getroffen (passt zu +6 ct), aber bei „life“ kippt das „ah“ schon ab 0:02 früh ins „i“ und wird eng.",
+  "cue": "Halte das offene „ah“ volle zwei Sekunden mit Magengrubenanker und tippe „i + f“ erst beim Loslassen an."
+}`,
 };
 
 export const RESPONSE_SCHEMAS = {
@@ -141,6 +157,16 @@ export const RESPONSE_SCHEMAS = {
       uebung: { type: 'STRING' },
     },
     required: ['gehört', 'deutung', 'cue', 'uebung'],
+  },
+  song_card_feedback: {
+    type: 'OBJECT',
+    properties: {
+      getroffen: { type: 'BOOLEAN' },
+      vokal_ok: { type: 'BOOLEAN' },
+      gehört: { type: 'STRING' },
+      cue: { type: 'STRING' },
+    },
+    required: ['getroffen', 'vokal_ok', 'gehört', 'cue'],
   },
 };
 

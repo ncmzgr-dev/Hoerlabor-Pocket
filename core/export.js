@@ -255,7 +255,7 @@ export async function importPackageFile(file, personId = appState.activePersonId
     return {
       ok: false,
       kind: 'unknown_zip',
-      message: 'Unbekanntes ZIP-Paket (weder Loop-Paket noch Hörlabor-Backup gefunden).',
+      message: 'Unbekanntes ZIP-Paket (weder Loop-Paket, Song-Karten-Paket noch Hörlabor-Backup gefunden).',
     };
   }
 
@@ -346,7 +346,7 @@ export async function importPackageFile(file, personId = appState.activePersonId
   return {
     ok: false,
     kind: 'unknown',
-    message: 'Unbekanntes Datenformat – wurde ignoriert. Unterstützt: Loop-Pakete (ZIP/JSON), Backups, Routinen, Reset-Regel, A5-Karten, Vokal-Map.',
+    message: 'Unbekanntes Datenformat – wurde ignoriert. Unterstützt: Loop- & Song-Karten-Pakete (ZIP/JSON), Backups, Routinen, Reset-Regel, A5-Karten, Vokal-Map.',
   };
 }
 

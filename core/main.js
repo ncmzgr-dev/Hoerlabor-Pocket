@@ -19,6 +19,7 @@ import { kartenModule } from '../modules/karten/index.js';
 import { checkModule } from '../modules/check/index.js';
 import { schnellcheckModule } from '../modules/schnellcheck/index.js';
 import { looperModule } from '../modules/looper/index.js';
+import { songkartenModule } from '../modules/songkarten/index.js';
 import { diagnoseModule } from '../modules/diagnose/index.js';
 import { settingsModule } from '../modules/settings/index.js';
 
@@ -34,6 +35,7 @@ import { settingsModule } from '../modules/settings/index.js';
   checkModule,
   schnellcheckModule,
   looperModule,
+  songkartenModule,
   diagnoseModule,
   settingsModule,
 ].forEach((m) => registry.register(m));

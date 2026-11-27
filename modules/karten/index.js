@@ -2,7 +2,7 @@
 // editable, linked drone / gold take / routine step, JSON import/export.
 
 import { appState } from '../../core/state.js';
-import { listRecords, putRecord, deleteRecord, getBlob } from '../../core/storage.js';
+import { listRecords, putRecord, deleteRecord, getBlob, kvGet, kvSet } from '../../core/storage.js';
 import { drone } from '../../core/audio/drone.js';
 import { esc, playAudioBlob, showToast } from '../../core/ui.js';
 
@@ -21,9 +21,17 @@ export const kartenModule = {
 
     const ensureSeedCards = async (personId) => {
       const existing = await listRecords({ person: personId, type: 'card' });
-      if (existing.length > 0) return existing;
-      const seeded = [];
+      const seedKey = `karten:seeded:${personId}`;
+      const alreadySeeded = await kvGet(seedKey, false);
+      if (alreadySeeded) return existing;
+      if (existing.length >= appState.defaultCards.length) {
+        await kvSet(seedKey, true);
+        return existing;
+      }
+      const existingTitles = new Set(existing.map((c) => c.values?.title));
+      const seeded = [...existing];
       for (const c of appState.defaultCards) {
+        if (existingTitles.has(c.title)) continue;
         const rec = await putRecord({
           person: personId,
           type: 'card',
@@ -39,6 +47,7 @@ export const kartenModule = {
         });
         seeded.push(rec);
       }
+      await kvSet(seedKey, true);
       return seeded;
     };
 

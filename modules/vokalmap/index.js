@@ -31,10 +31,11 @@ export const vokalmapModule = {
   icon: '🗺',
   group: 'archive',
 
-  async mount(container) {
-    let groupFilter = 'mono'; // 'mono' | 'diph' | 'r' | 'all'
-    let selectedVowelId = appState.vowels[0]?.id || 'i';
-    let selectedPitch = appState.person.focusLow || 'A4';
+  async mount(container, opts = {}) {
+    const initialVowel = opts?.vowelId && appState.vowels.find((v) => v.id === opts.vowelId);
+    let groupFilter = initialVowel ? initialVowel.group : 'mono'; // 'mono' | 'diph' | 'r' | 'all'
+    let selectedVowelId = initialVowel ? initialVowel.id : (appState.vowels[0]?.id || 'i');
+    let selectedPitch = opts?.pitchNote || appState.person.focusLow || 'A4';
     let ghostActive = false;
     let aiBusy = false;
     let lastAiCompare = null;
