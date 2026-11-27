@@ -20,6 +20,8 @@ import { checkModule } from '../modules/check/index.js';
 import { schnellcheckModule } from '../modules/schnellcheck/index.js';
 import { looperModule } from '../modules/looper/index.js';
 import { songkartenModule } from '../modules/songkarten/index.js';
+import { duoModule } from '../modules/duo/index.js';
+import { initDuoEventListeners } from '../modules/duo/session.js';
 import { diagnoseModule } from '../modules/diagnose/index.js';
 import { settingsModule } from '../modules/settings/index.js';
 
@@ -36,9 +38,12 @@ import { settingsModule } from '../modules/settings/index.js';
   schnellcheckModule,
   looperModule,
   songkartenModule,
+  duoModule,
   diagnoseModule,
   settingsModule,
 ].forEach((m) => registry.register(m));
+
+initDuoEventListeners();
 
 const DEFAULT_PINNED_NAV = ['live', 'looper', 'timer', 'ampel', 'vokalmap'];
 const NAV_GROUPS = [

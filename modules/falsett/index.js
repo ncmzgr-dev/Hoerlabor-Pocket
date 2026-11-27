@@ -323,6 +323,7 @@ export const falsettModule = {
           },
           files: [saved.id],
         });
+        appState.emit('gold:saved', { person: p.id, vowelId: 'u', pitchNote });
         showToast(`Als Gold-Take auf u @ ${pitchNote} gespeichert.`, 'ok');
       });
     };

@@ -1,0 +1,200 @@
+{
+  "format": "hoerlabor-duo-deck",
+  "version": 1,
+  "deck": "regisseur",
+  "title": "Sofa-Regisseur",
+  "cards": [
+    {
+      "id": "reg_01",
+      "titel": "Du singst es deinem Ex",
+      "anweisung": "Stell dir vor, dein Ex sitzt genau auf dem anderen Ende vom Sofa – charmant, überlegen und ein bisschen dramatisch.",
+      "alternative": "Zu anstrengend? → Leise, kühle Neutral-Variante mit eisigem Lächeln."
+    },
+    {
+      "id": "reg_02",
+      "titel": "Als Nachrichtensprecher",
+      "anweisung": "Seriös, aufrecht und absolut sachlich – als würdest du um 20:00 Uhr die wichtigsten Weltnachrichten verlesen.",
+      "alternative": "Zu anstrengend? → Ruhig in der bequemen Sprechlage oder eine Oktave tiefer."
+    },
+    {
+      "id": "reg_03",
+      "titel": "Als müder Pirat",
+      "anweisung": "Nach einer langen Woche auf hoher See – leicht schaukelnd, schmunzelnd und mit schwerem Seufzer zwischen den Zeilen.",
+      "alternative": "Zu anstrengend? → Sanftes, leises Cry statt rauer Piratenstimme."
+    },
+    {
+      "id": "reg_04",
+      "titel": "Im vollbesetzten Aufzug",
+      "anweisung": "Du willst den Song unbedingt singen, aber fünf fremde Nachbarn stehen neben dir – diskret, verlegen und unauffällig.",
+      "alternative": "Zu anstrengend? → Perfekt fürs leise, lockere Neutral oder Falsett!"
+    },
+    {
+      "id": "reg_05",
+      "titel": "Heimlich um 2 Uhr nachts",
+      "anweisung": "Alle schlafen im Haus nebenan, aber du fühlst den Song komplett – maximale Emotion bei minimaler Lautstärke.",
+      "alternative": "Zu anstrengend? → Weiches verstärktes Falsett auf Zimmerlautstärke."
+    },
+    {
+      "id": "reg_06",
+      "titel": "Beim ersten Date (leicht nervös)",
+      "anweisung": "Schüchtern, verliebt und ein kleines bisschen aufgeregt – Blickkontakt halten und zwischendurch charmant lächeln.",
+      "alternative": "Zu anstrengend? → Zarte Balladen-Variante ohne Lautstärke-Druck."
+    },
+    {
+      "id": "reg_07",
+      "titel": "Als Geheimagent mit Ohrstöpsel",
+      "anweisung": "Jede Zeile ist eine verschlüsselte Botschaft an die Zentrale – cool, wachsam und immer den Raum im Blick.",
+      "alternative": "Zu anstrengend? → Flüsternd-leise im Neutral-Modus."
+    },
+    {
+      "id": "reg_08",
+      "titel": "Als Opern-Diva beim Einkaufen",
+      "anweisung": "Du stehst vor dem Käseregal, aber jede Zeile klingt nach großer Tragödie und ausladender Handgeste.",
+      "alternative": "Zu anstrengend? → Spielerisch im leichten Countertenor-Falsett."
+    },
+    {
+      "id": "reg_09",
+      "titel": "Gerade im Lotto gewonnen",
+      "anweisung": "Pure, ungläubige Euphorie – du kannst kaum stillstehen und strahlst bei jedem einzelnen Wort.",
+      "alternative": "Zu anstrengend? → Leicht und federnd mit hellem Lächeln statt laut zu schreien."
+    },
+    {
+      "id": "reg_10",
+      "titel": "Als gelangweilter Teenager",
+      "anweisung": "Augenrollen inklusive, Schultern locker, als hättest du eigentlich gar keine Lust – und triffst die Töne trotzdem perfekt.",
+      "alternative": "Zu anstrengend? → Super stimmschonend im entspannten Neutral."
+    },
+    {
+      "id": "reg_11",
+      "titel": "Als stolzer Märchen-Erzähler",
+      "anweisung": "„Es war einmal…“ – warm, bildhaft und geheimnisvoll, als säßen alle gebannt rund ums Kaminfeuer.",
+      "alternative": "Zu anstrengend? → Ruhig im warmen Cry, hohe Töne sanft ins Falsett."
+    },
+    {
+      "id": "reg_12",
+      "titel": "Im offenen Cabrio am Meer",
+      "anweisung": "Fahrtwind im Gesicht, Sonne im Nacken, totale Freiheit – weit, offen und voller Sommerlaune.",
+      "alternative": "Zu anstrengend? → Lockerer Twang auf mittlerer Lautstärke."
+    },
+    {
+      "id": "reg_13",
+      "titel": "Als Verkäufer auf dem Wochenmarkt",
+      "anweisung": "Du preist den Text an wie frische Erdbeeren – einladend, rhythmisch und mit viel Charme.",
+      "alternative": "Zu anstrengend? → Mit leichtem Twang statt Lautstärke arbeiten."
+    },
+    {
+      "id": "reg_14",
+      "titel": "Wie ein 90er-Musikvideo im Regen",
+      "anweisung": "Hand ans Herz, Blick dramatisch ins imaginäre Kamera-Objektiv, Zeitlupe in den Bewegungen.",
+      "alternative": "Zu anstrengend? → Gefühlsbetontes, weiches Cry im Refrain."
+    },
+    {
+      "id": "reg_15",
+      "titel": "Als weiser Großvater am Kamin",
+      "anweisung": "Ruhig, abgeklärt und voller Lebenserfahrung – jedes Wort hat Gewicht und ein warmes Nicken.",
+      "alternative": "Zu anstrengend? → Eine Oktave tiefer und angenehm leise."
+    },
+    {
+      "id": "reg_16",
+      "titel": "Nach 3 Espressi",
+      "anweisung": "Hellwach, spritzig und super präzise auf dem Takt – voller positiver Energie und schneller Gesten.",
+      "alternative": "Zu anstrengend? → Energie in Rhythmus und Mimik stecken, Stimme leicht halten."
+    },
+    {
+      "id": "reg_17",
+      "titel": "Als Fußball-Kommentator in der 90. Minute",
+      "anweisung": "Steigernde Spannung von der Strophe bis zum Refrain – als stünde gerade der entscheidende Elfmeter an.",
+      "alternative": "Zu anstrengend? → Spannung über Dynamik (sehr leise → mittel) statt Brüllen."
+    },
+    {
+      "id": "reg_18",
+      "titel": "Du entschuldigst dich für eine kaputte Vase",
+      "anweisung": "Treuherziger Hundeblick, bittend, sanft und maximal charmant – du willst definitiv verziehen bekommen.",
+      "alternative": "Zu anstrengend? → Weiches, leichtes Cry-Falsett passt hier perfekt."
+    },
+    {
+      "id": "reg_19",
+      "titel": "Als entspannter Yoga-Lehrer",
+      "anweisung": "Tief einatmen, Schultern sinken lassen, sanfte fließende Bewegungen – jeder Ton pure Entspannung.",
+      "alternative": "Zu anstrengend? → Ideal als stimmschonende Neutral-/Falsett-Runde."
+    },
+    {
+      "id": "reg_20",
+      "titel": "Als Film-Bösewicht beim Masterplan",
+      "anweisung": "Leicht diabolisches Grinsen, dramatische Pausen, selbstsicher und wunderbar theatralisch.",
+      "alternative": "Zu anstrengend? → Kühl und leise im unteren bis mittleren Bereich."
+    },
+    {
+      "id": "reg_21",
+      "titel": "Wie auf einer einsamen Insel",
+      "anweisung": "Du singst einfach nur für die Palmen und Wellen – völlig unbeobachtet, frei und verspielt.",
+      "alternative": "Zu anstrengend? → Lockeres Falsett-Spielen im Refrain."
+    },
+    {
+      "id": "reg_22",
+      "titel": "Als stolzer Koch, der sein Menü vorstellt",
+      "anweisung": "Genießerisch, fein abgestimmt und voller Begeisterung für jede einzelne „Zutat“ im Text.",
+      "alternative": "Zu anstrengend? → Deutliche, leichte Artikulation auf Zimmerlautstärke."
+    },
+    {
+      "id": "reg_23",
+      "titel": "Mit imaginärem Orchester-Dirigenten",
+      "anweisung": "Du dirigierst dein eigenes Wohnzimmer-Orchester – große Bögen, elegante Einsätze, feine Übergänge.",
+      "alternative": "Zu anstrengend? → Ruhiges Legato im leichten Falsett-Mix."
+    },
+    {
+      "id": "reg_24",
+      "titel": "Als Roboter, der Gefühle entdeckt",
+      "anweisung": "Starte die Strophe kühl und mechanisch – und werde bis zum Refrain immer wärmer und menschlicher.",
+      "alternative": "Zu anstrengend? → Gerade, leichte Töne im Neutral, am Ende weiches Cry."
+    },
+    {
+      "id": "reg_25",
+      "titel": "Als wäre es dein eigener Welthit",
+      "anweisung": "Zugabe auf deiner Welttournee – du genießt den Applaus, zeigst aufs Publikum und strahlst Souveränität aus.",
+      "alternative": "Zu anstrengend? → Lässige Profi-Stimme: schmal, leicht und ohne zu drücken."
+    },
+    {
+      "id": "reg_26",
+      "titel": "Als Detektiv beim Lösen des Falls",
+      "anweisung": "Jede Textzeile ist ein neuer Hinweis – nachdenklich, scharfsinnig und am Refrain der große „Aha!“-Moment.",
+      "alternative": "Zu anstrengend? → Ruhig erzählend in angenehmer Mittellage."
+    },
+    {
+      "id": "reg_27",
+      "titel": "Nach einem richtig guten Urlaub",
+      "anweisung": "Tiefenentspannt, sonnengebräunt im Kopf, ein dauerhaftes kleines Lächeln – nichts kann dich stressen.",
+      "alternative": "Zu anstrengend? → Weiches Neutral mit lockerem Kiefer."
+    },
+    {
+      "id": "reg_28",
+      "titel": "Als hättest du ein großes Geheimnis",
+      "anweisung": "Verschwörerisch nach vorn gelehnt, funkelnde Augen – du verrätst etwas, das niemand sonst wissen darf.",
+      "alternative": "Zu anstrengend? → Intime, leise Variante nah am Mikro."
+    },
+    {
+      "id": "reg_29",
+      "titel": "Im Schwarz-Weiß-Stummfilm (mit Ton)",
+      "anweisung": "Überdeutliche, lustige Mimik und charmante 20er-Jahre-Gesten – die Stimme bleibt federleicht.",
+      "alternative": "Zu anstrengend? → Spielerischer, leiser Vordersitz."
+    },
+    {
+      "id": "reg_30",
+      "titel": "Als beste Motivationsrede des Jahres",
+      "anweisung": "Ermutigend, ehrlich und direkt an den anderen gerichtet – „Wir schaffen das!“-Vibe in jeder Phrase.",
+      "alternative": "Zu anstrengend? → Ruhig, klar und warm mit stabilem Bauchanker."
+    },
+    {
+      "id": "reg_31",
+      "titel": "Wie ein Wetterbericht bei Sturm",
+      "anweisung": "Du meldest erst leichten Wind in der Strophe und dramatischen Rückenwind im Refrain – immer mit Augenzwinkern.",
+      "alternative": "Zu anstrengend? → Nur im Ausdruck steigern, im Hals entspannt bleiben."
+    },
+    {
+      "id": "reg_32",
+      "titel": "Als liebstes Gute-Nacht-Lied",
+      "anweisung": "Egal wie wild der Song eigentlich ist – mach daraus eine zarte, beruhigende Akustik-Wiegenlied-Version.",
+      "alternative": "Zu anstrengend? → Perfekte Reset-Variante im leisen Falsett oder Neutral."
+    }
+  ]
+}

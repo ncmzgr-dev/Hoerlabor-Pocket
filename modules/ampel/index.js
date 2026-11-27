@@ -75,6 +75,20 @@ export async function getTodayAmpelSummary(personId) {
   };
 }
 
+// Shared helper so Pausen-Spiele logs a reset identically to the Ampel reset button.
+export async function logAmpelReset({ personId = appState.activePersonId, song = 'Pausen-Spiel', durationMin = 2.0 } = {}) {
+  const rec = await putRecord({
+    person: personId,
+    type: 'ampel_event',
+    module: 'M-B',
+    values: { kind: 'reset', song, durationMin },
+  });
+  appState.emit('ampel:reset', { person: personId, song, durationMin, recordId: rec.id });
+  const summary = await getTodayAmpelSummary(personId);
+  appState.emit('ampel:level', { person: personId, status: summary.eval.status, eval: summary.eval });
+  return { record: rec, summary };
+}
+
 export const ampelModule = {
   id: 'ampel',
   code: 'M-B',
@@ -98,6 +112,7 @@ export const ampelModule = {
         else if (res.status === 'yellow') cueFeedback(90, 620);
         else cueFeedback(40, 840);
         lastStatus = res.status;
+        appState.emit('ampel:level', { person: p.id, status: res.status, eval: res });
       }
 
       const labelMap = { green: 'GRÜN', yellow: 'GELB', red: 'ROT' };
@@ -115,9 +130,14 @@ export const ampelModule = {
             <div><strong>${res.totalSingMin} Min</strong><br>Abend gesamt</div>
           </div>
           ${res.status !== 'green' ? `
-            <button class="btn btn-gold btn-block" id="btn-open-reset-routine" type="button" style="margin-top:10px;">
-              2 Min Reset-Routine starten
-            </button>
+            <div class="grid-2" style="margin-top:10px;">
+              <button class="btn btn-gold" id="btn-open-reset-routine" type="button">
+                2 Min Reset-Routine
+              </button>
+              <button class="btn btn-primary" id="btn-open-pause-game" type="button">
+                🎲 Pausen-Spiel
+              </button>
+            </div>
           ` : ''}
         </div>
 
@@ -173,6 +193,10 @@ export const ampelModule = {
         if (navigate) navigate('timer', { routineId: 'reset-2' });
       });
 
+      container.querySelector('#btn-open-pause-game')?.addEventListener('click', () => {
+        if (navigate) navigate('duo', { game: 'pausen' });
+      });
+
       container.querySelector('#btn-song-watch')?.addEventListener('click', () => {
         if (songRunning) {
           songRunning = false;
@@ -211,6 +235,9 @@ export const ampelModule = {
             module: 'M-B',
             values: { kind, song, durationMin },
           });
+          if (kind === 'reset') {
+            appState.emit('ampel:reset', { person: appState.activePersonId, song, durationMin });
+          }
           showToast(`Eingetragen: ${kind === 'heavy' ? 'Schwer' : kind === 'reset' ? 'Falsett/Reset' : 'Leicht'}`, 'ok');
           render();
         });

@@ -287,6 +287,7 @@ export const vokalmapModule = {
           },
           files: [saved.id],
         });
+        appState.emit('gold:saved', { person: p.id, vowelId: curVowel.id, pitchNote: selectedPitch });
         showToast('Gold-Take gespeichert.', 'ok');
         render();
       };

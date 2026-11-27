@@ -1,0 +1,211 @@
+{
+  "format": "hoerlabor-duo-deck",
+  "version": 1,
+  "deck": "bingo",
+  "title": "Co-op-Abend-Bingo",
+  "cards": [
+    {
+      "id": "bng_01",
+      "titel": "Reset eingehalten",
+      "anweisung": "Einen Reset in der Ampel oder ein Pausen-Spiel geloggt.",
+      "alternative": "Zählt automatisch beim Reset-Log!",
+      "autoEvent": "ampel:reset"
+    },
+    {
+      "id": "bng_02",
+      "titel": "Gold-Take gespeichert",
+      "anweisung": "Mindestens einen gelungenen Moment als ⭐ Gold-Take gesichert.",
+      "alternative": "Zählt automatisch beim Speichern in Live/Vokal-Map/Looper/Song-Karten.",
+      "autoEvent": "gold:saved"
+    },
+    {
+      "id": "bng_03",
+      "titel": "Echo-Battle Level 3",
+      "anweisung": "Gemeinsam im Echo-Battle bis Level 3 (Quinten/Flip) gekommen.",
+      "alternative": "Zählt automatisch bei Level-3-Runde!",
+      "autoEvent": "duo:echo_l3"
+    },
+    {
+      "id": "bng_04",
+      "titel": "Blind-Quiz gespielt",
+      "anweisung": "Mindestens eine Runde Blind-A/B-Quiz zusammen gehört & geraten.",
+      "alternative": "Zählt automatisch nach dem Auflösen!",
+      "autoEvent": "duo:quiz_played"
+    },
+    {
+      "id": "bng_05",
+      "titel": "Technik-Roulette erraten",
+      "anweisung": "Einen geheimen Modus im Technik-Roulette richtig erkannt.",
+      "alternative": "Zählt automatisch bei richtigem Tipp!",
+      "autoEvent": "duo:roulette_hit"
+    },
+    {
+      "id": "bng_06",
+      "titel": "Sofa-Regisseur gespielt",
+      "anweisung": "Eine geheime Schauspiel-Karte auf dem Sofa umgesetzt.",
+      "alternative": "Zählt automatisch nach einer Regisseur-Runde!",
+      "autoEvent": "duo:regisseur_played"
+    },
+    {
+      "id": "bng_07",
+      "titel": "Pausen-Spiel absolviert",
+      "anweisung": "Eine 2–3-Min-Stimm-Pause spielerisch eingelegt.",
+      "alternative": "Zählt automatisch beim Abschließen eines Pausen-Spiels!",
+      "autoEvent": "duo:pause_done"
+    },
+    {
+      "id": "bng_08",
+      "titel": "Loop „sitzt ✓“",
+      "anweisung": "Eine Problemstelle im Looper auf „sitzt ✓“ gebracht.",
+      "alternative": "Zählt automatisch aus dem Looper (oder manuell abhaken).",
+      "autoEvent": "loop:mastered"
+    },
+    {
+      "id": "bng_09",
+      "titel": "Song-Karte geübt",
+      "anweisung": "Eine High-Note-Song-Karte bewertet oder in der Song-Challenge gemeistert.",
+      "alternative": "Zählt automatisch aus Song-Karten / Song-Challenge.",
+      "autoEvent": "songcard:rated"
+    },
+    {
+      "id": "bng_10",
+      "titel": "Summ-Rätsel gelöst",
+      "anweisung": "Einen gesummten Song des anderen erkannt.",
+      "alternative": "Zählt automatisch bei Treffer im Summ-Rätsel!",
+      "autoEvent": "duo:summ_hit"
+    },
+    {
+      "id": "bng_11",
+      "titel": "Regie-Joker gezückt",
+      "anweisung": "Mindestens einen Regie-Joker am Abend ausgespielt.",
+      "alternative": "Zählt automatisch beim Einsetzen eines Jokers!",
+      "autoEvent": "duo:joker_used"
+    },
+    {
+      "id": "bng_12",
+      "titel": "1 Falsett-Song",
+      "anweisung": "Einen ganzen Song oder Refrain bewusst im verstärkten Falsett gesungen.",
+      "alternative": "Manuell abhaken, sobald es sich frei angefühlt hat."
+    },
+    {
+      "id": "bng_13",
+      "titel": "Song in neuem Modus",
+      "anweisung": "Einen bekannten Song mal komplett anders (z. B. Cry statt Twang) gesungen.",
+      "alternative": "Manuell abhaken."
+    },
+    {
+      "id": "bng_14",
+      "titel": "Duett gesungen",
+      "anweisung": "Mindestens einen Song heute Abend gemeinsam als Duett performt.",
+      "alternative": "Manuell abhaken."
+    },
+    {
+      "id": "bng_15",
+      "titel": "Pause mit Spaziergang",
+      "anweisung": "Kurz aufgestanden, frische Luft oder 3 Min durch die Wohnung bewegt.",
+      "alternative": "Manuell abhaken – tut Stimme und Kopf gut!"
+    },
+    {
+      "id": "bng_16",
+      "titel": "Neuer Song ausprobiert",
+      "anweisung": "Einen Song gesungen, den keiner von euch bisher in der Rotation hatte.",
+      "alternative": "Manuell abhaken."
+    },
+    {
+      "id": "bng_17",
+      "titel": "Wasser-Check bestanden",
+      "anweisung": "Beide haben zwischendurch mindestens ein ganzes Glas Wasser getrunken.",
+      "alternative": "Manuell abhaken."
+    },
+    {
+      "id": "bng_18",
+      "titel": "Magengrubenanker gespürt",
+      "anweisung": "Einen hohen Ton bewusst über den Bauchanker statt über Halsdruck gehalten.",
+      "alternative": "Manuell abhaken."
+    },
+    {
+      "id": "bng_19",
+      "titel": "Spontane Zweitstimme",
+      "anweisung": "Bei einem Refrain spontan eine Harmonie-Stimme mitgesungen.",
+      "alternative": "Manuell abhaken."
+    },
+    {
+      "id": "bng_20",
+      "titel": "Lach-Flash mitten im Song",
+      "anweisung": "So sehr gelacht, dass eine Zeile ausfallen musste – zählt als voller Abend-Erfolg!",
+      "alternative": "Manuell abhaken."
+    },
+    {
+      "id": "bng_21",
+      "titel": "Leiser als sonst gesungen",
+      "anweisung": "Einen kraftvollen Song bewusst leise & kontrolliert gesungen und gemerkt, wie gut er klingt.",
+      "alternative": "Manuell abhaken."
+    },
+    {
+      "id": "bng_22",
+      "titel": "A5-Karte gezogen",
+      "anweisung": "Vor einem Song eine Primer-, Anker- oder Challenge-Karte aus M-G genutzt.",
+      "alternative": "Manuell abhaken."
+    },
+    {
+      "id": "bng_23",
+      "titel": "90er-/2000er-Nostalgie",
+      "anweisung": "Einen echten Klassiker aus den 90ern oder 2000ern gemeinsam abgefeiert.",
+      "alternative": "Manuell abhaken."
+    },
+    {
+      "id": "bng_24",
+      "titel": "Warmup gemacht",
+      "anweisung": "Vor dem ersten schweren Song kurz mit Timer oder Sirenen aufgewärmt.",
+      "alternative": "Manuell abhaken."
+    },
+    {
+      "id": "bng_25",
+      "titel": "Diphthong gemeistert",
+      "anweisung": "Bei einem englischen High-Note-Wort („life/go/say“) den Halte-Vokal sauber stehen lassen.",
+      "alternative": "Manuell abhaken."
+    },
+    {
+      "id": "bng_26",
+      "titel": "Oktave tiefer gerockt",
+      "anweisung": "Eine zu hohe Stelle entspannt eine Oktave tiefer genommen und trotzdem geglänzt.",
+      "alternative": "Manuell abhaken."
+    },
+    {
+      "id": "bng_27",
+      "titel": "Ohne Bildschirm gesungen",
+      "anweisung": "Einen Refrain auswendig gesungen und dabei nicht auf den Text gestarrt.",
+      "alternative": "Manuell abhaken."
+    },
+    {
+      "id": "bng_28",
+      "titel": "Kompliment gegeben",
+      "anweisung": "Dem anderen konkret gesagt, welche Stelle heute besonders frei oder stark klang.",
+      "alternative": "Manuell abhaken."
+    },
+    {
+      "id": "bng_29",
+      "titel": "Ballade zum Durchatmen",
+      "anweisung": "Zwischen zwei Power-Songs bewusst eine ruhige Ballade eingeschoben.",
+      "alternative": "Manuell abhaken."
+    },
+    {
+      "id": "bng_30",
+      "titel": "Cooldown nicht vergessen",
+      "anweisung": "Am Ende des Abends 2 Min leise abgesummt oder eine lockere Sirene gemacht.",
+      "alternative": "Manuell abhaken."
+    },
+    {
+      "id": "bng_31",
+      "titel": "Schnellcheck gemacht",
+      "anweisung": "Einen kurzen 10-s-Klang-Check aufgenommen und selbst angehört.",
+      "alternative": "Manuell abhaken."
+    },
+    {
+      "id": "bng_32",
+      "titel": "Publikums-Choreo",
+      "anweisung": "Während der andere sang, auf dem Sofa mitgeschnipst, mitgewippt oder dirigiert.",
+      "alternative": "Manuell abhaken."
+    }
+  ]
+}

@@ -188,6 +188,7 @@ export const liveModule = {
           },
           files: [savedBlob.id],
         });
+        appState.emit('gold:saved', { person: p.id, vowelId: selectedVowelId, pitchNote });
 
         showToast(`Gold-Take gespeichert (${pitchNote}, Ring ${clip.metrics.ringRatioDb} dB) → Vokal-Map`, 'ok', 3800);
         if (navigate && false) navigate('vokalmap');

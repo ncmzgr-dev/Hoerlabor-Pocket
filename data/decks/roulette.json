@@ -1,0 +1,232 @@
+{
+  "format": "hoerlabor-duo-deck",
+  "version": 1,
+  "deck": "roulette",
+  "title": "Technik-Roulette",
+  "cards": [
+    {
+      "id": "roul_01",
+      "titel": "Twang",
+      "anweisung": "Sing hell und fokussiert nach vorn (wie ein leichtes Enten- oder Hexen-Lächeln), Kiefer locker und Magengrubenanker stabil.",
+      "alternative": "Leiser im schmalen Twang auf mittlerer Lautstärke statt voller Power.",
+      "modus_tag": "Twang"
+    },
+    {
+      "id": "roul_02",
+      "titel": "Cry",
+      "anweisung": "Setz einen warmen, leicht weinerlichen Cry-Klang an – Kehle tief, weiche Übergänge und runde Vokale.",
+      "alternative": "Sanftes „uh“-Cry im leiseren Volumen, besonders im Refrain.",
+      "modus_tag": "Cry"
+    },
+    {
+      "id": "roul_03",
+      "titel": "Neutral",
+      "anweisung": "Sing entspannt, klar und ohne Druck – als würdest du einem Freund direkt gegenüber eine Geschichte erzählen.",
+      "alternative": "Bei hohen Spitzen kurz ins leichte Falsett gleiten.",
+      "modus_tag": "Neutral"
+    },
+    {
+      "id": "roul_04",
+      "titel": "Verstärktes Falsett",
+      "anweisung": "Nimm den ganzen Refrain ins verstärkte Falsett – leicht nach vorn fokussiert, absolut druckfrei und schwebend.",
+      "alternative": "Wenn es ganz oben eng wird, etwas leiser und auf schmalem „u“/„i“ halten.",
+      "modus_tag": "Falsett"
+    },
+    {
+      "id": "roul_05",
+      "titel": "Flüsternd-intim",
+      "anweisung": "Sing ganz nah am Mikro mit hauchiger, intimer Stimmfarbe – als wärst du allein spät abends im Zimmer.",
+      "alternative": "Statt echtem trockenem Flüstern lieber sehr leises, weiches Neutral mit wenig Luftdruck.",
+      "modus_tag": "Neutral"
+    },
+    {
+      "id": "roul_06",
+      "titel": "Musical-Bühne",
+      "anweisung": "Deutliche Konsonanten, strahlender Vordersitz und große Phrasen-Bögen wie im letzten Akt am Broadway.",
+      "alternative": "Hohe Phrasen-Enden schmal im Twang statt breit drücken.",
+      "modus_tag": "Twang"
+    },
+    {
+      "id": "roul_07",
+      "titel": "Opern-Pathos",
+      "anweisung": "Runde, dunkle Vokale, tiefes Gähn-Gefühl im Rachen und ein liebevoll übertriebenes Vibrato am Zeilenende.",
+      "alternative": "Im leichten Falsett-Opernton („Countertenor“) für maximale Entspannung.",
+      "modus_tag": "Cry"
+    },
+    {
+      "id": "roul_08",
+      "titel": "Rockröhre-light",
+      "anweisung": "Knackiger Twang mit Energie und markanten Akzenten auf den Schlüsselwörtern – Kraft aus der Magengrube, nicht aus dem Hals.",
+      "alternative": "Nur auf die wichtigsten Refrain-Wörter akzentuieren, Strophe locker im Neutral.",
+      "modus_tag": "Twang"
+    },
+    {
+      "id": "roul_09",
+      "titel": "Country-Twang",
+      "anweisung": "Lässiger, leicht nasaler Vordersitz mit typischen kleinen Anschleifern („Scoops“) vor den betonten Wörtern.",
+      "alternative": "Mittlere Lautstärke halten, Anschleifer nur ganz weich antippen.",
+      "modus_tag": "Twang"
+    },
+    {
+      "id": "roul_10",
+      "titel": "Soul-Riffs-light",
+      "anweisung": "Warmer Cry-Klang mit ein paar entspannten kleinen Verzierungen (2–3 Töne) an ruhigen Zeilenenden.",
+      "alternative": "Nur eine einzige kleine Verzierung pro Refrain im weichen Falsett.",
+      "modus_tag": "Cry"
+    },
+    {
+      "id": "roul_11",
+      "titel": "Chanson-Flair",
+      "anweisung": "Sehr textbetont, charmant und erzählerisch – zwischen Sprechen und Singen mit kleinen Pausen für Spannung.",
+      "alternative": "Eine Oktave tiefer sprechen-singen, wenn die Melodie hoch klettert.",
+      "modus_tag": "Neutral"
+    },
+    {
+      "id": "roul_12",
+      "titel": "Jazz-Crooner",
+      "anweisung": "Samtig, entspannt und minimal hinter dem Beat („laid back“), weiche Konsonanten und lockerer Kiefer.",
+      "alternative": "Ruhige Mittellage, hohe Töne sanft ins luftige Falsett kippen lassen.",
+      "modus_tag": "Neutral"
+    },
+    {
+      "id": "roul_13",
+      "titel": "Stadion-Hymne",
+      "anweisung": "Offener, tragender Klang mit lang gehaltenen Vokalen – als würden 20.000 Leute den Refrain mitklatschen.",
+      "alternative": "Lautstärke auf 70 % deckeln und über Twang-Ring statt Druck tragen lassen.",
+      "modus_tag": "Twang"
+    },
+    {
+      "id": "roul_14",
+      "titel": "Balladen-Hauch",
+      "anweisung": "Beginn jede Phrase ganz zart und weich, und lass nur die Mitte der Zeile kurz warm aufblühen.",
+      "alternative": "Durchgehend leise im Cry bleiben, damit der Hals komplett locker bleibt.",
+      "modus_tag": "Cry"
+    },
+    {
+      "id": "roul_15",
+      "titel": "Boyband-Smooth",
+      "anweisung": "Weiche Übergänge, blitzsaubere Endungen und geschmeidige Wechsel ins Falsett bei den hohen Spitzen.",
+      "alternative": "Kompletten Refrain im leichten Falsett-Mix schweben lassen.",
+      "modus_tag": "Falsett"
+    },
+    {
+      "id": "roul_16",
+      "titel": "Folk-Storyteller",
+      "anweisung": "Klar, ungeschminkt und geradeheraus – fast ohne Vibrato, jedes Wort verständlich und ruhig geführt.",
+      "alternative": "In der Strophe ganz nah an der Sprechstimme bleiben.",
+      "modus_tag": "Neutral"
+    },
+    {
+      "id": "roul_17",
+      "titel": "Punk-Attitüde-light",
+      "anweisung": "Kurz angebundene, freche Konsonanten und bissiger Vordersitz – rotzig im Ausdruck, aber völlig ohne Brüllen.",
+      "alternative": "Schmaler spitzer Twang auf Zimmerlautstärke reicht für den vollen Effekt.",
+      "modus_tag": "Twang"
+    },
+    {
+      "id": "roul_18",
+      "titel": "Gospel-Wärme",
+      "anweisung": "Große, warme Vokale mit tiefem Anker und begeisterter Energie – tragend und voll Herz.",
+      "alternative": "Im weichen Cry mit deutlichem Magengrubenanker statt hoher Lautstärke.",
+      "modus_tag": "Cry"
+    },
+    {
+      "id": "roul_19",
+      "titel": "Indie-Verträumt",
+      "anweisung": "Leicht verwaschene Konsonanten, weiche Einsätze und entspannte, schwebende Vokale wie auf einem Festival-Sonnenuntergang.",
+      "alternative": "Verstärktes Falsett für die gesamte obere Hälfte der Melodie.",
+      "modus_tag": "Falsett"
+    },
+    {
+      "id": "roul_20",
+      "titel": "Synthpop-Cool",
+      "anweisung": "Ultra-präzise, gerade Töne ohne Vibrato, kühle Gelassenheit und gestochen scharfer Rhythmus.",
+      "alternative": "Sehr leichtes Neutral mit kleinem, fokussiertem Vordersitz.",
+      "modus_tag": "Neutral"
+    },
+    {
+      "id": "roul_21",
+      "titel": "Disco-Groove",
+      "anweisung": "Federnd auf dem Beat, strahlende Höhen im verstärkten Falsett und spürbare Tanz-Energie in jeder Silbe.",
+      "alternative": "Kompletten Refrain im Bee-Gees-Falsett durchziehen.",
+      "modus_tag": "Falsett"
+    },
+    {
+      "id": "roul_22",
+      "titel": "Blues-Reibeisen-light",
+      "anweisung": "Späte Einsätze, langgezogene Vokale und kleine Blue-Notes – erdig im Bauch, Kehle bleibt komplett entspannt.",
+      "alternative": "Kein Kratzen im Hals! Lieber warmes Cry mit langsamem Anschleifen.",
+      "modus_tag": "Cry"
+    },
+    {
+      "id": "roul_23",
+      "titel": "Lagerfeuer-Unplugged",
+      "anweisung": "Warm, nahbar und unaufgeregt – als säße nur eine Akustikgitarre neben dir auf dem Sofa.",
+      "alternative": "Eine Oktave tiefer in den höchsten Stellen, komplett ohne Druck.",
+      "modus_tag": "Neutral"
+    },
+    {
+      "id": "roul_24",
+      "titel": "A-cappella-Präzise",
+      "anweisung": "Jeder Ton sauber eingerastet, klare Silbenenden und feine Lautstärke-Bögen (leise → mittel → leise).",
+      "alternative": "Tempo gefühlt etwas entspannen und im weichen Neutral bleiben.",
+      "modus_tag": "Neutral"
+    },
+    {
+      "id": "roul_25",
+      "titel": "Barock-Verzierung",
+      "anweisung": "Leichter, beweglicher Klang mit kleinen flinken Trillern oder Umspielungen auf den langen Noten.",
+      "alternative": "Alles sehr leicht im hohen Falsett-Ansatz singen.",
+      "modus_tag": "Falsett"
+    },
+    {
+      "id": "roul_26",
+      "titel": "Swing-Lässig",
+      "anweisung": "Leicht punktiertes Timing, charmantes Schmunzeln in der Stimme und federnde Akzente.",
+      "alternative": "Locker in der Mittellage mit spielerischem Twang-Lächeln.",
+      "modus_tag": "Twang"
+    },
+    {
+      "id": "roul_27",
+      "titel": "Schlager-Strahlen",
+      "anweisung": "Dauerlächeln im Gesicht, glasklare offene Vokale und sonnige, direkte Ansprache ans Publikum.",
+      "alternative": "Schmaler heller Twang ohne Lautstärke-Sprung im Refrain.",
+      "modus_tag": "Twang"
+    },
+    {
+      "id": "roul_28",
+      "titel": "R&B-Seidig",
+      "anweisung": "Geschmeidige Übergänge zwischen Brust- und Falsettregister, weiche Anlaute und samtiger Fluss.",
+      "alternative": "Früh ins verstärkte Falsett wechseln statt hochzudrücken.",
+      "modus_tag": "Falsett"
+    },
+    {
+      "id": "roul_29",
+      "titel": "Grunge-Lässig",
+      "anweisung": "Etwas abgedunkelte Vokale, entspannte „ist mir egal“-Haltung und späte Endkonsonanten – ohne zu pressen.",
+      "alternative": "Tiefe Kehle wie beim Cry, leiser im Refrain.",
+      "modus_tag": "Cry"
+    },
+    {
+      "id": "roul_30",
+      "titel": "Reggae-Relaxt",
+      "anweisung": "Superentspannter, federnder Offbeat-Groove, weicher Atem und sonnige Gelassenheit.",
+      "alternative": "Ganz leichtes Neutral, hohe Noten sanft antippen.",
+      "modus_tag": "Neutral"
+    },
+    {
+      "id": "roul_31",
+      "titel": "Pop-Falsett-Sprung",
+      "anweisung": "Strophe kompakt und direkt, und bei jedem höchsten Wort bewusst ein glasklarer Flip ins verstärkte Falsett.",
+      "alternative": "Den Flip ganz leise und spielerisch setzen – je weniger Kraft, desto sauberer.",
+      "modus_tag": "Falsett"
+    },
+    {
+      "id": "roul_32",
+      "titel": "Klassik-Legato",
+      "anweisung": "Alle Wörter auf einem einzigen endlosen Atemstrom verbinden – keine harten Einsätze, pure Linie.",
+      "alternative": "Im ruhigen Cry-Klang auf mittlerer Lautstärke fließen lassen.",
+      "modus_tag": "Cry"
+    }
+  ]
+}

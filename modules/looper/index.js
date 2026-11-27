@@ -641,6 +641,9 @@ export const looperModule = {
       });
 
       await pruneLoopAttempts(p.id, loopRec.id);
+      if (isLoopMastered([rec])) {
+        appState.emit('loop:mastered', { person: p.id, loopId: loopRec.values.loopId, title: loopRec.values.title });
+      }
       lastAttemptRec = rec;
       lastAttemptPcm = clip.pcm;
       lastAttemptSampleRate = clip.sampleRate;
@@ -1171,6 +1174,7 @@ export const looperModule = {
           },
           files: [saved.id],
         });
+        appState.emit('gold:saved', { person: p.id, vowelId: selectedGoldVowelId, pitchNote });
         showToast(`Gold-Take (${pitchNote}) in Vokal-Map gespeichert ✓`, 'ok');
       });
 

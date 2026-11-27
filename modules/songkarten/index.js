@@ -1021,6 +1021,7 @@ export const songkartenModule = {
               },
             });
             lastSavedGoldId = rec.id;
+            appState.emit('gold:saved', { person: p.id, vowelId, pitchNote });
             showToast(`⭐ Gold-Take in Vokal-Map gespeichert (/${vo ? vo.ipa : vowelId}/ @ ${pitchNote}).`, 'ok', 3500);
           });
 
@@ -1094,6 +1095,7 @@ export const songkartenModule = {
               files: [],
               values: nextVals,
             });
+            appState.emit('songcard:rated', { person: p.id, cardId: c.cardId, rating });
             if (!meta.todayDoneIds.includes(c.cardId)) {
               meta.todayDoneIds.push(c.cardId);
               await savePersonMeta(p.id, meta);

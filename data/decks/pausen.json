@@ -1,0 +1,248 @@
+{
+  "format": "hoerlabor-duo-deck",
+  "version": 1,
+  "deck": "pausen",
+  "title": "Pausen-Spiele (2–3 Min)",
+  "cards": [
+    {
+      "id": "pau_01",
+      "titel": "60-s Lip-Trill-Timer",
+      "anweisung": "Beide machen abwechselnd je 10 Sekunden ganz weiche, blubbernde Lip-Trills auf einem bequemen Ton bis der Timer abläuft.",
+      "alternative": "Klappt Lip-Trill gerade nicht? Wangen leicht mit zwei Fingern anheben oder Zungenspitzen-R nutzen.",
+      "dauer_sek": 60,
+      "useQuietMeter": false
+    },
+    {
+      "id": "pau_02",
+      "titel": "Strohhalm-Sirene: Wer bleibt leiser?",
+      "anweisung": "Durch einen Strohhalm (oder ganz schmale „u“-Lippen) weich hoch und runter gleiten – das Live-Pegelmeter zeigt, wer entspannter und leiser bleibt!",
+      "alternative": "Ohne Strohhalm einfach auf geschlossenem „w“-Laut ganz leise sirenen.",
+      "dauer_sek": 90,
+      "useQuietMeter": true
+    },
+    {
+      "id": "pau_03",
+      "titel": "Summ-Kette (3 Töne weitergeben)",
+      "anweisung": "Einer summt ganz leise auf „m“ oder „ng“ einen Ton – der andere übernimmt ihn nahtlos und gleitet einen Halbton weiter. 2 Minuten Ping-Pong!",
+      "alternative": "Immer in der entspannten Mittellage bleiben, Kiefer völlig locker.",
+      "dauer_sek": 120,
+      "useQuietMeter": true
+    },
+    {
+      "id": "pau_04",
+      "titel": "Rhythmus-Klatschen (Stimme 100 % Pause)",
+      "anweisung": "Einer klatscht oder klopft auf den Knien einen 1-Takt-Rhythmus vor, der andere klatscht nach und hängt einen Schlag an – die Stimme schweigt komplett.",
+      "alternative": "Mit bekannten Song-Intros auf dem Tisch klopfen und raten lassen.",
+      "dauer_sek": 120,
+      "useQuietMeter": false
+    },
+    {
+      "id": "pau_05",
+      "titel": "Titel raten durch ultraleises Summen",
+      "anweisung": "Abwechselnd einen Song-Refrain auf geschlossenem „m“ so leise wie möglich ansummen – der andere rät den Titel, bevor 10 Sekunden um sind.",
+      "alternative": "Nur den Rhythmus der Melodie auf einem einzigen Ton summen – noch schonender!",
+      "dauer_sek": 150,
+      "useQuietMeter": true
+    },
+    {
+      "id": "pau_06",
+      "titel": "Gähn-Seufzer-Duell",
+      "anweisung": "Einmal herzlich gähnen (echt oder gespielt) und mit einem tonlosen oder ganz weichen Falsett-Seufzer nach unten ausatmen. 6× im Wechsel.",
+      "alternative": "Schultern dabei bewusst fallen lassen und ein Glas Wasser trinken.",
+      "dauer_sek": 90,
+      "useQuietMeter": false
+    },
+    {
+      "id": "pau_07",
+      "titel": "Kaugummi-Kauen & Brummen",
+      "anweisung": "Tu so, als würdest du einen riesigen Kaugummi kauen, und lass dabei ein gemütliches, leises „mmm-hmm“ durch die Nase schwingen.",
+      "alternative": "Ganz stumm kauen, wenn die Stimme gerade totale Ruhe will.",
+      "dauer_sek": 90,
+      "useQuietMeter": true
+    },
+    {
+      "id": "pau_08",
+      "titel": "Synchron-Atmen (4–2–6)",
+      "anweisung": "Beide sitzen entspannt: 4 Sekunden ruhig durch die Nase ein, 2 Sekunden halten, 6 Sekunden auf sanftem „sss“ aus. 8 Runden zusammen.",
+      "alternative": "Auf weichem „fff“ ausatmen – noch sanfter für den Kehlkopf.",
+      "dauer_sek": 100,
+      "useQuietMeter": false
+    },
+    {
+      "id": "pau_09",
+      "titel": "Song-Pantomime (ohne einen Laut)",
+      "anweisung": "Stimme hat 2 Minuten Redeverbot! Einer stellt einen Karaoke-Song aus eurer Liste stumm dar, der andere rät. Danach tauschen.",
+      "alternative": "Einfach nur den Titel-Namen Wort für Wort pantomimisch zeigen.",
+      "dauer_sek": 150,
+      "useQuietMeter": false
+    },
+    {
+      "id": "pau_10",
+      "titel": "Nacken- & Kiefer-Reset",
+      "anweisung": "Langsam Kopf nach links/rechts neigen, Schultern 5× nach hinten kreisen, Wangen mit den Fingerspitzen 20 s lang sanft ausmassieren.",
+      "alternative": "Dabei tief in den Bauch atmen und nicht sprechen.",
+      "dauer_sek": 120,
+      "useQuietMeter": false
+    },
+    {
+      "id": "pau_11",
+      "titel": "Wasser- & Luft-Spaziergang",
+      "anweisung": "Beide holen sich frisches Wasser, öffnen kurz das Fenster (oder gehen 2 Min durch den Flur) und sagen dabei kein einziges Wort.",
+      "alternative": "Kaltes oder lauwarmes stilles Wasser in kleinen Schlucken trinken.",
+      "dauer_sek": 150,
+      "useQuietMeter": false
+    },
+    {
+      "id": "pau_12",
+      "titel": "Weiches „ng“-Echo",
+      "anweisung": "Einer summt eine winzige 3-Ton-Kurve auf „ng“ (wie in „singen“), der andere imitiert sie noch einen Tick leiser.",
+      "alternative": "Pegelmeter anlassen – Ziel ist unter −25 dB bleiben!",
+      "dauer_sek": 120,
+      "useQuietMeter": true
+    },
+    {
+      "id": "pau_13",
+      "titel": "Pusteblumen-Atem",
+      "anweisung": "Stell dir eine Pusteblume vor: 10 Sekunden lang einen gleichmäßigen, sanften Luftstrahl pusten, sodass die Kerzenflamme nur tanzt, nicht ausgeht.",
+      "alternative": "Zählt wer gleichmäßiger ausatmet – nicht wer länger durchhält.",
+      "dauer_sek": 90,
+      "useQuietMeter": false
+    },
+    {
+      "id": "pau_14",
+      "titel": "Flüsterfreie Falsett-Welle",
+      "anweisung": "Auf einem ganz weichen „huuu“ (wie eine kleine Eule) von G4 nach D4 abwärts seufzen – 5× jeder, absolut ohne Druck.",
+      "alternative": "Wenn die Höhe müde ist, einfach von E4 nach C4 abwärts.",
+      "dauer_sek": 90,
+      "useQuietMeter": true
+    },
+    {
+      "id": "pau_15",
+      "titel": "Luft-Gitarren-Stumm-Quiz",
+      "anweisung": "Einer spielt 15 Sekunden lang das Intro oder Solo eines bekannten Rock-/Pop-Songs auf der Luftgitarre (oder Luft-Klavier) – ohne Ton!",
+      "alternative": "Mit leisem Tisch-Trommeln als Hilfe kombinieren.",
+      "dauer_sek": 120,
+      "useQuietMeter": false
+    },
+    {
+      "id": "pau_16",
+      "titel": "Zungen-Lockerungs-Spaß",
+      "anweisung": "Zunge 5× langsam im geschlossenen Mund vor den Zähnen links herum und 5× rechts herum kreisen lassen – löst Zungenwurzel-Spannung sofort.",
+      "alternative": "Danach einmal locker auf „blub-blub“ ausschütteln.",
+      "dauer_sek": 90,
+      "useQuietMeter": false
+    },
+    {
+      "id": "pau_17",
+      "titel": "Stimm-Pause & Nächsten-Song-Planung",
+      "anweisung": "2 Minuten komplette Stimmruhe: Sucht schweigend (per Tippen/Zeigen) die nächsten 2 leichten oder Falsett-freundlichen Songs aus.",
+      "alternative": "Direkt einen Song aus der Reset-Liste vormerken.",
+      "dauer_sek": 120,
+      "useQuietMeter": false
+    },
+    {
+      "id": "pau_18",
+      "titel": "Leisestes „Wuu“-Pendel",
+      "anweisung": "Auf engem „wuu“ wie ein sanfter Wind zwischen zwei benachbarten Tönen hin- und herpendeln – wer bleibt entspannter laut Pegelmeter?",
+      "alternative": "Immer nur 5 Sekunden pro Durchgang, dazwischen kurz schlucken.",
+      "dauer_sek": 90,
+      "useQuietMeter": true
+    },
+    {
+      "id": "pau_19",
+      "titel": "Schulter-Drop-Countdown",
+      "anweisung": "Schultern 3 Sekunden hoch zu den Ohren ziehen, tief einatmen, und beim lautlosen Ausatmen komplett fallen lassen. 6× gemeinsam.",
+      "alternative": "Danach Arme locker ausschütteln.",
+      "dauer_sek": 90,
+      "useQuietMeter": false
+    },
+    {
+      "id": "pau_20",
+      "titel": "Finger-Dirigieren (ohne Ton)",
+      "anweisung": "Hört kurz im Kopf euren Lieblingssong und dirigiert abwechselnd 30 Sekunden lang das Tempo – der andere rät, ob es Ballade, Rock oder Disco ist.",
+      "alternative": "Dabei tief und regelmäßig in den Bauch atmen.",
+      "dauer_sek": 120,
+      "useQuietMeter": false
+    },
+    {
+      "id": "pau_21",
+      "titel": "Rücken-Klopfen-Reset",
+      "anweisung": "Locker mit hohlen Händen 30 Sekunden lang den oberen Rücken und die Schultern des anderen abklopfen, dann tauschen – befreit die Atmung sofort.",
+      "alternative": "Nur sanftes Ausstreichen der Schultern, falls angenehmer.",
+      "dauer_sek": 90,
+      "useQuietMeter": false
+    },
+    {
+      "id": "pau_22",
+      "titel": "60-s Summen im Takt",
+      "anweisung": "Stellt ein langsames Tempo im Kopf ein und summt gemeinsam abwechselnd je 4 Schläge ganz weich auf „m“ – null Anstrengung.",
+      "alternative": "Nur auf einem einzigen bequemen Ton (z. B. E4 oder D4) bleiben.",
+      "dauer_sek": 60,
+      "useQuietMeter": true
+    },
+    {
+      "id": "pau_23",
+      "titel": "Lippen-Pferdchen (Schnauben)",
+      "anweisung": "Wie ein entspanntes Pferd 5× locker durch die Lippen prusten – erst ohne Stimme, dann mit ganz leichtem tiefem Seufzer.",
+      "alternative": "Wangen entspannt halten, keine Gewalt!",
+      "dauer_sek": 60,
+      "useQuietMeter": false
+    },
+    {
+      "id": "pau_24",
+      "titel": "Stummes Text-Lippenlesen",
+      "anweisung": "Einer formt lautlos (ohne Flüstern!) eine bekannte Refrain-Zeile mit den Lippen, der andere liest ab und rät den Song.",
+      "alternative": "Wichtig: wirklich KEIN Flüstern, nur stummes Formen!",
+      "dauer_sek": 120,
+      "useQuietMeter": false
+    },
+    {
+      "id": "pau_25",
+      "titel": "Bauch-Anker-Spür-Pause",
+      "anweisung": "Hände an die unteren Rippen legen, 6× tief in die Flanken einatmen und langsam auf weichem „sch“ wieder loslassen.",
+      "alternative": "Augen schließen und 60 Sekunden nur den Atem spüren.",
+      "dauer_sek": 90,
+      "useQuietMeter": false
+    },
+    {
+      "id": "pau_26",
+      "titel": "Sanftes Zungen-Trill-Ping-Pong",
+      "anweisung": "Abwechselnd ein ganz leichtes gerolltes „r“ (oder sanftes „brrr“) über 3 Töne auf und ab – 90 Sekunden lockeres Ausschwingen.",
+      "alternative": "Statt „r“ ein weiches „v“ (wie „Wiese“) nutzen – genauso stimmschonend.",
+      "dauer_sek": 90,
+      "useQuietMeter": true
+    },
+    {
+      "id": "pau_27",
+      "titel": "Tee-/Wasser-Boxenstopp",
+      "anweisung": "2 Minuten echter Boxenstopp in der Küche: Gläser auffüllen, kurz strecken, Stimme ruhen lassen.",
+      "alternative": "Ein paar Schlucke warmes Wasser oder Kräutertee wirken Wunder.",
+      "dauer_sek": 120,
+      "useQuietMeter": false
+    },
+    {
+      "id": "pau_28",
+      "titel": "Abwärts-Seufzer-Staffel",
+      "anweisung": "Starte im leichten Falsett und seufze auf „mmm“ ganz weich nach unten – genau dort, wo du endest, setzt der andere weich wieder an.",
+      "alternative": "Bleibt beim Pegelmeter im ruhigen grünen Bereich.",
+      "dauer_sek": 90,
+      "useQuietMeter": true
+    },
+    {
+      "id": "pau_29",
+      "titel": "Tempo-Klopfen-Duell",
+      "anweisung": "Einer klopft das Tempo eines bekannten Songs auf den Oberschenkel – der andere versucht nach 4 Takten den Song zu erraten.",
+      "alternative": "100 % Stimmruhe für beide!",
+      "dauer_sek": 120,
+      "useQuietMeter": false
+    },
+    {
+      "id": "pau_30",
+      "titel": "90-s Mini-Stretching & Ausatmen",
+      "anweisung": "Arme lang nach oben strecken, Seiten dehnen, locker nach vorn aushängen und dreimal tief ausseufzen – danach ist der Hals wie neu.",
+      "alternative": "Im Sitzen auf dem Sofa einfach Brustkorb öffnen und lang ausatmen.",
+      "dauer_sek": 90,
+      "useQuietMeter": false
+    }
+  ]
+}

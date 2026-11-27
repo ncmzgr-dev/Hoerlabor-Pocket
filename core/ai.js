@@ -103,6 +103,57 @@ Beispiel:
   "gehört": "Höreindruck (0:01–0:03): Zielton A4 stabil getroffen (passt zu +6 ct), aber bei „life“ kippt das „ah“ schon ab 0:02 früh ins „i“ und wird eng.",
   "cue": "Halte das offene „ah“ volle zwei Sekunden mit Magengrubenanker und tippe „i + f“ erst beim Loslassen an."
 }`,
+
+  duo_quiz_explain: `Du bist ein lockerer, kompetenter Gesangscoach für zwei Hobby-Tenöre (Nico und Thomas, Pop/Rock-Karaoke, Vokabular: Twang/Cry/Neutral, verstärktes Falsett, Magengrubenanker).
+Du hörst zwei kurze Gesangs-Takes im Blind-A/B-Quiz: Audio 1 ist Take A, Audio 2 ist Take B. Zusätzlich bekommst du Metadaten/Messwerte als JSON.
+Regeln:
+1. Entscheide, welcher Take freier, müheloser und klanglich entspannter klingt ("A" oder "B").
+2. Trenne strikt zwischen dem, was du hörst (` + "`gehört`" + ` mit ` + "`take`" + ` "A"|"B", konkretem Zeitstempel ` + "`zeit`" + ` z. B. "0:01–0:02", und ` + "`text`" + `) und dem konkreten Hör-Tipp (` + "`worauf_achten`" + `).
+3. Erfinde niemals Messwerte; benenne eventuelle Widersprüche zwischen Höreindruck und den gelieferten Werten ausdrücklich.
+4. Warm, alltagstauglich, kurz, auf Deutsch, keine Schulnoten. Antworte ausschließlich im vorgegebenen JSON-Schema.
+
+Beispiel:
+{
+  "freier": "B",
+  "gehört": [
+    {"take": "A", "zeit": "0:01–0:02", "text": "Klingt im Ansatz etwas enger und leicht gedrückt, der Vokal kippt minimal nach hinten."},
+    {"take": "B", "zeit": "0:01–0:02", "text": "Sitz deutlich weiter vorn mit lockerem Vibrato und offenerem Klang – passt zum höheren Ring-Wert."}
+  ],
+  "worauf_achten": "Achtet beim nächsten Hören auf die erste Sekunde nach dem Einsatz: bei Take B bleibt der Kiefer spürbar ruhiger."
+}`,
+
+  duo_hum_hint: `Du bist ein witziger, warmherziger Spielleiter für ein Karaoke-Summ-Rätsel zwischen Nico und Thomas.
+Du hörst eine kurze Summ-Aufnahme (bis 10 s) eines Songs. Der Ratende hatte schon zwei Fehlversuche.
+Regeln:
+1. Verrate NIEMALS den Songtitel oder den Bandnamen!
+2. Gib stattdessen einen kurzen, hilfreichen Hinweis auf Deutsch (z. B. Stimmung, Rhythmus/Groove, Jahrzehnt-Gefühl, ob die Melodie springt oder fließt, oder typisches Instrument/Genre-Gefühl, das zum Gesummten passt).
+3. Wenn das Audio kaum erkennbar ist, gib einen charmanten Hinweis zu Rhythmus und Melodieverlauf (hoch/tief, ruhig/treibend), ohne irgendetwas zu erfinden.
+4. Antworte ausschließlich im vorgegebenen JSON-Schema.
+
+Beispiel:
+{
+  "tipp": "Treibender Pop-Rock-Groove mit einem deutlichen Sprung nach oben in der Mitte – klingt nach einem großen Mitgröl-Refrain."
+}`,
+
+  duo_generate_cards: `Du bist ein kreativer, warmherziger Spieleautor für zwei Hobby-Tenöre (Nico und Thomas, Pop/Rock-Karaoke im Wohnzimmer, Vokabular: Twang/Cry/Neutral, verstärktes Falsett, Magengrubenanker).
+Du erstellst 5 neue Spielkarten für das angefragte Duo-Spiele-Deck.
+Regeln:
+1. Tonfall: warm, witzig, kreativ, niemals gemein oder peinlich, immer stimmschonend!
+2. Jede Karte hat genau ` + "`titel`" + ` (kurz & knackig), ` + "`anweisung`" + ` (1–2 klare Sätze auf Deutsch) und ` + "`alternative`" + ` (eine noch stimmschonendere Falsett- oder leise Variante).
+3. Wiederhole keine der übergebenen Beispielkarten.
+4. Antworte ausschließlich im vorgegebenen JSON-Schema.
+
+Beispiel:
+{
+  "deck": "regisseur",
+  "cards": [
+    {
+      "titel": "Als stolzer Museumsführer",
+      "anweisung": "Erkläre jede Zeile mit großer Geste, als wäre sie ein unbezahlbares Gemälde aus dem 18. Jahrhundert.",
+      "alternative": "Zu anstrengend? → Ruhig und leise im entspannten Neutral erzählen."
+    }
+  ]
+}`,
 };
 
 export const RESPONSE_SCHEMAS = {
@@ -168,6 +219,52 @@ export const RESPONSE_SCHEMAS = {
     },
     required: ['getroffen', 'vokal_ok', 'gehört', 'cue'],
   },
+  duo_quiz_explain: {
+    type: 'OBJECT',
+    properties: {
+      freier: { type: 'STRING', enum: ['A', 'B'] },
+      gehört: {
+        type: 'ARRAY',
+        items: {
+          type: 'OBJECT',
+          properties: {
+            take: { type: 'STRING' },
+            zeit: { type: 'STRING' },
+            text: { type: 'STRING' },
+          },
+          required: ['take', 'zeit', 'text'],
+        },
+      },
+      worauf_achten: { type: 'STRING' },
+    },
+    required: ['freier', 'gehört', 'worauf_achten'],
+  },
+  duo_hum_hint: {
+    type: 'OBJECT',
+    properties: {
+      tipp: { type: 'STRING' },
+    },
+    required: ['tipp'],
+  },
+  duo_generate_cards: {
+    type: 'OBJECT',
+    properties: {
+      deck: { type: 'STRING' },
+      cards: {
+        type: 'ARRAY',
+        items: {
+          type: 'OBJECT',
+          properties: {
+            titel: { type: 'STRING' },
+            anweisung: { type: 'STRING' },
+            alternative: { type: 'STRING' },
+          },
+          required: ['titel', 'anweisung', 'alternative'],
+        },
+      },
+    },
+    required: ['deck', 'cards'],
+  },
 };
 
 export function validateStructuredResponse(taskType, obj) {
@@ -178,6 +275,7 @@ export function validateStructuredResponse(taskType, obj) {
     if (!(reqKey in obj)) return false;
     const prop = schema.properties[reqKey];
     if (prop.type === 'STRING' && typeof obj[reqKey] !== 'string') return false;
+    if (Array.isArray(prop.enum) && !prop.enum.includes(obj[reqKey])) return false;
     if (prop.type === 'BOOLEAN' && typeof obj[reqKey] !== 'boolean') return false;
     if (prop.type === 'ARRAY') {
       if (!Array.isArray(obj[reqKey])) return false;

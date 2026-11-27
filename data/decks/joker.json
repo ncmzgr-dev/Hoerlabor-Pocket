@@ -1,0 +1,188 @@
+{
+  "format": "hoerlabor-duo-deck",
+  "version": 1,
+  "deck": "joker",
+  "title": "Regie-Joker",
+  "cards": [
+    {
+      "id": "jok_01",
+      "titel": "Refrain im Falsett",
+      "anweisung": "Der nächste Refrain wird komplett im verstärkten Falsett gesungen – leicht, schwebend und glasklar.",
+      "alternative": "Bei tiefen Stellen kurz ins weiche Neutral zurückgleiten."
+    },
+    {
+      "id": "jok_02",
+      "titel": "Eine Oktave tiefer",
+      "anweisung": "Sing die nächste Strophe oder den ganzen Refrain entspannt eine Oktave tiefer im warmen Bariton-Feeling.",
+      "alternative": "Wenn es ganz unten zu tief wird, einfach auf die entspannteste Mittellage wechseln."
+    },
+    {
+      "id": "jok_03",
+      "titel": "Nur geflüstert / hauchzart",
+      "anweisung": "Der nächste Abschnitt wird maximal leise und intim gesungen – so leise, dass man jedes Atemholen hört.",
+      "alternative": "Weiches, sehr leises Neutral ohne trockenes Reiben im Hals."
+    },
+    {
+      "id": "jok_04",
+      "titel": "Nur mit Lächeln singen",
+      "anweisung": "Die gesamte nächste Strophe mit einem durchgehenden breiten Lächeln singen – hebt sofort den Vordersitz!",
+      "alternative": "Ein entspanntes kleines Schmunzeln reicht völlig aus."
+    },
+    {
+      "id": "jok_05",
+      "titel": "Augen zu im Refrain",
+      "anweisung": "Im nächsten Refrain die Augen schließen und komplett nach Körpergefühl (Magengrubenanker) singen.",
+      "alternative": "Nur bei den langen Haltetönen die Augen schließen."
+    },
+    {
+      "id": "jok_06",
+      "titel": "Ohne harte Konsonanten",
+      "anweisung": "Alle P, T und K im nächsten Abschnitt superweich machen – reiner Vokal-Fluss wie italienisches Legato.",
+      "alternative": "Fokus nur auf die drei längsten Wörter im Refrain."
+    },
+    {
+      "id": "jok_07",
+      "titel": "Duett-Echo-Joker",
+      "anweisung": "Der andere wiederholt die letzten 2 Wörter jeder Refrain-Zeile wie ein spontanes Live-Echo.",
+      "alternative": "Leises Falsett-Echo für extra Spaß und Stimm-Entspannung."
+    },
+    {
+      "id": "jok_08",
+      "titel": "Sofa-Sitz-Challenge",
+      "anweisung": "Komplett entspannt im Sitzen singen, aber mit stolzer, langer Wirbelsäule und stabilem Bauchanker.",
+      "alternative": "Kissen in den Rücken und locker im Neutral bleiben."
+    },
+    {
+      "id": "jok_09",
+      "titel": "Zeile auf „Na-na“ summen",
+      "anweisung": "Die schwierigste Zeile im Song wird einfach entspannt auf „na-na“ oder „lu-lu“ statt mit Text gesungen.",
+      "alternative": "Auf lockerem „ng“-Summen durchgleiten."
+    },
+    {
+      "id": "jok_10",
+      "titel": "Spiegel-Choreo",
+      "anweisung": "Der andere macht langsame Handbewegungen vor, und der Sänger spiegelt sie live beim Singen.",
+      "alternative": "Nur kleine entspannte Handgesten, damit die Atmung frei bleibt."
+    },
+    {
+      "id": "jok_11",
+      "titel": "Lautstärke-Welle",
+      "anweisung": "Jede Zeile leise beginnen, in der Mitte etwas aufblühen lassen und ganz sanft ausklingen.",
+      "alternative": "Insgesamt im ruhigen Bereich bleiben – Kontrast zählt, nicht Lautstärke."
+    },
+    {
+      "id": "jok_12",
+      "titel": "Refrain im Cry-Modus",
+      "anweisung": "Den nächsten Refrain extra gefühlvoll im warmen, tiefen Cry-Klang singen.",
+      "alternative": "Leise auf schmalem „uh“-Gefühl halten."
+    },
+    {
+      "id": "jok_13",
+      "titel": "Mikro-Tausch mitten im Song",
+      "anweisung": "Nach der ersten Hälfte des Refrains fliegt das Mikro zum anderen – spontane Staffelübergabe!",
+      "alternative": "Vorher kurz per Blickkontakt abzählen."
+    },
+    {
+      "id": "jok_14",
+      "titel": "Schmaler-Twang-Boost",
+      "anweisung": "Alle hohen Töne im nächsten Refrain bewusst schmal und hell vorn ansetzen – kein breites Drücken!",
+      "alternative": "Vorher einmal kurz leise „nay“ denken."
+    },
+    {
+      "id": "jok_15",
+      "titel": "Zeitlupen-Gefühl",
+      "anweisung": "Tu so, als liefe der Song in eleganter Zeitlupe – minimale Hektik, entspannte Übergänge.",
+      "alternative": "Besonders bei schnellen Zeilen einfach locker über die Konsonanten gleiten."
+    },
+    {
+      "id": "jok_16",
+      "titel": "Halbe Lautstärke, doppelter Ausdruck",
+      "anweisung": "Dreh deine innere Lautstärke auf 50 % herunter, aber spiele Mimik und Emotion auf 200 %!",
+      "alternative": "Perfekt bei gelber Reset-Ampel."
+    },
+    {
+      "id": "jok_17",
+      "titel": "Hand auf die Magengrube",
+      "anweisung": "Eine Hand bleibt den ganzen Refrain über auf der Magengrube und spürt den Anker vor jedem hohen Ton.",
+      "alternative": "Auch beim leisen Falsett super hilfreich."
+    },
+    {
+      "id": "jok_18",
+      "titel": "Opern-Finale",
+      "anweisung": "Nur den allerletzten Ton des Songs im großen, runden Opern-Vibrato mit tiefer Verbeugung beenden.",
+      "alternative": "Weiches Falsett-Vibrato für maximalen Lacher."
+    },
+    {
+      "id": "jok_19",
+      "titel": "Akustik-Unplugged-Modus",
+      "anweisung": "Egal wie laut das Playback ist – sing so zart und warm, als wäre nur eine Gitarre im Raum.",
+      "alternative": "Lockeres Neutral mit weichen Phrasen-Enden."
+    },
+    {
+      "id": "jok_20",
+      "titel": "Harmonie-Mut",
+      "anweisung": "Der andere summt oder singt im letzten Refrain ganz leise eine eigene zweite Stimme (Terz oder Halteton) dazu.",
+      "alternative": "Einfach den Grundton weich auf „oooh“ mittragen."
+    },
+    {
+      "id": "jok_21",
+      "titel": "Kein Vibrato (Laser-Ton)",
+      "anweisung": "Alle langen Töne im nächsten Abschnitt kerzengerade und glasklar ohne jedes Vibrato halten.",
+      "alternative": "Auf mittlerer Lautstärke im Neutral."
+    },
+    {
+      "id": "jok_22",
+      "titel": "Blickkontakt-Challenge",
+      "anweisung": "Den gesamten nächsten Refrain über den Partner anschauen, ohne wegzusehen oder zu lachen.",
+      "alternative": "Lachen ist natürlich erlaubt und bringt Bonus-Entspannung!"
+    },
+    {
+      "id": "jok_23",
+      "titel": "Strophe gesprochen wie Poesie",
+      "anweisung": "Die nächste Strophe wird wie beim Poetry-Slam rhythmisch gesprochen, erst im Refrain setzt der Gesang ein.",
+      "alternative": "Schont die Stimme sofort vor einem schweren Refrain."
+    },
+    {
+      "id": "jok_24",
+      "titel": "Zwei Zeilen im Flip",
+      "anweisung": "Wähle zwei hohe Wörter und setze bewusst einen federleichten Flip ins verstärkte Falsett.",
+      "alternative": "Ganz leise ansetzen – je leichter, desto sauberer."
+    },
+    {
+      "id": "jok_25",
+      "titel": "Country-Schlenker",
+      "anweisung": "Jeder Zeilenanfang bekommt einen kleinen charmanten Country-Anschleifer von unten.",
+      "alternative": "Sanft und verspielt im leichten Twang."
+    },
+    {
+      "id": "jok_26",
+      "titel": "Kiefer-Check",
+      "anweisung": "Vor jeder neuen Zeile kurz den Kiefer spürbar fallen lassen – weite, entspannte Vokale.",
+      "alternative": "Leise auf „ah“/„oh“ spüren."
+    },
+    {
+      "id": "jok_27",
+      "titel": "Atem-Pause als Stilmittel",
+      "anweisung": "Mach vor dem wichtigsten Wort im Refrain eine winzige dramatische Stille und atme lautlos in den Bauch.",
+      "alternative": "Hilft sofort gegen Luftnot in dichten Zeilen."
+    },
+    {
+      "id": "jok_28",
+      "titel": "Background-Chor",
+      "anweisung": "Der andere liefert im Refrain begeisterte „Ooh-yeah“- oder „Aaaah“-Background-Chöre auf dem Sofa.",
+      "alternative": "Im leisen Falsett summen."
+    },
+    {
+      "id": "jok_29",
+      "titel": "Doppeltes Tempo-Gefühl (Air-Drums)",
+      "anweisung": "Sing entspannt im Originaltempo, aber der Partner spielt auf dem Sofa begeisterte Luft-Drums dazu.",
+      "alternative": "Fokus bleibt auf ruhiger Atmung trotz Show."
+    },
+    {
+      "id": "jok_30",
+      "titel": "Publikums-Dirigent",
+      "anweisung": "Der Sänger zeigt mit der Hand an, wann der andere beim Refrain-Wort laut mit einsteigen darf.",
+      "alternative": "Perfekt zum Teilen besonders hoher Stellen."
+    }
+  ]
+}
