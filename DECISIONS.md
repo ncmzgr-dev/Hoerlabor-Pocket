@@ -1,5 +1,16 @@
 # DECISIONS – Hörlabor Pocket
 
+## Song-Karten (High Notes + Flow) (2026-11-27)
+
+- **Song-Auswahl nutzt QDJ-Historie (`stamm.txt` + `singartblaetter.txt` + `playlog.txt`):** In `Melody Mania\queue_dj\` existiert eine vollständige, read-only lesbare Spielhistorie mit Spielzahlen (177 Stamm-Songs, 523 Singartblätter). Priorität: `--auswahl` (CSV/XLSX) → QDJ-Historie (gefiltert auf englische Songs) → Fallback alle englischen Songs (max. 150). *Änderbar:* `--auswahl <datei>` oder `--no-qdj` übergeben bzw. `qdj_dir` in `config.toml` leeren.
+- **Keine älteren Oktav-Ergebnisdateien unter `Gemini-Hoerlabor` gefunden:** Dort lag nur die Prompt-Datei `04_UltraStar_Oktav-Schiedsrichter.md`, keine Daten-CSV/-JSON. Deshalb prüft `check_octave_sanity` (Median außerhalb C3–A4 + Vocal-Stem-Autokorrelation); eine optionale `octave_checks_file` in `config.toml` wird unterstützt, falls später eine erzeugt wird. *Änderbar:* Pfad in `config.toml` eintragen.
+- **Transpositionen aus `Song-Transponieren` als Vorlage in `config.toml`:** `transpose_marked_female_songs.py` enthält 7 markierte Frauensongs (-3 Halbtöne), die dort in Kopien auf dem Desktop transponiert wurden. In `config.toml` wird ein `[transpositions]`-Abschnitt für songspezifische Overrides angelegt (Standard 0, damit bereits transponierte Dateien nicht doppelt verschoben werden) plus globales `--transponieren ±n`. *Änderbar:* Einträge unter `[transpositions]` in `config.toml` setzen.
+- **Gemini-Anreicherung sequenziell als Default, `--batch` optional:** Offizielle Gemini-API-Doku unterstützt `v1beta/models/gemini-4-neon:batchGenerateContent` (50 % Rabatt, bis 24 h asynchron). Für den sofortigen Lauf im Moonshot nutzen wir standardmäßig sequenzielle Aufrufe mit byte-identischem statischem Prompt-Präfix (Implicit Caching, 95 % Rabatt auf Cache-Reads) + Song-Cache (`out/songkarten/cache/<song-id>.json`) + Backoff; `--batch` steht zusätzlich für große Offline-Läufe bereit. *Änderbar:* `--batch` Flag übergeben.
+- **Getrennte Records für Karten (`song_card`) und Fortschritt (`song_card_progress`):** Speichert Leitner-Box und Versuche getrennt von den importierten Kartendaten, sodass Re-Imports neuerer Pakete Karten per `id` aktualisieren können, ohne jemals Trainingsfortschritt zu überschreiben. *Änderbar:* Logik in `modules/songkarten/index.js`.
+- **`.xlsx`-Leser ohne Fremdpaket:** `--auswahl` unterstützt neben CSV auch `.xlsx` über einen minimalen Stdlib-Leser (`zipfile` + `xml.etree.ElementTree`), um keine zusätzlichen Pakete installieren zu müssen. *Änderbar:* Bei Bedarf auf `openpyxl` umstellen.
+
+---
+
 ## Stufe 3 – Problemstellen-Looper + Ausbau (2026-11-27)
 
 - **Python 3.11.9 statt 3.12 für `Hoerlabor-PC\.venv`:** Auf dem Mini-PC ist Python 3.11.9 installiert (kein 3.12); `tomllib` ist ab 3.11 in der Standardbibliothek, alle Pakete sind kompatibel. *Änderbar:* `.venv` jederzeit mit `py -3.12 -m venv .venv` neu anlegen.

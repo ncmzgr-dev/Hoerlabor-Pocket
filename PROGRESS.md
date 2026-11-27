@@ -1,5 +1,20 @@
 # PROGRESS – Hörlabor Pocket
 
+## Song-Karten (High Notes + Flow) (2026-11-27) – In Arbeit
+
+### Done
+- [x] **M1 Discovery & PLAN.md:** Repo (`1.1.0`), `Hoerlabor-PC` (`.venv`, 8/8 pytest), Melody-Mania-Bibliothek (571 Songs), QDJ-Spielhistorie (`stamm.txt`, `singartblaetter.txt`, `playlog.txt`), `Song-Transponieren` und offizielle Gemini-4-API-Doku (`gemini-4-neon`, `thinkingLevel`, `batchGenerateContent`) geprüft; Branch `feature/songkarten` erstellt; `PLAN.md` & `DECISIONS.md` aktualisiert.
+
+### In Progress
+- [ ] **M2–M5 PC-Exporter (`Hoerlabor-PC`):** Parser-Erweiterung, Song-Auswahl, Transposition/Oktav-Check, High/Flow-Kandidaten, Neon-Anreicherung, Snippets, ZIP-Paket & Schema.
+
+### Next
+- [ ] **M6–M8 Handy-Modul `songkarten` (M-J):** Importer, 4 Ansichten, High-Card-Flow (Kontext, Drone, 5-s-Aufnahme + Auto-Playback + Pitch-Band + Ring), Gold/A5-Links, KI-Feedback, Leitner-Training & Export.
+- [ ] **M9 Real-Lauf im $5-Kostenlimit:** Dry-Run (~10 Songs), AI-Test + Resume (5 Songs), Voll-Lauf innerhalb $5 + `bericht_songkarten.md`.
+- [ ] **M10 Fresh-Eyes-Review, E2E, Screenshots, Doku & Abschluss.**
+
+---
+
 ## Stufe 3: Problemstellen-Looper + Ausbau (2026-11-27) – Abgeschlossen ✅
 
 ### Done

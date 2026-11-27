@@ -1,3 +1,102 @@
+# PLAN – Song-Karten (High Notes + Flow) (2026-11-27)
+
+Datum: 2026-11-27  
+Feature-Branch (Handy-Repo): `feature/songkarten`  
+Zielversion: `1.2.0` (von `1.1.0`)  
+KI-Kostenlimit für diesen Lauf: `$5.00` (Standardmodell `gemini-4-neon`)
+
+---
+
+## 1. Architekturüberblick
+
+Die bestehende Zwei-Teile-Architektur (`Hoerlabor-PC` ↔ `Hoerlabor-Pocket` via ZIP über Google Drive `G:\Meine Ablage\Singen\Hoerlabor-Sync`) wird um **Song-Karten (High Notes + Flow)** erweitert:
+
+1. **PC-Exporter (`C:\Users\Nico-\Documents\Hoerlabor-PC\`):**
+   - Einstieg: `songkarten_bauen.cmd` → `python -m hoerlabor_pc.cli.songkarten_bauen` (bricht bei laufender `MelodyMania*.exe` vor schweren Audio-/AI-Schritten ab, außer `--force`).
+   - Nutzt den bestehenden Parser `hoerlabor_pc/ultrastar.py` (unveränderte Tests grün halten) + neue Module:
+     - `hoerlabor_pc/selection.py`: Song-Auswahl nach Priorität: (1) `--auswahl <csv/xlsx>` (Artist;Title; optional Mode/Favorit; `.xlsx` leichtgewichtig via Stdlib `zipfile`+XML), (2) Oracle/QDJ-Historie read-only aus `Melody Mania\queue_dj\stamm.txt` + `singartblaetter.txt` + `playlog.txt` (nach Spielhäufigkeit sortiert, inkl. Mode-Ableitung aus `singartblaetter.txt`), (3) Fallback: alle englischen Songs (`#LANGUAGE: English` oder englischer Stoppwort-Anteil) gedeckelt auf 150 Songs nach Kandidatenanzahl.
+     - `hoerlabor_pc/songcards.py`:
+       - Transposition (`--transponieren ±n` + `[transpositions]` pro Song in `config.toml`) vor dem Range-Filter.
+       - Oktav-Prüfung (optional aus externer Oktav-Tabelle + bestehendem `check_octave_sanity` inkl. Stem-Autokorrelation; TXT-Dateien werden niemals verändert).
+       - **High-Note-Kandidaten:** Gehaltene Wörter im Fokusbereich der Person (Nico G4–C5, Thomas F#4–B4 aus `config.toml`) mit Dauer ≥ 0,40 s (`--min-dur`, inkl. `~`-Melisma-Fortsetzung), wortweise zusammengeführt; Scoring `Dauer × Höhe` (+ Bonus für `*`-Golden-Notes); max. 8 Karten/Song/Person; Deduplizierung gleicher `(word, midi)` im Song; gemeinsame Kandidaten als `person: "beide"`.
+       - **Flow-Kandidaten:** Silben/s pro Zeile; > 85. Perzentil des Songs oder > 6 Silben/s; Top 6 Zeilen/Song; nur für die Top 30 Songs nach Gesamtdichte (oder `--flow-songs <csv>`).
+       - **Neon-Anreicherung (`hoerlabor_pc/gemini.py`):** 1 Request pro Song (beide Personen zusammen), resumierbar unter `out/songkarten/cache/<song-id>.json`, `thinkingLevel: MEDIUM`, `maxOutputTokens: 8192`. Statischer Prompt-Block vorn (Rolle, Regeln, alle 21 Vokal-IDs aus `Hoerlabor-Pocket/data/vowels.json`, 2 deutsche Beispiele) für Implicit Caching; unterstützt `--batch` (`v1beta/models/<model>:batchGenerateContent` mit Inline-Requests + Polling) und sequenziell mit Backoff. Kostenschätzung wird vor dem Lauf ausgegeben und gegen das Kostenlimit (`$5.00`) geprüft.
+       - **Kontext-Snippets:** 2,5 s um jedes High-Note-Wort aus Vocal-Stem (falls vorhanden, gleiche Suche wie Looper) sonst Mix → Opus/OGG Mono 64 kbps, lautheitsnormalisiert (`loudnorm`).
+       - **Paket:** `hoerlabor-songcards` v1 ZIP (`cards.json` + `audio/*.ogg`) → `Hoerlabor-PC\out\songkarten_<datum>.zip` + Kopie nach `G:\Meine Ablage\Singen\Hoerlabor-Sync` + Schema `schemas/songcards.schema.json` + `out/bericht_songkarten.md`.
+
+2. **Handy-Modul `songkarten` (M-J, Gruppe `training` / „Song-Training“):**
+   - `modules/songkarten/logic.js`: Reine, Node-testbare Logik für Leitner-Light (3 Boxen `neu` → `wackelt` → `sitzt`, Fälligkeitsreihenfolge `wackelt` zuerst, dann `neu`, `sitzt` jede ~5. Session), Tagesziel (Standard 10), Filter (Person, Mode, Vokal, Song), Pitch-Auswertung (±30 Cent → `getroffen ✓` / `zu tief` / `zu hoch`) + Ring-Delta vs. Baseline.
+   - `modules/songkarten/index.js`:
+     - Registry-Importer (`hoerlabor-songcards` v1 ZIP & JSON) → Karten als `type: 'song_card'` (`module: 'M-J'`), Audio-Snippets als Blobs; Re-Import aktualisiert Karten per `id` und behält den Fortschritt (`type: 'song_card_progress'`).
+     - `exportTypes: ['song_card', 'song_card_progress']` → Trainingsfortschritt wird im Personen-ZIP mitexportiert.
+     - 4 Ansichten: **Training** (Default, Tagesziel-Ring, Filter, fällige Karte), **Songs** (Suche → alle High- & Flow-Karten eines Songs), **Vokale** (gruppiert nach `vokal_id`, Direktlink in die Vokal-Map), **Vor dem Song** (große Offline-Flow-Karten mit Wake Lock).
+     - **High-Card-Flow:** Riesiges Wort, Zeile mit markiertem Wort, Hinweiszeilen (Halte-Vokal, Diphthong-Split, Konsonant, Tipp), `▶ Kontext`, `🔊 Drone <Zielton>` (reuse `drone.js`), `🎙 Singen (5 s)` mit Live-Pitch-Punkt vs. Ziel (±30 Cent-Band) → automatische Wiedergabe + Mini-Ergebnis (`getroffen ✓ / zu tief / zu hoch`, Ring vs. Baseline) + Leitner-Bewertung (`Wackelt` / `Sitzt ✓`).
+     - **Verknüpfungen:** `⭐ Gold speichern` (legt `gold_take` für `vokalmap` mit `vokal_id` + Zielton an), `🃏 Als A5-Challenge-Karte merken` (legt Challenge-Karte in `karten` an mit `cue = halte_vokal_hinweis`, `droneNote = target`), optionales **KI-Feedback zum Versuch** (`song_card_feedback`, `MEDIUM`, `{getroffen, vokal_ok, gehört, cue}` in `core/ai.js`).
+
+---
+
+## 2. Dateiliste
+
+### `C:\Users\Nico-\Documents\Hoerlabor-PC\`
+- `config.toml` (ergänzt um `qdj_dir`, `vowels_json_path`, `[transpositions]`)
+- `songkarten_bauen.cmd`
+- `schemas/songcards.schema.json`
+- `hoerlabor_pc/config.py` (erweitert um optionale Song-Karten-Felder)
+- `hoerlabor_pc/audio.py` (erweitert um `loudnorm`-Option in `cut_and_encode_opus`)
+- `hoerlabor_pc/gemini.py` (erweitert um `enrich_song_cards` + optionalem Batch-Client `batch_enrich_song_cards`)
+- `hoerlabor_pc/selection.py` (CSV/XLSX-Auswahl, QDJ-Historie, Englisch-Fallback)
+- `hoerlabor_pc/songcards.py` (Kandidatenextraktion, Transposition, Oktav-Check, Snippets, Paketbau, Bericht)
+- `hoerlabor_pc/cli/songkarten_bauen.py` (CLI-Einstieg)
+- `tests/test_songcards.py` (Parser-Integrität, Melisma-Wortmerge, High/Flow-Auswahl, Transposition, Cache-Resume, Schema/Paketbau)
+
+### `C:\Users\Nico-\Documents\Hoerlabor-Pocket\`
+- `PLAN.md`, `DECISIONS.md`, `PROGRESS.md`, `CHANGELOG.md`, `README.md`, `BERICHT.md`
+- `schemas/songcards.schema.json`
+- `core/constants.js` (`APP_VERSION = '1.2.0'`)
+- `core/ai.js` (neuer Task `song_card_feedback` in `STATIC_PROMPTS` + `RESPONSE_SCHEMAS`)
+- `core/main.js` (`songkartenModule` registrieren)
+- `modules/vokalmap/index.js` (unterstützt optionales `opts.vowelId` / `opts.pitchNote` beim Direkt-Sprung aus Song-Karten)
+- `modules/songkarten/logic.js`
+- `modules/songkarten/index.js`
+- `css/app.css` (Styles für Song-Karten, großes Wort, Pitch-Band, Fortschrittsring, Flow-Vor-dem-Song-Ansicht)
+- `sw.js` (`CACHE_NAME = 'hoerlabor-pocket-v3'` + neue Dateien)
+- `tests/tests.js` (neue Unit-Tests für Leitner, Filter, Pitch-Auswertung, Registry `M-J`, `song_card_feedback` Schema)
+- `tests/e2e/verify-all.mjs` (erweitert um Song-Karten Import → Training → Singen/Playback → Ergebnis → Gold in Vokal-Map → A5-Link → Re-Import behält Fortschritt → Offline + 390×844 Screenshots)
+
+---
+
+## 3. Datenverträge
+
+- **Song-Karten-Paket ZIP (`hoerlabor-songcards` v1, validiert gegen `schemas/songcards.schema.json`):**
+  `cards.json` + `audio/<id>.ogg` (Opus Mono 64 kbps, 2,5 s, lautheitsnormalisiert).
+- **IndexedDB Records (kein DB-Version-Bump nötig):**
+  - `type: 'song_card'`, `module: 'M-J'`, `id: 'sc_<person>_<cardId>'`, `files: [audioBlobId?]`, `values: { cardId, songId, artist, title, mode, oktave_pruefen, transpose, cardType, word, line, start_s, dur_s, midi, note, hints, audioBlobId, packageName }`.
+  - `type: 'song_card_progress'`, `module: 'M-J'`, `id: 'scp_<person>_<cardId>'`, `files: []`, `values: { cardId, box: 'neu'|'wackelt'|'sitzt', attempts, lastAttemptAt, lastResult, nextDueSession, lastRating }`.
+  - `kv: 'songkarten:meta:<person>'` (`{ sessionCount, dailyGoal, todayDate, todayDoneIds }`).
+  - `type: 'gold_take'`, `module: 'M-F'` (identisch zu `vokalmap`).
+  - `type: 'card'`, `module: 'M-G'` (A5-Challenge-Karte, identisch zu `karten`).
+
+---
+
+## 4. Verifikationsplan („Done when“)
+
+1. **Parser & Oktav-Check:** `pytest` prüft normal, Duett, `#RELATIVE`, BOM/cp1252, Melisma-Wortmerge und Oktav-Warnungen (`test_ultrastar.py` + `test_songcards.py`).
+2. **Dry-Run auf ~10 echte Songs:** Ausführung von `songkarten_bauen --dry-run --max-songs 10` → Liste sinnvoller High-/Flow-Kandidaten für den Augentest im Bericht.
+3. **AI-Lauf auf 5 echte Songs + Resume:** Echter Gemini-4-Neon-Lauf auf 5 Songs → prüft deutsche Hinweise, Mapping auf `vowels.json`-IDs, und zweiten Lauf, der alle 5 Songs aus dem Cache überspringt (0 neue API-Calls).
+4. **Voller Lauf im Kostenlimit ($5):** Kostenschätzung vorher ausgeben; Top-Songs (alle ausgewählten im Cap, sonst Top 60) anreichern, Snippets schneiden, ZIP in `out\` + Google Drive Sync ablegen, `bericht_songkarten.md` erzeugen.
+5. **Handy-E2E:** Import → Training → Singen (Fake-Take A4) → automatische Wiedergabe → „getroffen ✓ / zu hoch / zu tief“ → Gold-Take in Vokal-Map sichtbar → Re-Import aktualisiert Karte und behält Leitner-Fortschritt.
+6. **A5-Link, Offline & Regression:** A5-Challenge-Karte taucht in `karten` auf; Offline-SW-Reload zeigt importierte Song-Karten spielbar; 390×844 Screenshots der Hauptansichten; alle bestehenden Unit- & E2E-Tests bleiben grün.
+
+---
+
+## 5. Risiken & Fallbacks
+
+- **Batch-API Wartezeit im autonomen Lauf:** Gemini `batchGenerateContent` ist asynchron (bis 24 h). Lösung: Batch-Modus via `--batch` implementieren, im autonomen Lauf aber sequenziell (mit Implicit Caching auf dem byte-identischen statischen Block + Retry/Backoff) laufen lassen, da 60 Songs mit Caching bei ~`$1.50–$2.50` deutlich unter `$5.00` und in wenigen Minuten fertig sind.
+- **Loudnorm bei sehr kurzen (< 2,5 s) Clips:** Einpass-`loudnorm` in FFmpeg kann bei sehr stillen Stems Artefakte erzeugen → Fallback auf `-af loudnorm=I=-16:TP=-1.5:LRA=11:linear=true` bzw. bei FFmpeg-Fehler Fallback ohne Filter, damit kein Snippet abbricht.
+- **OGG/Opus im Fake-E2E:** Browser (Chromium) dekodiert OGG/Opus nativ; im synthetischen E2E-Fixture nutzen wir WAV-Snippets (oder echte OGGs aus dem PC-Paket), sodass sowohl synthetisch als auch real getestet wird.
+
+---
+
 # PLAN – Hörlabor Pocket Stufe 3: Problemstellen-Looper + Ausbau
 
 Datum: 2026-11-27  

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hoerlabor-pocket.local/schemas/songcards.schema.json",
+  "title": "Hörlabor Song-Karten Paket (hoerlabor-songcards v1)",
+  "description": "Schema für cards.json im ZIP-Paket songkarten_<datum>.zip",
+  "type": "object",
+  "required": ["format", "version", "created", "songs"],
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "hoerlabor-songcards"
+    },
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "created": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "songs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["song_id", "artist", "title", "mode", "oktave_pruefen", "transpose", "cards"],
+        "properties": {
+          "song_id": { "type": "string", "minLength": 1 },
+          "artist": { "type": "string" },
+          "title": { "type": "string", "minLength": 1 },
+          "mode": { "type": "string", "enum": ["", "Twang", "Cry", "Neutral"] },
+          "oktave_pruefen": { "type": "boolean" },
+          "transpose": { "type": "integer" },
+          "cards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "type", "person", "word", "line", "start_s", "dur_s", "midi", "note", "hints"],
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "type": { "type": "string", "enum": ["high", "flow"] },
+                "person": { "type": "string", "enum": ["nico", "thomas", "beide"] },
+                "word": { "type": "string" },
+                "line": { "type": "string" },
+                "start_s": { "type": "number", "minimum": 0 },
+                "dur_s": { "type": "number", "minimum": 0 },
+                "midi": { "type": "integer" },
+                "note": { "type": "string" },
+                "hints": {
+                  "type": "object",
+                  "properties": {
+                    "held_vowel_ipa": { "type": "string" },
+                    "vokal_id": { "type": "string" },
+                    "halte_vokal_hinweis": { "type": "string" },
+                    "diphthong_split": { "type": "string" },
+                    "konsonant_hinweis": { "type": "string" },
+                    "atemzeichen": { "type": "string" },
+                    "silben_gruppen": { "type": "string" },
+                    "aussprache": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    },
+                    "tipp": { "type": "string" }
+                  }
+                },
+                "audio": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
