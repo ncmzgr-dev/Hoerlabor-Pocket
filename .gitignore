@@ -1,11 +1,5 @@
-# Never commit keys, personal data, exports, or local test artifacts
-.env
-.env.*
-*api_key*
-*.wav
-*.mp3
-*.ogg
-*.zip
 node_modules/
+tests/e2e/.tmp/
+*.log
 .DS_Store
 Thumbs.db

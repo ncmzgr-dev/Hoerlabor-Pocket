@@ -1,0 +1,14 @@
+{
+  "name": "hoerlabor-pocket",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run-node-tests.mjs",
+    "e2e": "node tests/e2e/verify-all.mjs",
+    "verify": "npm test && npm run e2e"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.52.0"
+  }
+}
