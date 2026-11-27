@@ -156,3 +156,54 @@ Gesamtkosten lagen mit **~$0,082** deutlich unter dem Tageslimit von **$1,00**. 
 
 ## 3. Fresh-Eyes-Review & behobene Punkte
 Vor Abschluss wurde ein unabhängiger Code- & Screenshot-Review durchgeführt und u. a. behoben: sauberer Aufnahme-/Timer-Abbruch inkl. WakeLock-Release in `looper`, Beseitigung eines +20-ms-Offsets im Latenztest + Unmount-Guards gegen Tab-Wechsel, konsistentes Favoriten-Lösen im „Mehr“-Sheet, Zeitstempel im Standard-ZIP-Namen der PC-Web-UI (kein Überschreiben mehrerer Songs am selben Tag), engeres Stem-Matching bei kurzen Namen, einzeilige 7-Spalten-Tempo-Leiste, worttreues Karaoke-Spacing ohne Innenlücken sowie Platzierung der Ergebnis-Karte direkt unter dem Player.
+
+
+---
+
+# Song-Karten: Englische High Notes + Flow (`v1.2.0`, 2026-11-27)
+
+## 1. Was neu gebaut wurde
+
+### PC-Exporter (`C:\Users\Nico-\Documents\Hoerlabor-PC\`)
+- **Einstieg (`songkarten_bauen.cmd`, `hoerlabor_pc/cli/songkarten_bauen.py`):** Nutzt das bestehende Python-3.11-`.venv` und den erweiterten UltraStar-Parser (`hoerlabor_pc/ultrastar.py`: jetzt inkl. führender **und** nachgestellter Wort-Leerzeichen sowie `~s`/`~r`-Melisma-Endungen; Original-TXT-Dateien werden niemals verändert). Blockiert vor schweren Audio-/KI-Läufen solange `MelodyMania*.exe` läuft (außer `--force`).
+- **Song-Auswahl (`hoerlabor_pc/selection.py`):** Priorität (1) `--auswahl <csv/xlsx>` (Stdlib-`.xlsx`-Leser ohne Zusatzpaket; Artist/Title/optional Mode & Favorit), (2) read-only Oracle/QDJ-Spielhistorie (`Melody Mania\queue_dj\stamm.txt`, `singartblaetter.txt`, `playlog.txt` – 521 zugeordnete Songs nach Spielhäufigkeit, inkl. Modus-Ableitung aus den Singartblättern), (3) Fallback alle englischen Songs (`#LANGUAGE: English` oder Stoppwort-Heuristik, max. 150).
+- **Transposition, Oktav-Prüfung & Kandidaten (`hoerlabor_pc/songcards.py`):**
+  - Globales `--transponieren ±n` + `[transpositions]` pro Song in `config.toml` vor dem Fokusbereich-Filter (Nico G4–C5, Thomas F#4–B4).
+  - Oktav-Prüfung (optional aus externer Datei + Median-Check C3–A4 + Vocal-Stem-Autokorrelation); auffällige Songs werden mit `oktave_pruefen = true` markiert und nur in der exportierten Kopie um ±12 Halbtöne korrigiert.
+  - **High-Note-Karten:** Wortweise zusammengeführte gehaltene Noten ≥ 0,40 s (inkl. `~`-Melisma mit ≥ 60 % Dauer im Fokusbereich), Ranking `Dauer × Höhe` (+ Golden-Note-Bonus), max. 8 Karten/Song/Person, Deduplizierung gleicher `(word, midi)`, deterministische inhaltsbasierte Karten-IDs (`<song>_h_<word>_<midi>`), gemeinsame Treffer als `person: "beide"`.
+  - **Flow-Karten:** Dichte Zeilen (> 85. Perzentil des Songs oder > 6 Silben/s, Top 6/Song) für die Top 30 Songs nach Gesamtdichte (oder `--flow-songs <csv>`).
+- **Gemini-4-Anreicherung (`hoerlabor_pc/gemini.py`):** 1 Request pro Song (`thinkingLevel: MEDIUM`, `maxOutputTokens: 8192`), byte-identischer statischer Prompt-Block mit allen 21 Vokal-IDs aus `data/vowels.json` + deutschen Beispielen (Implicit Caching), resumierbarer Disk-Cache mit Payload-Hash (`out/songkarten/cache/<song-id>.json`), sequenziell (4 Worker mit Kostenlimit-Schutz) oder optional `--batch` (`:batchGenerateContent`, 50 % Rabatt).
+- **Snippets, Paket & Bericht:** 2,5-s-Kontext-Snippets um jedes High-Note-Wort (Vocal-Stem bevorzugt, sonst Mix) als lautheitsnormalisiertes Opus/OGG Mono 64 kbps (`loudnorm`). Export als `hoerlabor-songcards` v1 ZIP (`schemas/songcards.schema.json`) nach `Hoerlabor-PC\out\songkarten_<datum>.zip` + automatische Kopie nach `G:\Meine Ablage\Singen\Hoerlabor-Sync\`, plus `bericht_songkarten.md`.
+
+### Handy-Modul `songkarten` (M-J, Gruppe „Song-Training“, `v1.2.0`)
+- **Registry-Import & Export (`modules/songkarten/index.js`, `modules/songkarten/logic.js`):**
+  - Importiert `hoerlabor-songcards` v1 ZIP & JSON über den universellen Importer (Karten als `type: "song_card"`, Audio-Snippets als Blobs). Re-Import aktualisiert Karten per `id` und behält den Leitner-Fortschritt (`type: "song_card_progress"`).
+  - Trainingsfortschritt wird über Registry-`exportTypes: ['song_card', 'song_card_progress']` im Personen-ZIP mitgesichert.
+- **4 Ansichten:**
+  - **Training (Default):** Tagesziel-Fortschrittsring (Standard 10, einstellbar 5/10/15/20), Leitner-Box-Zähler (`Wackelt`, `Neu`, `Sitzt`), Filter (Modus, Vokal, Song, „Nur meine“).
+  - **Songs:** Volltextsuche → Detailansicht aller High- & Flow-Karten eines Songs mit Direktstart ins Training oder in „Vor dem Song“.
+  - **Vokale:** Gruppiert nach `vokal_id` (IPA + Beispielwort) mit Direkt-Sprung in die passende Zelle der 2D-Vokal-Map (`vokalmap` unterstützt jetzt `opts.vowelId` / `opts.pitchNote`).
+  - **Vor dem Song:** Große, offline lesbare Flow-Karten (mit hervorgehobenen `|`-Atemzeichen, Silbengruppen, Aussprache-Badges und High-Note-Übersicht) bei aktivem Screen Wake Lock.
+- **High-Card-Flow & Verknüpfungen:**
+  - Riesiges Zielwort, Zeile mit markiertem Wort, Hinweiszeilen (Halte-Vokal, Diphthong, Konsonant, Tipp), `▶ Kontext (2,5 s)`, `🔊 Drone <Zielton>`, `🎙 Singen (5 s)` (450-ms-Drone-Referenzcue → saubere 5-s-Aufnahme ohne Lautsprecher-Übersprechen, Live-Pitch-Punkt im ±30-Cent-Band, automatische Wiedergabe) → Mini-Ergebnis (`getroffen ✓ / zu tief / zu hoch` + Ring vs. Baseline).
+  - **⭐ Gold speichern** → legt `gold_take` direkt in der passenden `(vokal_id, Zielton)`-Zelle der Vokal-Map ab.
+  - **🃏 Als A5-Challenge-Karte merken** → legt Challenge-Karte in `karten` (M-G) mit `cue = halte_vokal_hinweis` und `droneNote = Zielton` an (Seed-Karten von M-G bleiben per KV-Flag geschützt).
+  - **✨ KI-Feedback zum Versuch** (`song_card_feedback`, `MEDIUM`, Schema `{getroffen, vokal_ok, gehört, cue}` in `core/ai.js`).
+  - **Leitner-Light:** 3 Boxen (`Neu` → `Wackelt` → `Sitzt`), Fälligkeitsreihenfolge `Wackelt` → `Neu` → `Sitzt` alle ~5 Sessions.
+- **PWA & Version:** `APP_VERSION = '1.2.0'`, `package.json = 1.2.0`, Service Worker `hoerlabor-pocket-v3` (alle neuen Dateien + `schemas/songcards.schema.json` offline gecacht).
+
+---
+
+## 2. Verifikation Song-Karten („Done when“)
+
+| # | Kriterium | Status | Evidenz |
+|---|---|---|---|
+| 1 | Parser (normal, Duett, `#RELATIVE`, BOM/cp1252, Melisma) + Oktav-Warnung | ✅ | `pytest` **14/14 grün** (`test_ultrastar.py` + `test_songcards.py` + `test_packer.py`), inkl. führender & nachgestellter Wort-Leerzeichen, `~s`-Melisma & Vocal-Stem-Oktavprüfung |
+| 2 | Dry-Run auf ~10 echte Songs (Augentest) | ✅ | `songkarten_bauen --dry-run --max-songs 10` (`out\bericht_dryrun_10.md`): 56 High-Notes & 39 Flow-Zeilen aus den meistgespielten QDJ-Songs (u. a. *Walkin' On The Sun*, *The Scientist*, *What's Up?*, *With Or Without You*) |
+| 3 | AI-Lauf auf 5 echte Songs + Resume | ✅ | Lauf 1 (`bericht_test5.md`): 5 Songs mit `gemini-4-neon` (`MEDIUM`, **$0,2437**), **15/15 (100 %)** auf `vowels.json`-IDs gemappt; Lauf 2 (`bericht_test5_resume.md`): **0 neue KI-Calls / 5 aus Cache ($0,0000)** |
+| 4 | Voll-Lauf innerhalb $5-Kostenlimit (Top 60 Songs) | ✅ | Top 60 englische QDJ-Songs → **55 Songs mit Karten**, **307 High-Notes** (307/307 loudnorm OGG-Snippets, 300/307 = 97,7 % auf `vowels.json`-IDs gemappt) + **118 Flow-Karten**; kumulierte KI-Gesamtkosten über alle Läufe **$3,03** (< $5,00 Limit); `songkarten_2026-11-27.zip` in `Hoerlabor-PC\out\` & `G:\Meine Ablage\Singen\Hoerlabor-Sync\` + `bericht_songkarten.md` |
+| 5 | Handy: Import → Training → Singen → Playback → getroffen/zu tief → Gold in Vokal-Map → Re-Import behält Fortschritt | ✅ | `npm run verify`: **14/14 Unit-Tests** (Node + Browser) & Playwright-E2E auf 390×844 mit Fake-A4-Audio: Import, `getroffen ✓` (A4), `zu tief` (C5), Gold-Take in Vokal-Map (`aI @ A4`), Re-Import aktualisiert Tipps & behält `Sitzt: 1` |
+| 6 | A5-Link, Offline nach Import, 390×844 Screenshots, Alt-Tests grün | ✅ | A5-Challenge-Karte in `karten` verifiziert; Offline-SW-Reload (`#songkarten`) zeigt importierte Karten; Screenshots `16-songkarten-training.png` bis `20-songkarten-flow.png` visuell geprüft; 0 Konsolen-/Page-Fehler; alle Alt-Tests & Alt-Exporte grün |
+
+## 3. Fresh-Eyes-Review & behobene Punkte
+Ein unabhängiger Fresh-Eyes-Review fand und behob vor Abschluss u. a.: Endlosschleife bei `⏭ Weiter` wenn alle Karten auf `Sitzt` stehen, echte Wirkung des „Nur meine“-Filters, Zähler-Stabilität (`Wackelt/Neu/Sitzt`) nach dem Bewerten, Race-Guard & 450-ms-Drone-Cue vor Mikro-Aufnahme gegen Lautsprecher-Übersprechen, Offline-Schutz bei KI-Feedback ohne leere Audio-Queue, KV-basiertes Seed-Flag in `karten` (damit ein A5-Link die Standardkarten nicht unterdrückt), Payload-Hash & Wortprüfung im PC-KI-Cache, deterministische inhaltsbasierte Karten-IDs für stabile Re-Imports, strenge ≥ 60-%-Fokusdauer-Prüfung bei Melismen sowie Budget-Begrenzung im `--batch`-Modus.

@@ -1,5 +1,24 @@
 # Changelog – Hörlabor Pocket
 
+## [1.2.0] – 2026-11-27 (Song-Karten: High Notes + Flow)
+
+### Neu
+- **Song-Karten-Modul (M-J, Gruppe „Song-Training“):**
+  - Registry-Importer für `hoerlabor-songcards` v1 ZIP-/JSON-Pakete (`schemas/songcards.schema.json`); Re-Import aktualisiert Karten per `id` und behält den persönlichen Leitner-Fortschritt (`song_card_progress`).
+  - 4 Ansichten: **Training** (Leitner-Light `neu` → `wackelt` → `sitzt`, Tagesziel-Fortschrittsring, Filter nach Modus/Vokal/Song/Eigene), **Songs** (Suche + alle High- & Flow-Karten eines Songs), **Vokale** (gruppiert nach `vokal_id` mit Direkt-Sprung in die 2D-Vokal-Map) und **Vor dem Song** (große Offline-Flow-Karten mit aktivem Wake Lock).
+  - High-Note-Übe-Flow: großes Zielwort, Zeile mit markiertem Wort, Diktions-/Vokal-Hinweise (Halte-Vokal, Diphthong-Split, Konsonant, Tipp), `▶ Kontext` (2,5-s-Snippet), `🔊 Drone` auf Zielton, `🎙 Singen (5 s)` mit Live-Pitch-Punkt im ±30-Cent-Band + sofortiger Auto-Wiedergabe + Ergebnis (`getroffen ✓ / zu tief / zu hoch`) & Ring-Abstand zur Baseline.
+  - Verknüpfungen: **⭐ Gold speichern** direkt in die passende Zelle der Vokal-Map, **🃏 Als A5-Challenge-Karte merken** in M-G und optionales **✨ KI-Feedback zum Versuch** (`song_card_feedback`, `MEDIUM`, `{getroffen, vokal_ok, gehört, cue}`).
+  - Trainingsfortschritt wird über Registry-`exportTypes` im Personen-ZIP mitgesichert.
+- **PC-Exporter (`Hoerlabor-PC\songkarten_bauen.cmd`):**
+  - Automatische Song-Auswahl (`--auswahl <csv/xlsx>` → Oracle/QDJ-Historie → Englisch-Fallback), Transposition vor dem Range-Filter, Oktav-Plausibilitätsprüfung (inkl. sicherer Oktav-Korrektur nur im Export), wortweise Melisma-Zusammenführung (`~` & Leerzeichen am Silbenanfang/-ende), Top-High-Notes (≥ 0,40 s) & Top-30-Flow-Songs.
+  - Resumierbare Gemini-4-Anreicherung (`MEDIUM`, 21-Vokal-Mapping, Cache unter `out/songkarten/cache/`, optionales `--batch`), lautheitsnormalisierte 2,5-s-Opus-Snippets (Vocal-Stem bevorzugt, sonst Mix) und `bericht_songkarten.md`.
+
+### Geändert / Wartung
+- `APP_VERSION` auf `1.2.0` und Service-Worker-Cache auf `hoerlabor-pocket-v3` angehoben.
+- `vokalmap` unterstützt Direkt-Sprung auf eine bestimmte `(vowelId, pitchNote)`-Zelle.
+
+---
+
 ## [1.1.0] – 2026-11-27 (Stufe 3: Problemstellen-Looper + Ausbau)
 
 ### Neu

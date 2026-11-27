@@ -1,17 +1,13 @@
 # PROGRESS – Hörlabor Pocket
 
-## Song-Karten (High Notes + Flow) (2026-11-27) – In Arbeit
+## Song-Karten (High Notes + Flow) (2026-11-27) – Abgeschlossen ✅
 
 ### Done
-- [x] **M1 Discovery & PLAN.md:** Repo (`1.1.0`), `Hoerlabor-PC` (`.venv`, 8/8 pytest), Melody-Mania-Bibliothek (571 Songs), QDJ-Spielhistorie (`stamm.txt`, `singartblaetter.txt`, `playlog.txt`), `Song-Transponieren` und offizielle Gemini-4-API-Doku (`gemini-4-neon`, `thinkingLevel`, `batchGenerateContent`) geprüft; Branch `feature/songkarten` erstellt; `PLAN.md` & `DECISIONS.md` aktualisiert.
-
-### In Progress
-- [ ] **M2–M5 PC-Exporter (`Hoerlabor-PC`):** Parser-Erweiterung, Song-Auswahl, Transposition/Oktav-Check, High/Flow-Kandidaten, Neon-Anreicherung, Snippets, ZIP-Paket & Schema.
-
-### Next
-- [ ] **M6–M8 Handy-Modul `songkarten` (M-J):** Importer, 4 Ansichten, High-Card-Flow (Kontext, Drone, 5-s-Aufnahme + Auto-Playback + Pitch-Band + Ring), Gold/A5-Links, KI-Feedback, Leitner-Training & Export.
-- [ ] **M9 Real-Lauf im $5-Kostenlimit:** Dry-Run (~10 Songs), AI-Test + Resume (5 Songs), Voll-Lauf innerhalb $5 + `bericht_songkarten.md`.
-- [ ] **M10 Fresh-Eyes-Review, E2E, Screenshots, Doku & Abschluss.**
+- [x] **M1 Discovery & PLAN.md:** Repo (`1.1.0`), `Hoerlabor-PC` (`.venv`, 8/8 pytest), Melody-Mania-Bibliothek (571 Songs), QDJ-Spielhistorie (`stamm.txt`, `singartblaetter.txt`, `playlog.txt`, 521 zugeordnete Songs), `Song-Transponieren` und offizielle Gemini-4-API-Doku (`gemini-4-neon`, `thinkingLevel`, `batchGenerateContent`) geprüft; `PLAN.md`, `DECISIONS.md` & `schemas/songcards.schema.json` angelegt.
+- [x] **M2–M5 PC-Exporter (`Hoerlabor-PC`):** UltraStar-Parser um nachgestellte Wort-Leerzeichen & `~s`-Melisma erweitert (`pytest` **14/14 grün**); `selection.py` (`--auswahl` CSV/XLSX → QDJ-Historie → Englisch-Fallback); `songcards.py` (Transposition, Oktav-Check & sichere Export-Korrektur, High-Note-Wortmerge ≥ 0,40 s, Flow-Top-30, 2,5-s-loudnorm-Opus-Snippets, deterministische Karten-IDs, `hoerlabor-songcards` v1 ZIP + Google-Drive-Sync + `bericht_songkarten.md`); `gemini.py` (`MEDIUM`, 21-Vokal-Mapping, resumierbarer Hash-Cache, `--batch` optional); `songkarten_bauen.cmd`.
+- [x] **M6–M8 Handy-Modul `songkarten` (M-J, `v1.2.0`):** Registry-Importer (ZIP/JSON, Re-Import behält `song_card_progress`) & Registry-Export; 4 Ansichten (*Training*, *Songs*, *Vokale* mit Direkt-Sprung in `vokalmap`, *Vor dem Song* mit Wake Lock); High-Card-Flow (Kontext-Snippet, Drone, 5-s-Aufnahme + Live-Pitch-Band ±30 ct + Auto-Wiedergabe + `getroffen ✓ / zu tief / zu hoch` + Ring vs. Baseline); ⭐ Gold-Link in `vokalmap`; 🃏 A5-Challenge-Link in `karten`; ✨ `song_card_feedback` (`MEDIUM`) in `core/ai.js`; Leitner-Light + Tagesziel-Ring; `sw.js` `hoerlabor-pocket-v3`.
+- [x] **M9 Real-Läufe im $5-Kostenlimit:** Dry-Run 10 Songs (`bericht_dryrun_10.md`), AI-Test 5 Songs + Resume (`bericht_test5.md`, 15/15 Vokal-IDs, Resume 0 neue Calls), Voll-Lauf Top 60 englische QDJ-Songs (55 Songs mit Karten, 307 High-Notes + 307 Snippets + 118 Flow-Karten, 300/307 Vokal-IDs, kumulierte KI-Gesamtkosten $3,03 < $5,00, `songkarten_2026-11-27.zip` in `out\` & Google Drive Sync).
+- [x] **M10 Fresh-Eyes-Review, E2E, Screenshots & Doku:** Unabhängiger Code-Review + alle 11 Review-Punkte (7 Handy, 4 PC) behoben; `npm run verify` (**14/14 Unit-Tests** + Playwright-E2E + Offline + 390×844 Screenshots `16`–`20`, 0 Konsolen-/Page-Fehler) & `pytest` (**14/14**) grün; `BERICHT.md`, `README.md`, `CHANGELOG.md` aktualisiert; sauber auf `master` zusammengeführt.
 
 ---
 

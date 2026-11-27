@@ -14,6 +14,7 @@ Mobiles Gesangslabor als installierbare Web-App (PWA) für kurze Übe-Slots (10�
 - **🩺 Check (M-H):** Geführter 60-s-Tagesform-Check (Sirene, 5 s Referenzton, kurze Phrase) mit Baseline-Vergleich (Grün/Gelb/Rot) und JSON-Export für Oracle.
 - **✨ KI-Check (M-I):** 10-s-Schnellcheck mit Spektrum-Snapshot, Kennwerten und strukturiertem Gemini-4-Feedback.
 - **🔁 Looper (M-K):** Problemstellen-Looper für schwierige Songzeilen aus UltraStar/Melody Mania (70–100 % Tempo ohne Tonhöhenänderung via WSOLA, Mix↔Vocal-Guide, Karaoke-Silben & Piano-Roll, Aufnahme + Scoring + Gold-Link in die Vokal-Map + optionaler KI-Tipp).
+- **🎵 Song-Karten (M-J):** Englische High-Note- & Flow-Karten aus eurer UltraStar-Bibliothek mit Leitner-Light-Training (`neu` → `wackelt` → `sitzt`), Tagesziel-Ring, 2,5-s-Kontext-Snippet, Zielton-Drone, 5-s-Aufnahme + Live-Pitch-Band (±30 Cent) + Auto-Wiedergabe, **⭐ Gold-Take-Link** in die Vokal-Map, **🃏 A5-Challenge-Link**, optionalem KI-Feedback (`MEDIUM`) und großer Offline-Ansicht **„Vor dem Song“** (Bildschirm bleibt an).
 - **🔧 Diagnose & Kalibrierung:** Live-Systemstatus (Mikro-Filter, Latenz, Speicher, Version, KI-Kosten), 5-Klick-Round-Trip-Latenztest und geführter Ring-Kalibrier-Assistent gegen den Desktop Warmup Trainer.
 
 Über die untere Leiste erreichst du deine **5 angepinnten Favoriten** sowie über **⋯ Mehr** alle Module nach Gruppen (*Abend, Messen, Archiv, Song-Training, Spiele, System*) – dort lassen sich Favoriten mit ★ jederzeit umstellen.
@@ -63,6 +64,12 @@ Unter **⚙ Einstellungen → 🔧 Diagnose & Kalibrierung** (oder **⋯ Mehr �
 3. Das ZIP (`hoerlabor-loops` v1) landet unter `Hoerlabor-PC\out\looper_<datum>.zip` und wird in den konfigurierten Google-Drive-Sync-Ordner kopiert.
 4. Auf dem Handy in **🔁 Looper → „📦 Paket importieren“** oder **⚙ Einstellungen → „Paket / JSON importieren“** das ZIP auswählen. Danach funktioniert der Looper komplett **offline**.
 5. Im Player lässt sich das Tempo in **5-%-Schritten (70–100 %)** pitch-treu absenken, Mix & Vocal-Guide mischen, ein Durchgang mit Kopfhörern aufnehmen & bewerten (inkl. **„Oktave egal“** für Falsett-Übungen) und jede gehaltene Silbe direkt als **⭐ Gold-Take** in die **Vokal-Map** übernehmen.
+
+### Song-Karten (High Notes + Flow) bauen & importieren
+
+1. Am Mini-PC im Ordner `Hoerlabor-PC\` **`songkarten_bauen.cmd`** starten → erzeugt `out\songkarten_<datum>.zip` (inkl. 2,5-s-Kontext-Snippets und deutscher Diktions-/Vokal-Hinweise) sowie `out\bericht_songkarten.md` und kopiert das ZIP in den Google-Drive-Sync-Ordner.
+2. Auf dem Handy über **⋯ Mehr → Song-Training → 🎵 Song-Karten → 📦 Import** (oder **⚙ Einstellungen → Paket / JSON importieren**) das ZIP einspielen. Ein späterer Re-Import aktualisiert die Karten und behält deinen Leitner-Fortschritt.
+3. Im Tab **Training** die fälligen High-Notes mit Kontext-Snippet, Drone und 5-s-Aufnahme üben; im Tab **Vor dem Song** vor dem Singen kurz die großen Flow-Karten überfliegen (Wake Lock aktiv, komplett offline).
 
 ---
 
