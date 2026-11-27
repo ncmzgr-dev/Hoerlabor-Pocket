@@ -207,3 +207,38 @@ Vor Abschluss wurde ein unabhängiger Code- & Screenshot-Review durchgeführt un
 
 ## 3. Fresh-Eyes-Review & behobene Punkte
 Ein unabhängiger Fresh-Eyes-Review fand und behob vor Abschluss u. a.: Endlosschleife bei `⏭ Weiter` wenn alle Karten auf `Sitzt` stehen, echte Wirkung des „Nur meine“-Filters, Zähler-Stabilität (`Wackelt/Neu/Sitzt`) nach dem Bewerten, Race-Guard & 450-ms-Drone-Cue vor Mikro-Aufnahme gegen Lautsprecher-Übersprechen, Offline-Schutz bei KI-Feedback ohne leere Audio-Queue, KV-basiertes Seed-Flag in `karten` (damit ein A5-Link die Standardkarten nicht unterdrückt), Payload-Hash & Wortprüfung im PC-KI-Cache, deterministische inhaltsbasierte Karten-IDs für stabile Re-Imports, strenge ≥ 60-%-Fokusdauer-Prüfung bei Melismen sowie Budget-Begrenzung im `--batch`-Modus.
+
+
+---
+
+# Duo-Spiele (`v1.3.0`, 2026-11-27)
+
+## 1. Was neu gebaut wurde
+
+- **Modul `duo` (`M-L`, Gruppe `games` / „Spiele“, Branch `feature/duo-spiele`):**
+  - Gemeinsamer Pass-the-Phone-Spieleabend für **Nico & Thomas** (plus optionale Gäste mit eigener Punktzählung), komplett offline spielbar und optimiert für abgedunkelte Wohnzimmer (High-Contrast Dark-Theme, große Flip-Karten, Privatsphäre-Screens, Einhand-Bedienung, Haptik mit Klick-Fallback).
+  - **8 Spiele:**
+    1. **Technik-Roulette (verdeckt):** Privatsphäre-Screen („Handy zu dir drehen“) → Flip-Karte (Modus, 1-Satz How-to, stimmschonende Alternative) → Partner rät aus 4 Optionen → Co-op-Punkte & Modus-Statistik (erkannt vs. gesungen).
+    2. **Sofa-Regisseur + Regie-Joker:** Geheime Schauspiel-Karten mit Versteck-Schritt & „Zu anstrengend? → Falsett-/leise Variante“ + 1 Regie-Joker pro Person pro Abend.
+    3. **Blind-A/B-Quiz:** Spielt zwei eigene Takes blind in zufälliger Reihenfolge (`gold_take`, `quick_check`, `loop_attempt`, `falsett_run`), smarte Paarauswahl (gleicher Vokal/Tonhöhe, früh vs. spät, mit/ohne „Anker“), Auflösung mit Metadaten + LTAS-Ähnlichkeit + Übereinstimmung + optionale **✨ KI-Begründung** (`duo_quiz_explain`, `MEDIUM`, Schema `{freier, gehört:[{take,zeit,text}], worauf_achten}`).
+    4. **Echo-Battle (co-op):** Drone-Sequenzer spielt 3–5 Noten im Komfort- oder optionalen Falsett-Bereich (Level 1 Schritte → Level 2 Terzen → Level 3 Quinten/Flip); beide wiederholen nacheinander; Pitch-Engine bewertet ±30 Cent pro Note; Team-Punkte, Streak & Level-Up.
+    5. **Summ-Rätsel:** 10-s-Aufnahme, Weitergabe-Screen, Replay, optionaler **✨ KI-Tipp** nach 2 Fehlversuchen (`duo_hum_hint`, `LOW`, Schema `{tipp}` – verrät nie den Titel), Auflösung über Titel-Eingabefeld.
+    6. **Co-op-Abend-Bingo 3×3:** Editierbarer Pool, automatische Ticks aus App-Events (`ampel:reset`, `gold:saved`, `loop:mastered`, `songcard:rated`, Echo L3, Quiz, Roulette, Regisseur, Pausen-Spiel, Summ-Rätsel, Joker), manuelles Abhaken für den Rest, Feier-Banner & Haptik bei Linie/Vollkarte.
+    7. **Pausen-Spiele:** 2–3 Min stimmschonende Aktivitäten inkl. Countdown & optionalem Live-Leise-Pegelmeter; Direkt-Button **„🎲 Pausen-Spiel“** erscheint chirurgisch in der Reset-Ampel bei Gelb/Rot und schreibt über `logAmpelReset()` den Reset direkt in M-B.
+    8. **Song-Challenge (bedingt aktiv bei vorhandenem `songkarten`-Modul):** Zieht eine zufällige High-Note-Karte der aktiven Person mit Hinweis, Zielton-Drone, 5-s-Singen + Pitch-Engine-Urteil & Partner-Urteil (✓/✗).
+  - **Abend-Session (`modules/duo/session.js`):** Starten/Beenden, Live-Scorebar, Highlights, 4–6-zeilige deutsche Zusammenfassung + 1-Tap **„📓 Ins Tagesform-Log übernehmen“** (schreibt `evening_log` für Nico & Thomas in M-C).
+  - **5 deutsche Decks (`data/decks/*.json`, je ≥ 30 Karten):** `roulette.json` (32), `regisseur.json` (32), `joker.json` (30), `bingo.json` (32), `pausen.json` (30) + **Deck-Editor** (hinzufügen, bearbeiten, deaktivieren, JSON/ZIP-Export/-Import über Registry) + **✨ Neue Karten generieren** (`duo_generate_cards`, `LOW`) mit Vorschau zum Behalten/Verwerfen pro Karte.
+  - **Chirurgische Erweiterungen bestehender Module:** Minimale `appState.emit(...)`-Aufrufe (`ampel:reset`, `ampel:level`, `gold:saved`, `loop:mastered`, `songcard:rated`) + Pausen-Spiel-Button bei gelber/roter Ampel; sonst unverändert.
+  - **PWA & Version:** `APP_VERSION = '1.3.0'`, `package.json = 1.3.0`, Service Worker `hoerlabor-pocket-v4` (inkl. aller `data/decks/*.json` & `modules/duo/*.js`).
+
+## 2. Verifikation Duo-Spiele („Done when“)
+
+| # | Kriterium | Status | Evidenz |
+|---|---|---|---|
+| 1 | Kompletter Abend-Smoke-Lauf + Screenshots 390×844 | ✅ | `npm run verify`: Start (mit Gast Lisa) → Roulette → Regisseur + Joker → Echo-Battle (Fake-Audio, exakte Cent-Abweichung) → Blind-A/B-Quiz → Summ-Rätsel → Song-Challenge → Ampel Gelb → Pausen-Spiel → Reset geloggt (Ampel wieder Grün + Bingo-Feld „Reset eingehalten“ auto-ticked) → Bingo-Linie → Ende → Zusammenfassung im M-C Tagesform-Log; Screenshots `21-duo-hub.png` bis `27-duo-summary.png` (390×844) geprüft |
+| 2 | Logik-Tests (kein Karten-Repeat, Bingo-Linien, Echo-Scoring) | ✅ | `npm test` + Browser `/tests/index.html`: **16/16 Tests grün** (Test 15 & 16 prüfen 10/10 Ziehungen ohne Repeat + Exhausted, Bingo 1/2/8 Linien + Auto-Tick, Echo Gut 100 % vs. Verstimmt 0 %, Quiz-Paarauswahl, Summary, Registry `M-L` & 3 neue KI-Schemas) |
+| 3 | KI-Features mit Mock + je 1 echter Call (< $1) | ✅ | Alle 3 Features im E2E mit Mock verifiziert + 3 echte `gemini-4-neon`-Calls (alle im 1. Versuch valides Schema): `duo_quiz_explain` (`MEDIUM`, **$0,0206**), `duo_hum_hint` (`LOW`, **$0,0060**), `duo_generate_cards` (`LOW`, **$0,0175**) → Gesamt **$0,0441** (< $1,00) |
+| 4 | Offline-Modus, chirurgische Alt-Modul-Änderungen & Regression | ✅ | Offline-SW-Reload auf `#duo`: Decks laden offline, KI-Button meldet *„Offline – später“*; Alt-Module nur mit Event-Emits & Ampel-Button erweitert; alle 14 Alt-Tests, Alt-Backups & E2E-Flows weiter grün (0 Konsolen-/Page-Fehler) |
+
+## 3. Fresh-Eyes-Review & behobene Punkte
+Ein unabhängiger Fresh-Eyes-Review fand und behob vor Abschluss u. a.: Serialisierungs-Mutex für `updateDuoSession` gegen Lost-Update-Races bei gleichzeitigen Bingo-Auto-Ticks (`ampel:reset` + `pauseGamesCompleted`), `await render()`-Reihenfolge & Drone-Stopp in Echo-Battle/Song-Challenge, WakeLock-Freigabe beim Beenden/Wechseln, Personen-Switch-Neuladen in Song-Challenge, Schutz gegen doppelte KI-Anfrage im Blind-Quiz & fehlende Audio-Blobs, idempotente Bingo-Linien-Wertung (`rewardedLines`) gegen Doppel-Punkte, Versteck-Schritt in Sofa-Regisseur, Umbruchschutz für lange Wörter im 3×3-Bingo-Raster bei 390 px, Scroll-to-Top bei der Abend-Zusammenfassung sowie Entfernung eines englischen Begriffs („Review“ → „Vorschau“).

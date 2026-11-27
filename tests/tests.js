@@ -33,6 +33,18 @@ import {
   evaluateHighNoteAttempt,
   validateSongcardsPackage,
 } from '../modules/songkarten/logic.js';
+import {
+  drawCardWithoutRepeat,
+  buildRouletteChoices,
+  generateBingoBoard,
+  detectBingoLines,
+  matchBingoEventToCell,
+  generateEchoPattern,
+  scoreEchoAttempt,
+  selectQuizPairs,
+  buildEveningSummary,
+  validateDuoDecksPackage,
+} from '../modules/duo/logic.js';
 
 function assert(cond, msg) {
   if (!cond) throw new Error(msg || 'Assertion failed');
@@ -460,6 +472,144 @@ export async function runAllTests() {
     }), 'Valides song_card_feedback Schema abgelehnt');
     assert(!validateStructuredResponse('song_card_feedback', { getroffen: 'yes', vokal_ok: true, gehört: 'x', cue: 'y' }), 'Falscher Typ akzeptiert');
     return `Leitner OK (S2: ${s2.due.length}, S6: ${s6.due.length}), Pitch ${hit.label}/${low.label}/${high.label}, M-J & AI-Schema OK`;
+  });
+
+  // 15. Duo-Spiele (M-L): no card repeats within an evening, Bingo line/full detection & auto-tick, Echo-Battle scoring
+  await test('Duo-Spiele (M-L): Kein Karten-Repeat, Bingo-Linien & Echo-Battle-Scoring', () => {
+    // No repeats within an evening (10 enabled cards + 1 disabled card)
+    const deck = Array.from({ length: 10 }, (_, i) => ({ id: `c${i}`, titel: `Karte ${i}`, anweisung: 'Test', alternative: 'Leise' }));
+    deck.push({ id: 'c_off', titel: 'Aus', anweisung: '', alternative: '', disabled: true });
+    let used = [];
+    const seen = new Set();
+    for (let i = 0; i < 10; i++) {
+      const d = drawCardWithoutRepeat(deck, used);
+      assert(!d.exhausted && d.card, `Draw ${i} unerwartet leer`);
+      assert(!seen.has(d.card.id), `Doppelte Karte im Abend gezogen: ${d.card.id}`);
+      assert(d.card.id !== 'c_off', 'Deaktivierte Karte wurde gezogen');
+      seen.add(d.card.id);
+      used = d.nextUsedIds;
+    }
+    const exhausted = drawCardWithoutRepeat(deck, used);
+    assert(exhausted.exhausted && exhausted.card === null, 'Nach allen Karten muss exhausted=true sein');
+
+    const choices = buildRouletteChoices(deck[0], deck, 4);
+    assert(choices.length === 4 && choices.some((c) => c.id === 'c0'), 'Roulette-Multiple-Choice fehlerhaft');
+
+    // Bingo 3x3 board & line detection
+    const pool = Array.from({ length: 12 }, (_, i) => ({
+      id: `b${i}`,
+      titel: `Feld ${i}`,
+      autoEvent: i === 0 ? 'ampel:reset' : (i === 1 ? 'gold:saved' : null),
+    }));
+    const board = generateBingoBoard(pool);
+    assert(board.length === 9, `Bingo-Brett hat ${board.length} statt 9 Felder`);
+    const resetIdx = matchBingoEventToCell(board, 'ampel:reset');
+    assert(resetIdx >= 0, 'ampel:reset Auto-Tick-Feld nicht gefunden');
+
+    // Check row, diagonal, full card
+    const cells = Array.from({ length: 9 }, (_, i) => ({ checked: false, index: i }));
+    assert(detectBingoLines(cells).lineCount === 0, 'Leeres Brett hatte Linien');
+    cells[0].checked = cells[1].checked = cells[2].checked = true; // top row
+    const rowRes = detectBingoLines(cells);
+    assert(rowRes.lineCount === 1 && !rowRes.fullCard, `Reihe nicht erkannt: ${JSON.stringify(rowRes)}`);
+    cells[4].checked = cells[8].checked = true; // main diagonal [0,4,8]
+    const diagRes = detectBingoLines(cells);
+    assert(diagRes.lineCount === 2, `Diagonale nicht erkannt: ${diagRes.lineCount}`);
+    cells.forEach((c) => { c.checked = true; });
+    const fullRes = detectBingoLines(cells);
+    assert(fullRes.fullCard && fullRes.lineCount === 8, `Volle Karte falsch: ${JSON.stringify(fullRes)}`);
+
+    // Echo-Battle pattern & ±30 ct scoring
+    const nico = { comfortableLow: 'C3', comfortableHigh: 'G4', falsettoLow: 'G4', falsettoHigh: 'D5', flipLow: 'D4', flipHigh: 'G4' };
+    const pat1 = generateEchoPattern(nico, 1, { falsetto: false });
+    const pat3 = generateEchoPattern(nico, 3, { falsetto: false });
+    const patFal = generateEchoPattern(nico, 2, { falsetto: true });
+    assert(pat1.notes.length === 3 && pat3.notes.length === 5 && patFal.notes.length === 4, 'Echo-Muster-Längen falsch');
+    assert(patFal.notes.every((n) => n.midi >= 67 && n.midi <= 74), 'Falsett-Muster außerhalb G4–D5');
+
+    const targets = [64, 66, 67]; // E4, F#4, G4
+    const goodFrames = [
+      { tMs: 0, midi: 64.1, confidence: 0.95 }, { tMs: 200, midi: 63.95, confidence: 0.95 },
+      { tMs: 400, midi: 66.05, confidence: 0.95 }, { tMs: 600, midi: 66.0, confidence: 0.95 },
+      { tMs: 800, midi: 67.15, confidence: 0.95 }, { tMs: 1000, midi: 66.9, confidence: 0.95 },
+    ];
+    const badFrames = goodFrames.map((f) => ({ ...f, midi: f.midi + 1.5 })); // +150 ct off
+    const sGood = scoreEchoAttempt(goodFrames, targets);
+    const sBad = scoreEchoAttempt(badFrames, targets);
+    assert(sGood.hitCount === 3 && sGood.pct === 100 && sGood.passed, `Echo gut falsch: ${JSON.stringify(sGood)}`);
+    assert(sBad.hitCount === 0 && sBad.pct === 0 && !sBad.passed, `Echo verstimmt falsch: ${JSON.stringify(sBad)}`);
+    return `10/10 ohne Repeat, Bingo (1/2/8 Linien), Echo Gut=${sGood.pct}% vs Verstimmt=${sBad.pct}%`;
+  });
+
+  // 16. Duo-Spiele (M-L): Quiz pair selection, Evening summary, Registry M-L & 3 AI schemas
+  await test('Duo-Spiele (M-L): Quiz-Paarauswahl, Summary, Registry M-L & 3 KI-Schemas', () => {
+    const takes = [
+      { id: 't1', person: 'nico', vowelId: 'a', pitchNote: 'A4', tag: 'mit Anker', timestamp: '2026-11-27T20:00:00Z', blobId: 'b1' },
+      { id: 't2', person: 'nico', vowelId: 'a', pitchNote: 'A4', tag: 'ohne', timestamp: '2026-11-27T21:00:00Z', blobId: 'b2' },
+      { id: 't3', person: 'thomas', vowelId: 'i', pitchNote: 'F#4', tag: 'test', timestamp: '2026-11-27T20:05:00Z', blobId: 'b3' },
+    ];
+    const picked = selectQuizPairs(takes, []);
+    assert(picked && picked.pairKey === 't1|t2', `Quiz hätte t1|t2 bevorzugen müssen, bekam ${picked?.pairKey}`);
+    const picked2 = selectQuizPairs(takes, ['t1|t2']);
+    assert(picked2 && picked2.pairKey !== 't1|t2', 'Bereits gespieltes Paar wurde wiederholt');
+
+    const summary = buildEveningSummary({
+      players: [{ name: 'Nico' }, { name: 'Thomas' }],
+      teamScore: 65,
+      startedAt: '2026-11-27T20:00:00Z',
+      endedAt: '2026-11-27T21:30:00Z',
+      bingo: { cells: Array.from({ length: 9 }, (_, i) => ({ checked: i < 3 })) },
+      rouletteRounds: 2,
+      rouletteHits: 2,
+      pauseGamesCompleted: 1,
+      highlights: ['Bingo-Linie geschafft!'],
+    });
+    const lineCnt = summary.split('\n').length;
+    assert(lineCnt >= 4 && lineCnt <= 6 && summary.includes('65 Team-Punkte'), `Summary-Format unerwartet (${lineCnt} Zeilen)`);
+
+    assert(validateDuoDecksPackage({ format: 'hoerlabor-duo-deck', deck: 'roulette', cards: [] }), 'Deck-Format abgelehnt');
+    assert(!validateDuoDecksPackage({ format: 'hoerlabor-duo-deck', deck: 'invalid', cards: [] }), 'Ungültiges Deck akzeptiert');
+
+    registry.register({
+      id: 'duo',
+      code: 'M-L',
+      title: 'Duo-Spiele',
+      exportTypes: ['duo_session', 'duo_deck'],
+    });
+    const expChk = validateExportManifest({
+      app: APP_ID,
+      version: APP_VERSION,
+      person: 'nico',
+      created: new Date().toISOString(),
+      items: [
+        { id: 'duo_1', type: 'duo_session', module: 'M-L', timestamp: new Date().toISOString(), values: { teamScore: 65 }, files: [] },
+      ],
+    });
+    assert(expChk.valid, `M-L Export abgelehnt: ${expChk.errors.join(', ')}`);
+
+    // 3 new AI tasks
+    for (const [task, level] of [['duo_quiz_explain', 'MEDIUM'], ['duo_hum_hint', 'LOW'], ['duo_generate_cards', 'LOW']]) {
+      const body = buildGeminiRequestBody({ taskType: task, variableText: '{}', thinkingLevel: level });
+      assert(body.contents[0].parts[0].text === STATIC_PROMPTS[task], `${task} Prompt nicht vorn`);
+      assert(body.generationConfig.thinkingConfig.thinkingLevel === level, `${task} thinkingLevel falsch`);
+    }
+    assert(validateStructuredResponse('duo_quiz_explain', {
+      freier: 'A',
+      gehört: [{ take: 'A', zeit: '0:01', text: 'Freier Klang' }],
+      worauf_achten: 'Kiefer locker',
+    }), 'duo_quiz_explain Schema abgelehnt');
+    assert(!validateStructuredResponse('duo_quiz_explain', {
+      freier: 'C',
+      gehört: [{ take: 'A', zeit: '0:01', text: 'x' }],
+      worauf_achten: 'y',
+    }), 'Ungültiges freier="C" akzeptiert');
+    assert(validateStructuredResponse('duo_hum_hint', { tipp: 'Treibender Pop-Beat' }), 'duo_hum_hint abgelehnt');
+    assert(validateStructuredResponse('duo_generate_cards', {
+      deck: 'regisseur',
+      cards: [{ titel: 'T', anweisung: 'A', alternative: 'Alt' }],
+    }), 'duo_generate_cards abgelehnt');
+
+    return `Quiz=${picked.pairKey}, Summary=${lineCnt} Zeilen, M-L & 3 KI-Schemas OK`;
   });
 
   return results;

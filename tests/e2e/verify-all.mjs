@@ -350,6 +350,7 @@ async function main() {
     await page.waitForTimeout(250);
     const sheetText = await page.locator('#more-sheet').innerText();
     assert(sheetText.includes('SONG-TRAINING') || sheetText.includes('Song-Training'), 'Mehr sheet missing Song-Training group');
+    assert(sheetText.includes('SPIELE') || sheetText.includes('Spiele'), 'Mehr sheet missing Spiele group');
     assert(sheetText.includes('SYSTEM') || sheetText.includes('System'), 'Mehr sheet missing System group');
     await page.screenshot({ path: path.join(SHOTS_DIR, '11-more-sheet.png') });
     await page.locator('#btn-close-more').click();
@@ -518,6 +519,222 @@ async function main() {
     assert(kartenText.includes("life (A4) – It's My Life"), `A5 Challenge card from Song-Karten not visible in karten:\n${kartenText}`);
     console.log('[E2E] Song-Karten (import, sing/hit/low, Gold->Vokalmap, A5->Karten, re-import progress, 4 views): PASS');
 
+    // 7c. Duo-Spiele M-L: complete evening smoke run + mock AI + Ampel yellow -> Pause -> Reset -> Bingo line -> Summary in M-C log
+    await page.evaluate(() => {
+      window.__HOERLABOR__.aiClient.transport = async ({ body }) => {
+        const schema = body?.generationConfig?.responseSchema;
+        let payload = {};
+        if (schema?.properties?.freier) {
+          payload = {
+            freier: 'A',
+            gehört: [
+              { take: 'A', zeit: '0:01–0:02', text: 'Ruhiger, offener Ansatz ohne Druck.' },
+              { take: 'B', zeit: '0:01–0:02', text: 'Etwas enger im Ansatz.' },
+            ],
+            worauf_achten: 'Auf den lockeren Kiefer beim ersten Vokal achten.',
+          };
+        } else if (schema?.properties?.tipp) {
+          payload = { tipp: 'Entspannter Pop-Groove mit klarem Refrain-Sprung nach oben.' };
+        } else if (schema?.properties?.cards) {
+          payload = {
+            deck: 'roulette',
+            cards: [
+              {
+                titel: 'Mock-Bühnen-Twang',
+                anweisung: 'Schmal und charmant nach vorn singen.',
+                alternative: 'Leiser im lockeren Neutral.',
+              },
+            ],
+          };
+        }
+        return {
+          candidates: [{ content: { parts: [{ text: JSON.stringify(payload) }] } }],
+          usageMetadata: { promptTokenCount: 250, candidatesTokenCount: 80, thoughtsTokenCount: 60 },
+        };
+      };
+    });
+
+    await page.evaluate(() => window.__HOERLABOR__.navigate('duo'));
+    await page.waitForTimeout(350);
+    await page.fill('#inp-duo-guests', 'Lisa');
+    await page.locator('#btn-duo-start-evening').click();
+    await page.waitForTimeout(350);
+    const duoHubText = await page.locator('#app-main').innerText();
+    assert(duoHubText.includes('Abend läuft') && duoHubText.includes('Lisa') && duoHubText.includes('Song-Challenge'), `Duo hub failed:\n${duoHubText}`);
+    await page.screenshot({ path: path.join(SHOTS_DIR, '21-duo-hub.png') });
+
+    // Game 1: Technik-Roulette (privacy -> flip card -> guess -> reveal)
+    await page.locator('[data-duo-game="roulette"]').click();
+    await page.waitForTimeout(250);
+    await page.locator('#btn-roul-draw').click();
+    await page.waitForTimeout(250);
+    assert((await page.locator('#app-main').innerText()).includes('Handy zu'), 'Roulette privacy screen missing');
+    await page.locator('#btn-roul-show-card').click();
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: path.join(SHOTS_DIR, '22-duo-roulette-card.png') });
+    await page.locator('#btn-roul-hide').click();
+    await page.waitForTimeout(250);
+    await page.locator('[data-roul-guess]').first().click();
+    await page.waitForTimeout(300);
+    assert((await page.locator('#app-main').innerText()).includes('Nächste Runde'), 'Roulette reveal failed');
+    await page.locator('#btn-duo-back').click();
+    await page.waitForTimeout(250);
+
+    // Game 2: Sofa-Regisseur + Regie-Joker
+    await page.locator('[data-duo-game="regisseur"]').click();
+    await page.waitForTimeout(250);
+    await page.locator('#btn-reg-draw').click();
+    await page.waitForTimeout(200);
+    await page.locator('#btn-reg-show').click();
+    await page.waitForTimeout(250);
+    assert((await page.locator('#app-main').innerText()).includes('Regie-Karte'), 'Regisseur card missing');
+    await page.locator('#btn-reg-hide').click();
+    await page.waitForTimeout(200);
+    await page.locator('[data-use-joker="nico"]').click();
+    await page.waitForTimeout(250);
+    assert(await page.locator('#duo-joker-reveal').isVisible(), 'Regie-Joker did not reveal');
+    await page.locator('#btn-reg-done-hit').click();
+    await page.waitForTimeout(250);
+    await page.locator('#btn-duo-back').click();
+    await page.waitForTimeout(250);
+
+    // Game 4: Echo-Battle (co-op with fake audio -> sensible score)
+    await page.locator('[data-duo-game="echo"]').click();
+    await page.waitForTimeout(250);
+    await page.locator('#btn-echo-play').click();
+    await page.waitForSelector('#btn-echo-sing', { timeout: 8000 });
+    // Player 1 sings ~900ms, stops manually
+    await page.locator('#btn-echo-sing').click();
+    await page.waitForTimeout(900);
+    await page.locator('#btn-echo-stop-sing').click();
+    await page.waitForTimeout(250);
+    // Player 2 sings ~900ms, stops manually
+    await page.locator('#btn-echo-sing').click();
+    await page.waitForTimeout(900);
+    await page.locator('#btn-echo-stop-sing').click();
+    await page.waitForTimeout(300);
+    const echoText = await page.locator('#app-main').innerText();
+    assert(echoText.includes('%') && echoText.includes('Nächste Echo-Runde'), `Echo-Battle score missing:\n${echoText}`);
+    await page.screenshot({ path: path.join(SHOTS_DIR, '23-duo-echo.png') });
+    await page.locator('#btn-duo-back').click();
+    await page.waitForTimeout(250);
+
+    // Game 3: Blind-A/B-Quiz (uses audio takes already recorded by Looper & Song-Karten) + Mock AI explanation
+    await page.locator('[data-duo-game="quiz"]').click();
+    await page.waitForTimeout(350);
+    await page.locator('#btn-quiz-play-a').click();
+    await page.waitForTimeout(200);
+    await page.locator('[data-quiz-pick="nico:A"]').click();
+    await page.locator('[data-quiz-pick="thomas:A"]').click();
+    await page.locator('#btn-quiz-reveal').click();
+    await page.waitForTimeout(300);
+    assert(await page.locator('#quiz-reveal-box').isVisible(), 'Quiz reveal box missing');
+    await page.locator('#btn-quiz-ai').click();
+    await page.waitForTimeout(400);
+    const quizAiText = await page.locator('#app-main').innerText();
+    assert(quizAiText.includes('KI findet Take A freier'), `Quiz mock AI failed:\n${quizAiText}`);
+    await page.screenshot({ path: path.join(SHOTS_DIR, '24-duo-quiz.png') });
+    await page.locator('#btn-duo-back').click();
+    await page.waitForTimeout(250);
+
+    // Game 5: Summ-Rätsel + Mock AI hint after 2 wrong guesses
+    await page.locator('[data-duo-game="summ"]').click();
+    await page.waitForTimeout(250);
+    await page.locator('#btn-summ-rec').click();
+    await page.waitForTimeout(1000);
+    await page.locator('#btn-summ-rec').click();
+    await page.waitForTimeout(250);
+    await page.locator('#btn-summ-to-guess').click();
+    await page.waitForTimeout(200);
+    await page.locator('#btn-summ-wrong').click();
+    await page.locator('#btn-summ-wrong').click();
+    await page.waitForTimeout(200);
+    await page.locator('#btn-summ-ai-hint').click();
+    await page.waitForTimeout(350);
+    assert((await page.locator('#app-main').innerText()).includes('Pop-Groove'), 'Summ mock AI hint missing');
+    await page.locator('#btn-summ-to-reveal').click();
+    await page.fill('#inp-summ-title', 'Wonderwall');
+    await page.locator('#btn-summ-finish-hit').click();
+    await page.waitForTimeout(250);
+    await page.locator('#btn-duo-back').click();
+    await page.waitForTimeout(250);
+
+    // Game 8: Song-Challenge (conditional on songkarten)
+    await page.locator('[data-duo-game="songchallenge"]').click();
+    await page.waitForTimeout(250);
+    assert((await page.locator('#app-main').innerText()).includes('Song-Challenge'), 'Song-Challenge failed');
+    await page.locator('#btn-duosc-ok').click();
+    await page.waitForTimeout(250);
+
+    // Ampel Yellow -> Pausen-Spiel button -> Reset logged -> Ampel back to Green!
+    await page.evaluate(() => window.__HOERLABOR__.navigate('ampel'));
+    await page.waitForTimeout(300);
+    await page.locator('[data-log-kind="heavy"]').click();
+    await page.waitForTimeout(200);
+    await page.locator('[data-log-kind="heavy"]').click();
+    await page.waitForTimeout(300);
+    assert((await page.locator('#ampel-circle').innerText()).includes('GELB'), 'Ampel did not turn GELB after 2x heavy');
+    assert(await page.locator('#btn-open-pause-game').isVisible(), 'Pausen-Spiel button missing on yellow Ampel');
+    await page.locator('#btn-open-pause-game').click();
+    await page.waitForTimeout(350);
+    await page.screenshot({ path: path.join(SHOTS_DIR, '25-duo-pausen.png') });
+    await page.locator('#btn-pausen-log-reset').click();
+    await page.waitForTimeout(350);
+    // Confirm Ampel is back to GRÜN!
+    await page.evaluate(() => window.__HOERLABOR__.navigate('ampel'));
+    await page.waitForTimeout(300);
+    assert((await page.locator('#ampel-circle').innerText()).includes('GRÜN'), 'Reset from Pausen-Spiel did not reset Ampel to GRÜN');
+
+    // Game 6: Bingo 3x3 -> verify Reset auto-tick worked (mutex fix!) + complete top row line -> celebration
+    await page.evaluate(() => window.__HOERLABOR__.navigate('duo', { game: 'bingo' }));
+    await page.waitForTimeout(350);
+    const resetCell = page.locator('.duo-bingo-cell', { hasText: /Reset eingehalten/i });
+    if (await resetCell.count()) {
+      const rCls = await resetCell.first().getAttribute('class');
+      assert(rCls && rCls.includes('checked'), 'Bingo auto-tick for ampel:reset did not persist!');
+    }
+    // Tick top row [0, 1, 2] (only those not already auto-ticked)
+    for (const idx of [0, 1, 2]) {
+      const cell = page.locator(`[data-bingo-idx="${idx}"]`);
+      const cls = await cell.getAttribute('class');
+      if (!cls || !cls.includes('checked')) {
+        await cell.click();
+        await page.waitForTimeout(150);
+      }
+    }
+    await page.waitForTimeout(250);
+    assert(await page.locator('#duo-bingo-celebration').isVisible(), 'Bingo line celebration did not appear');
+    await page.screenshot({ path: path.join(SHOTS_DIR, '26-duo-bingo.png') });
+    await page.locator('#btn-duo-back').click();
+    await page.waitForTimeout(250);
+
+    // Deck Editor + Mock AI card generation review
+    await page.locator('#btn-duo-decks').click();
+    await page.waitForTimeout(300);
+    await page.locator('#btn-deck-ai-gen').click();
+    await page.waitForTimeout(350);
+    assert(await page.locator('#duo-ai-review').isVisible(), 'AI card generation review missing');
+    await page.locator('#btn-gen-commit').click();
+    await page.waitForTimeout(250);
+    assert((await page.locator('#app-main').innerText()).includes('Mock-Bühnen-Twang'), 'Committed AI card not in deck');
+    await page.locator('#btn-duo-back').click();
+    await page.waitForTimeout(250);
+
+    // End Evening -> Summary card -> Copy to M-C Tagesform-Log -> Verify in M-C!
+    await page.locator('#btn-duo-end-evening').click();
+    await page.waitForTimeout(350);
+    assert(await page.locator('#duo-summary-card').isVisible(), 'Evening summary card missing');
+    await page.screenshot({ path: path.join(SHOTS_DIR, '27-duo-summary.png') });
+    await page.locator('#btn-duo-copy-log').click();
+    await page.waitForTimeout(350);
+    await page.evaluate(() => window.__HOERLABOR__.navigate('log'));
+    await page.waitForTimeout(350);
+    const logAfterDuo = await page.locator('#app-main').innerText();
+    assert(logAfterDuo.includes('Duo-Spiele-Abend'), `Duo evening summary missing in M-C log:\n${logAfterDuo}`);
+    // Clear mock AI transport before offline check
+    await page.evaluate(() => { window.__HOERLABOR__.aiClient.transport = null; });
+    console.log('[E2E] Duo-Spiele full evening smoke run (8 games + mock AI + Ampel->Pause->Reset + Bingo + Log): PASS');
+
     // 8. Person switch Nico -> Thomas -> Nico
     await page.locator('.person-btn[data-person="thomas"]').click();
     await page.waitForTimeout(200);
@@ -546,8 +763,17 @@ async function main() {
     await page.goto(`${url}/#songkarten`, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('#sc-active-card', { timeout: 10000 });
     assert((await page.locator('#app-main').innerText()).includes("It's My Life"), 'Imported Song-Karten not available offline');
+    // Offline Duo-Spiele check: decks load & AI button degrades gracefully ("offline – später")
+    await page.goto(`${url}/#duo`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#btn-duo-decks', { timeout: 10000 });
+    await page.locator('#btn-duo-decks').click();
+    await page.waitForTimeout(300);
+    await page.locator('#btn-deck-ai-gen').click();
+    await page.waitForTimeout(250);
+    const duoOfflineText = await page.locator('#app-main').innerText();
+    assert(duoOfflineText.includes('Offline') && duoOfflineText.includes('später'), `Duo offline AI fallback missing:\n${duoOfflineText}`);
     await context.setOffline(false);
-    console.log('[E2E] Offline SW reload + Looper & Song-Karten playback: PASS');
+    console.log('[E2E] Offline SW reload + Looper, Song-Karten & Duo-Spiele: PASS');
 
     assert(consoleErrors.length === 0, `Console errors: ${consoleErrors.join(' | ')}`);
     assert(pageErrors.length === 0, `Page errors: ${pageErrors.join(' | ')}`);

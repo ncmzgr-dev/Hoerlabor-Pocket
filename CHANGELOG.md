@@ -1,5 +1,28 @@
 # Changelog – Hörlabor Pocket
 
+## [1.3.0] – 2026-11-27 (Duo-Spiele)
+
+### Neu
+- **Duo-Spiele-Modul (`duo`, M-L, Gruppe „Spiele“):**
+  - Gemeinsamer Pass-the-Phone-Spieleabend für Nico & Thomas (+ optionale Gäste mit eigener Punktzählung), komplett offline spielbar, optimiert für abgedunkelte Wohnzimmer (große Flip-Karten, Privatsphäre-Screens, Haptik + Klick-Fallback).
+  - **8 Spiele:**
+    1. **Technik-Roulette (verdeckt):** Privatsphäre-Screen → Flip-Karte (Modus, 1-Satz How-to, stimmschonende Alternative) → Partner rät aus 4 Optionen → Co-op-Punkte & Modus-Statistik.
+    2. **Sofa-Regisseur + Regie-Joker:** Geheime Schauspiel-Karten mit „Zu anstrengend? → Falsett-/leise Variante“ + 1 Regie-Joker pro Person pro Abend.
+    3. **Blind-A/B-Quiz:** Spielt zwei eigene Takes blind in zufälliger Reihenfolge (`gold_take`, `quick_check`, `loop_attempt`, `falsett_run`), intelligente Paarauswahl (gleicher Vokal/Ton, früh vs. spät, mit/ohne „Anker“), Auflösung mit Metadaten + Übereinstimmung + optionale **✨ KI-Begründung** (`duo_quiz_explain`, `MEDIUM`).
+    4. **Echo-Battle (co-op):** Drone-Sequenzer spielt 3–5 Noten (Komfort- oder Falsett-Bereich, Level 1–3), beide wiederholen nacheinander, Pitch-Engine bewertet ±30 Cent pro Note, Team-Punkte, Streak & Level-Up.
+    5. **Summ-Rätsel:** 10-s-Aufnahme, Handy weitergeben, Replay, optionaler **✨ KI-Tipp** nach 2 Fehlversuchen (`duo_hum_hint`, `LOW`, ohne Titel zu verraten).
+    6. **Co-op-Abend-Bingo 3×3:** Auto-Ticks aus App-Events (`ampel:reset`, `gold:saved`, `loop:mastered`, `songcard:rated`, Echo L3, Quiz …) + manuelle Felder + Feier-Animation & Haptik bei Linie/Vollkarte.
+    7. **Pausen-Spiele:** 2–3 Min stimmschonende Aktivitäten inkl. Countdown & optionalem Leise-Pegelmeter; Direkt-Button **„🎲 Pausen-Spiel“** erscheint automatisch in der Reset-Ampel bei Gelb/Rot und loggt am Ende den Reset direkt in M-B.
+    8. **Song-Challenge (bedingt aktiv bei installiertem `songkarten`-Modul):** Zufällige High-Note-Karte der aktiven Person mit Hinweis, Zielton-Drone, 5-s-Singen + Pitch-Engine- & Partner-Urteil.
+  - **Abend-Session:** Starten, Live-Punkteleiste, Highlights, **Abend beenden** → 4–6-zeilige deutsche Zusammenfassung → 1-Tap **„Ins Tagesform-Log übernehmen“** für Nico & Thomas.
+  - **5 deutsche Decks (`data/decks/*.json`, je ≥ 30 Karten)** + **Deck-Editor** (hinzufügen, bearbeiten, deaktivieren, JSON/ZIP-Export/-Import über Registry) + **✨ Neue Karten generieren** (`duo_generate_cards`, `LOW`) mit Review-Screen (Behalten/Verwerfen).
+
+### Geändert / Wartung
+- Chirurgische Event-Emits (`ampel:reset`, `ampel:level`, `gold:saved`, `loop:mastered`, `songcard:rated`) in bestehenden Modulen sowie Pausen-Spiel-Button bei gelber/roter Ampel; bestehendes Verhalten unverändert.
+- `APP_VERSION` auf `1.3.0` und Service-Worker-Cache auf `hoerlabor-pocket-v4` (inkl. `data/decks/*.json`) angehoben.
+
+---
+
 ## [1.2.0] – 2026-11-27 (Song-Karten: High Notes + Flow)
 
 ### Neu
